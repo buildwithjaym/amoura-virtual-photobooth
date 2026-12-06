@@ -9,21 +9,14 @@ import {
   Loader2,
   RefreshCcw,
   SlidersHorizontal,
+  Sparkles,
   X,
 } from "lucide-react"
 import { BoothStepper } from "@/components/booth/BoothStepper"
 import { FilterCarousel } from "@/components/booth/FilterCarousel"
-import { PropOverlayBar } from "@/components/booth/PropOverlayBar"
 import { ShotCountStep } from "@/components/booth/ShotCountStep"
 import {
-  detectFacePoseLight,
-  getCoveredPropStyle,
-  getPropTransform,
-  type FacePose,
-} from "@/lib/booth/face-tracker"
-import {
   BOOTH_FILTERS,
-  BOOTH_PROPS,
   SINGLE_META_STORAGE_KEY,
   SINGLE_PHOTOS_STORAGE_KEY,
   type ShotCount,
@@ -33,19 +26,13 @@ type CameraPermission = "checking" | "granted" | "prompt" | "denied" | "unsuppor
 
 export default function SingleBoothClient() {
   const videoRef = useRef<HTMLVideoElement | null>(null)
-  const viewfinderRef = useRef<HTMLDivElement | null>(null)
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const isStartingRef = useRef(false)
-  const [viewfinderSize, setViewfinderSize] = useState({ width: 0, height: 0 })
 
   const [stepIndex, setStepIndex] = useState<0 | 1>(0)
   const [shotCount, setShotCount] = useState<ShotCount>(3)
   const [selectedFilterId, setSelectedFilterId] = useState<string>("original")
-  const [selectedPropId, setSelectedPropId] = useState<string>("none")
-  const [dockTab, setDockTab] = useState<"filters" | "props">("filters")
-  const [facePose, setFacePose] = useState<FacePose | null>(null)
-  const facePoseRef = useRef<FacePose | null>(null)
 
   const [permission, setPermission] = useState<CameraPermission>("checking")
   const [isCameraReady, setIsCameraReady] = useState(false)
@@ -60,11 +47,6 @@ export default function SingleBoothClient() {
   const selectedFilter = useMemo(
     () => BOOTH_FILTERS.find((f) => f.id === selectedFilterId) ?? BOOTH_FILTERS[0],
     [selectedFilterId]
-  )
-
-  const selectedProp = useMemo(
-    () => BOOTH_PROPS.find((p) => p.id === selectedPropId) ?? BOOTH_PROPS[0],
-    [selectedPropId]
   )
 
   const isComplete = photos.length >= shotCount
@@ -84,84 +66,10 @@ export default function SingleBoothClient() {
   }, [stepIndex])
 
   useEffect(() => {
-    const el = viewfinderRef.current
-    if (!el) return
-
-    const updateSize = () => {
-      setViewfinderSize({
-        width: el.clientWidth,
-        height: el.clientHeight,
-      })
-    }
-
-    updateSize()
-    const observer = new ResizeObserver(updateSize)
-    observer.observe(el)
-
-    return () => observer.disconnect()
-  }, [stepIndex, isCameraReady])
-
-  useEffect(() => {
     return () => {
       stopCamera()
     }
   }, [])
-
-  // Lightweight real-time face tracking loop when a prop is active
-  useEffect(() => {
-    if (stepIndex !== 1 || !isCameraReady || selectedPropId === "none") {
-      facePoseRef.current = null
-      return
-    }
-
-    let cancelled = false
-    let timerId = 0
-
-    const loop = async () => {
-      if (cancelled) return
-      const video = videoRef.current
-      if (video && video.readyState >= 2) {
-        const nextPose = await detectFacePoseLight(video)
-        if (!cancelled && nextPose) {
-          const prev = facePoseRef.current
-          const alpha = 0.4
-          const smoothed: FacePose = prev
-            ? {
-                eyes: {
-                  x: prev.eyes.x + (nextPose.eyes.x - prev.eyes.x) * alpha,
-                  y: prev.eyes.y + (nextPose.eyes.y - prev.eyes.y) * alpha,
-                },
-                forehead: {
-                  x: prev.forehead.x + (nextPose.forehead.x - prev.forehead.x) * alpha,
-                  y: prev.forehead.y + (nextPose.forehead.y - prev.forehead.y) * alpha,
-                },
-                halo: {
-                  x: prev.halo.x + (nextPose.halo.x - prev.halo.x) * alpha,
-                  y: prev.halo.y + (nextPose.halo.y - prev.halo.y) * alpha,
-                },
-                eyeDistance:
-                  prev.eyeDistance + (nextPose.eyeDistance - prev.eyeDistance) * alpha,
-                angle: prev.angle + (nextPose.angle - prev.angle) * alpha,
-              }
-            : nextPose
-
-          facePoseRef.current = smoothed
-          setFacePose(smoothed)
-        }
-      }
-
-      if (!cancelled) {
-        timerId = window.setTimeout(loop, 55)
-      }
-    }
-
-    loop()
-
-    return () => {
-      cancelled = true
-      if (timerId) window.clearTimeout(timerId)
-    }
-  }, [stepIndex, isCameraReady, selectedPropId])
 
   async function checkCameraPermission() {
     try {
@@ -395,24 +303,6 @@ export default function SingleBoothClient() {
     context.drawImage(video, 0, 0, targetWidth, targetHeight)
     context.restore()
 
-    if (selectedProp.id !== "none") {
-      const transform = getPropTransform(
-        selectedProp,
-        facePoseRef.current,
-        targetWidth,
-        targetHeight
-      )
-
-      context.save()
-      context.translate(transform.x, transform.y)
-      context.rotate(transform.angle)
-      context.font = `${Math.round(transform.sizePx)}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`
-      context.textAlign = "center"
-      context.textBaseline = "middle"
-      context.fillText(selectedProp.emoji, 0, 0)
-      context.restore()
-    }
-
     const image = canvas.toDataURL("image/jpeg", 0.84)
 
     setPhotos((current) => {
@@ -542,10 +432,7 @@ export default function SingleBoothClient() {
             <section className="grid flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
               {/* Left: Viewfinder */}
               <div className="relative min-w-0 overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/50 p-2 shadow-[0_0_70px_rgba(194,31,58,0.14)] backdrop-blur-xl sm:p-3">
-                <div
-                  ref={viewfinderRef}
-                  className="relative flex h-[50dvh] min-h-[290px] items-center justify-center overflow-hidden rounded-[1.35rem] border border-white/10 bg-black sm:h-[58dvh] lg:h-[calc(100dvh-10.5rem)] lg:min-h-[440px]"
-                >
+                <div className="relative flex h-[50dvh] min-h-[290px] items-center justify-center overflow-hidden rounded-[1.35rem] border border-white/10 bg-black sm:h-[58dvh] lg:h-[calc(100dvh-10.5rem)] lg:min-h-[440px]">
                   <video
                     ref={videoRef}
                     playsInline
@@ -636,9 +523,6 @@ export default function SingleBoothClient() {
 
                       <div className="inline-flex items-center gap-1.5 rounded-full border border-amoura-red-soft/25 bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-amoura-pink backdrop-blur-xl sm:text-xs">
                         <span>{selectedFilter.name}</span>
-                        {selectedProp.id !== "none" && (
-                          <span>· {selectedProp.emoji}</span>
-                        )}
                       </div>
                     </div>
                   )}
@@ -658,35 +542,6 @@ export default function SingleBoothClient() {
                       </div>
                     </div>
                   )}
-
-                  {/* Live Face-Tracked Prop Overlay */}
-                  {isCameraReady && selectedProp.id !== "none" && (() => {
-                    const video = videoRef.current
-                    const stylePos = getCoveredPropStyle(
-                      selectedProp,
-                      facePose,
-                      viewfinderSize.width,
-                      viewfinderSize.height,
-                      video?.videoWidth ?? 0,
-                      video?.videoHeight ?? 0
-                    )
-
-                    return (
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute z-10 select-none drop-shadow-[0_6px_16px_rgba(0,0,0,0.45)] transition-[left,top,font-size] duration-75 ease-out"
-                        style={{
-                          left: stylePos.left,
-                          top: stylePos.top,
-                          transform: `translate(-50%, -50%) rotate(${stylePos.angle}rad)`,
-                          fontSize: stylePos.fontSize,
-                          lineHeight: 1,
-                        }}
-                      >
-                        {selectedProp.emoji}
-                      </div>
-                    )
-                  })()}
 
                   <div
                     aria-hidden="true"
@@ -710,90 +565,48 @@ export default function SingleBoothClient() {
                 <canvas ref={canvasRef} className="hidden" />
               </div>
 
-              {/* Right: Desktop iPhone-style Side Dock + Mobile Captured Strip */}
+              {/* Right: Desktop iPhone-style Side Dock + Captured Strip */}
               <aside className="flex min-w-0 flex-col gap-3 lg:h-[calc(100dvh-10.5rem)]">
                 {/* Desktop iOS Glassmorphic Side Controls */}
                 <div className="hidden flex-1 flex-col justify-between gap-3 overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/55 p-4 backdrop-blur-2xl lg:flex">
-                  {/* iOS Segmented Control */}
-                  <div className="grid grid-cols-2 rounded-full border border-white/10 bg-white/[0.05] p-1">
-                    <button
-                      type="button"
-                      onClick={() => setDockTab("filters")}
-                      className={`min-h-[38px] rounded-full text-xs font-semibold transition ${
-                        dockTab === "filters"
-                          ? "bg-amoura-red text-white shadow-[0_0_20px_rgba(194,31,58,0.4)]"
-                          : "text-amoura-muted hover:text-amoura-cream"
-                      }`}
-                    >
-                      Filters
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDockTab("props")}
-                      className={`min-h-[38px] rounded-full text-xs font-semibold transition ${
-                        dockTab === "props"
-                          ? "bg-amoura-red text-white shadow-[0_0_20px_rgba(194,31,58,0.4)]"
-                          : "text-amoura-muted hover:text-amoura-cream"
-                      }`}
-                    >
-                      Props 🕶️
-                    </button>
+                  <div className="flex items-center justify-between px-1">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amoura-pink">
+                      <Sparkles className="h-3.5 w-3.5 text-amoura-red-soft" />
+                      Live Filters
+                    </span>
+                    <span className="text-xs text-amoura-muted">
+                      {selectedFilter.name}
+                    </span>
                   </div>
 
-                  {/* Interactive iOS-style Picker Grid */}
+                  {/* Interactive iOS-style Filter Grid */}
                   <div className="min-h-0 flex-1 overflow-y-auto pr-0.5 [scrollbar-width:none]">
-                    {dockTab === "filters" ? (
-                      <div className="grid grid-cols-2 gap-2">
-                        {BOOTH_FILTERS.map((filter) => {
-                          const active = filter.id === selectedFilterId
-                          return (
-                            <button
-                              key={filter.id}
-                              type="button"
-                              disabled={isCapturing}
-                              onClick={() => setSelectedFilterId(filter.id)}
-                              className={`flex min-h-[52px] items-center gap-2.5 rounded-2xl border px-3 py-2 text-left transition active:scale-[0.97] disabled:opacity-50 ${
-                                active
-                                  ? "border-amoura-red-soft bg-amoura-red/20 text-amoura-cream shadow-[0_0_18px_rgba(194,31,58,0.28)]"
-                                  : "border-white/10 bg-white/[0.03] text-amoura-muted hover:border-amoura-red-soft/40 hover:text-amoura-cream"
-                              }`}
-                            >
-                              <span
-                                className="h-7 w-7 shrink-0 rounded-full border border-white/25"
-                                style={{ background: filter.swatch }}
-                              />
-                              <span className="min-w-0 truncate text-xs font-semibold">
-                                {filter.name}
-                              </span>
-                            </button>
-                          )
-                        })}
-                      </div>
-                    ) : (
-                      <div className="grid grid-cols-3 gap-2">
-                        {BOOTH_PROPS.map((prop) => {
-                          const active = prop.id === selectedPropId
-                          return (
-                            <button
-                              key={prop.id}
-                              type="button"
-                              disabled={isCapturing}
-                              onClick={() => setSelectedPropId(prop.id)}
-                              className={`flex min-h-[68px] flex-col items-center justify-center gap-1 rounded-2xl border p-2 text-center transition active:scale-95 disabled:opacity-50 ${
-                                active
-                                  ? "border-amoura-red-soft bg-amoura-red/20 text-amoura-cream shadow-[0_0_18px_rgba(194,31,58,0.28)]"
-                                  : "border-white/10 bg-white/[0.03] text-amoura-muted hover:border-amoura-red-soft/40 hover:text-amoura-cream"
-                              }`}
-                            >
-                              <span className="text-2xl leading-none">{prop.emoji}</span>
-                              <span className="text-[11px] font-semibold leading-tight">
-                                {prop.name}
-                              </span>
-                            </button>
-                          )
-                        })}
-                      </div>
-                    )}
+                    <div className="grid grid-cols-2 gap-2">
+                      {BOOTH_FILTERS.map((filter) => {
+                        const active = filter.id === selectedFilterId
+                        return (
+                          <button
+                            key={filter.id}
+                            type="button"
+                            disabled={isCapturing}
+                            onClick={() => setSelectedFilterId(filter.id)}
+                            className={`flex min-h-[54px] items-center gap-2.5 rounded-2xl border px-3 py-2 text-left transition active:scale-[0.97] disabled:opacity-50 ${
+                              active
+                                ? "border-amoura-red-soft bg-amoura-red/20 text-amoura-cream shadow-[0_0_18px_rgba(194,31,58,0.28)]"
+                                : "border-white/10 bg-white/[0.03] text-amoura-muted hover:border-amoura-red-soft/40 hover:text-amoura-cream"
+                            }`}
+                          >
+                            <span
+                              className="h-7 w-7 shrink-0 rounded-full border border-white/25"
+                              style={{ background: filter.swatch }}
+                            />
+                            <span className="min-w-0 truncate text-xs font-semibold">
+                              {filter.name}
+                            </span>
+                          </button>
+                        )
+                      })}
+                    </div>
                   </div>
 
                   {/* iPhone-style Shutter Dock */}
@@ -896,56 +709,12 @@ export default function SingleBoothClient() {
         >
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5">
             {!isComplete && (
-              <>
-                <div className="flex items-center justify-between gap-2">
-                  <div className="inline-flex rounded-full border border-white/10 bg-white/[0.05] p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setDockTab("filters")}
-                      className={`min-h-[32px] rounded-full px-3 text-[11px] font-semibold transition ${
-                        dockTab === "filters"
-                          ? "bg-amoura-red text-white"
-                          : "text-amoura-muted hover:text-amoura-cream"
-                      }`}
-                    >
-                      Filters
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDockTab("props")}
-                      className={`min-h-[32px] rounded-full px-3 text-[11px] font-semibold transition ${
-                        dockTab === "props"
-                          ? "bg-amoura-red text-white"
-                          : "text-amoura-muted hover:text-amoura-cream"
-                      }`}
-                    >
-                      Props 🕶️
-                    </button>
-                  </div>
-
-                  <span className="truncate text-[11px] text-amoura-muted">
-                    {dockTab === "filters"
-                      ? selectedFilter.name
-                      : selectedProp.name}
-                  </span>
-                </div>
-
-                {dockTab === "filters" ? (
-                  <FilterCarousel
-                    compact
-                    selectedFilterId={selectedFilterId}
-                    onSelectFilter={setSelectedFilterId}
-                    disabled={isCapturing}
-                  />
-                ) : (
-                  <PropOverlayBar
-                    compact
-                    selectedPropId={selectedPropId}
-                    onSelectProp={setSelectedPropId}
-                    disabled={isCapturing}
-                  />
-                )}
-              </>
+              <FilterCarousel
+                compact
+                selectedFilterId={selectedFilterId}
+                onSelectFilter={setSelectedFilterId}
+                disabled={isCapturing}
+              />
             )}
 
             <div className="flex items-center justify-between gap-3">

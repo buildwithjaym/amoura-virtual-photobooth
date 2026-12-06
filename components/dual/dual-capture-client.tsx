@@ -25,6 +25,11 @@ import {
 } from "lucide-react"
 import { createClient } from "@/utils/supabase/client"
 import { getDisplayName } from "@/lib/dual/helpers"
+import {
+  DUAL_POSES,
+  PoseGuideOverlay,
+  PoseGuidePromptModal,
+} from "@/components/dual/PoseGuideOverlay"
 import type {
   DualRoom,
   DualRoomMember,
@@ -155,6 +160,9 @@ export default function DualCaptureClient({ roomCode }: Props) {
   const [remoteCameraReady, setRemoteCameraReady] = useState(false)
   const [remoteReady, setRemoteReady] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(false)
+  const [posePromptOpen, setPosePromptOpen] = useState(true)
+  const [poseGuideActive, setPoseGuideActive] = useState(false)
+  const [poseIndex, setPoseIndex] = useState(0)
 
   const [connectionState, setConnectionState] =
     useState<RTCPeerConnectionState>("new")
@@ -1366,6 +1374,19 @@ export default function DualCaptureClient({ roomCode }: Props) {
 
           <div className="flex items-center gap-1.5">
             <button
+              type="button"
+              onClick={() => setPoseGuideActive((v) => !v)}
+              className={`inline-flex items-center gap-1 rounded-full border px-3 py-2 text-[10px] font-semibold transition sm:text-xs ${
+                poseGuideActive
+                  ? "border-amoura-red-soft bg-amoura-red/25 text-amoura-cream"
+                  : "border-amoura-red-soft/20 bg-black/30 text-amoura-cream hover:border-amoura-red-soft/45"
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-amoura-red-soft" />
+              {poseGuideActive ? "Pose On" : "Pose Guide"}
+            </button>
+
+            <button
               onClick={toggleSwapView}
               className="rounded-full border border-amoura-red-soft/20 bg-black/30 px-3 py-2 text-[10px] font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45 sm:text-xs"
             >
@@ -1403,12 +1424,13 @@ export default function DualCaptureClient({ roomCode }: Props) {
         </header>
 
         <section className="relative min-h-0 flex-1 overflow-hidden rounded-[1.6rem] border border-amoura-red-soft/20 bg-black shadow-[0_0_70px_rgba(194,31,58,0.16)]">
-          <div className="absolute inset-0 grid grid-cols-2">
-            {displaySlots.map((slot) => (
+          <div className="absolute inset-0 grid grid-cols-2 gap-0">
+            {displaySlots.map((slot, idx) => (
               <JoinedVideoStage
                 key={slot.key}
                 label={slot.label}
                 name={slot.name}
+                align={idx === 0 ? "left" : "right"}
                 videoRef={slot.videoRef}
                 isLocal={slot.isLocal}
                 cameraReady={slot.cameraReady}
@@ -1418,6 +1440,16 @@ export default function DualCaptureClient({ roomCode }: Props) {
               />
             ))}
           </div>
+
+          <PoseGuideOverlay
+            active={poseGuideActive && !isResultReady}
+            poseIndex={poseIndex}
+            onPrev={() =>
+              setPoseIndex((i) => (i - 1 + DUAL_POSES.length) % DUAL_POSES.length)
+            }
+            onNext={() => setPoseIndex((i) => (i + 1) % DUAL_POSES.length)}
+            onExit={() => setPoseGuideActive(false)}
+          />
 
           <CaptureCenterOverlay
             title={stageTitle}
@@ -1499,6 +1531,18 @@ export default function DualCaptureClient({ roomCode }: Props) {
           </div>
         </footer>
       </section>
+
+      <PoseGuidePromptModal
+        open={posePromptOpen}
+        onAccept={() => {
+          setPoseGuideActive(true)
+          setPosePromptOpen(false)
+        }}
+        onDecline={() => {
+          setPoseGuideActive(false)
+          setPosePromptOpen(false)
+        }}
+      />
     </main>
   )
 }
@@ -1506,6 +1550,7 @@ export default function DualCaptureClient({ roomCode }: Props) {
 function JoinedVideoStage({
   label,
   name,
+  align,
   videoRef,
   isLocal = false,
   cameraReady,
@@ -1515,6 +1560,7 @@ function JoinedVideoStage({
 }: {
   label: string
   name: string
+  align: "left" | "right"
   videoRef: RefObject<HTMLVideoElement | null>
   isLocal?: boolean
   cameraReady: boolean
@@ -1523,7 +1569,7 @@ function JoinedVideoStage({
   onStartCamera?: () => void
 }) {
   return (
-    <section className="relative h-full min-h-[420px] overflow-hidden border-r border-white/10 last:border-r-0">
+    <section className="relative h-full min-h-[420px] overflow-hidden">
       <video
         ref={videoRef}
         autoPlay
@@ -1532,11 +1578,19 @@ function JoinedVideoStage({
         className={`h-full w-full object-cover ${isLocal ? "scale-x-[-1]" : ""}`}
       />
 
-      <div className="absolute left-2 top-2 rounded-full border border-white/10 bg-black/50 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-amoura-cream backdrop-blur sm:left-4 sm:top-4 sm:px-4 sm:py-2 sm:text-xs">
+      <div
+        className={`absolute top-2.5 rounded-full border border-white/15 bg-black/50 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-amoura-cream backdrop-blur-md sm:top-4 sm:px-3.5 sm:py-1.5 sm:text-xs ${
+          align === "left" ? "left-2.5 sm:left-4" : "right-2.5 sm:right-4"
+        }`}
+      >
         {label}
       </div>
 
-      <div className="absolute bottom-2 left-2 right-2 rounded-2xl border border-white/10 bg-black/45 px-3 py-2 text-center backdrop-blur sm:bottom-4 sm:left-4 sm:right-4">
+      <div
+        className={`absolute bottom-2.5 max-w-[78%] rounded-full border border-white/15 bg-black/50 px-3.5 py-1.5 backdrop-blur-md sm:bottom-4 ${
+          align === "left" ? "left-2.5 sm:left-4" : "right-2.5 sm:right-4"
+        }`}
+      >
         <p className="truncate text-xs font-semibold text-amoura-cream sm:text-sm">
           {name}
         </p>

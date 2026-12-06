@@ -67,6 +67,14 @@ export const BOOTH_FILTERS: FilterOption[] = [
       "saturate(114%) brightness(104%) contrast(98%) sepia(10%) hue-rotate(-10deg)",
   },
   {
+    id: "soft-peach",
+    name: "Soft Peach",
+    subtitle: "Flattering glow",
+    swatch: "linear-gradient(135deg, #ffd6ba 0%, #ff9aa2 100%)",
+    cssFilter: "brightness(106%) saturate(114%) contrast(97%) sepia(10%)",
+    canvasFilter: "brightness(106%) saturate(114%) contrast(97%) sepia(10%)",
+  },
+  {
     id: "velvet",
     name: "Velvet Noir",
     subtitle: "Moody crimson",
@@ -75,20 +83,12 @@ export const BOOTH_FILTERS: FilterOption[] = [
     canvasFilter: "contrast(114%) saturate(112%) brightness(96%) sepia(8%)",
   },
   {
-    id: "vintage",
-    name: "Vintage Film",
-    subtitle: "90s nostalgia",
-    swatch: "linear-gradient(135deg, #d8c3a5 0%, #7d5a4f 100%)",
-    cssFilter: "sepia(32%) contrast(106%) brightness(98%) saturate(92%)",
-    canvasFilter: "sepia(32%) contrast(106%) brightness(98%) saturate(92%)",
-  },
-  {
-    id: "film",
-    name: "B&W Film",
-    subtitle: "Classic mono",
-    swatch: "linear-gradient(135deg, #e5e5e5 0%, #262626 100%)",
-    cssFilter: "grayscale(100%) contrast(110%) brightness(102%)",
-    canvasFilter: "grayscale(100%) contrast(110%) brightness(102%)",
+    id: "cozy-cocoa",
+    name: "Cozy Cocoa",
+    subtitle: "Holiday warmth",
+    swatch: "linear-gradient(135deg, #d4a373 0%, #5c3a21 100%)",
+    cssFilter: "sepia(28%) contrast(108%) brightness(97%) saturate(115%)",
+    canvasFilter: "sepia(28%) contrast(108%) brightness(97%) saturate(115%)",
   },
   {
     id: "golden",
@@ -99,12 +99,44 @@ export const BOOTH_FILTERS: FilterOption[] = [
     canvasFilter: "sepia(24%) saturate(128%) brightness(105%) contrast(101%)",
   },
   {
+    id: "winter-frost",
+    name: "Winter Frost",
+    subtitle: "Crisp December",
+    swatch: "linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%)",
+    cssFilter: "brightness(106%) contrast(106%) saturate(88%) hue-rotate(8deg)",
+    canvasFilter: "brightness(106%) contrast(106%) saturate(88%) hue-rotate(8deg)",
+  },
+  {
     id: "fresh",
     name: "Cool Midnight",
     subtitle: "Crisp & clean",
     swatch: "linear-gradient(135deg, #a8dadc 0%, #3d5a80 100%)",
     cssFilter: "saturate(106%) brightness(103%) contrast(104%) hue-rotate(12deg)",
     canvasFilter: "saturate(106%) brightness(103%) contrast(104%) hue-rotate(12deg)",
+  },
+  {
+    id: "vintage",
+    name: "Vintage Film",
+    subtitle: "90s nostalgia",
+    swatch: "linear-gradient(135deg, #d8c3a5 0%, #7d5a4f 100%)",
+    cssFilter: "sepia(32%) contrast(106%) brightness(98%) saturate(92%)",
+    canvasFilter: "sepia(32%) contrast(106%) brightness(98%) saturate(92%)",
+  },
+  {
+    id: "cinematic",
+    name: "Cinema Fade",
+    subtitle: "Editorial contrast",
+    swatch: "linear-gradient(135deg, #52525b 0%, #18181b 100%)",
+    cssFilter: "contrast(118%) saturate(90%) brightness(96%)",
+    canvasFilter: "contrast(118%) saturate(90%) brightness(96%)",
+  },
+  {
+    id: "film",
+    name: "B&W Film",
+    subtitle: "Classic mono",
+    swatch: "linear-gradient(135deg, #e5e5e5 0%, #262626 100%)",
+    cssFilter: "grayscale(100%) contrast(110%) brightness(102%)",
+    canvasFilter: "grayscale(100%) contrast(110%) brightness(102%)",
   },
 ]
 
@@ -115,30 +147,3 @@ export type SingleSessionMeta = {
   shotCount: ShotCount
   filterId: string
 }
-
-export type PropAnchor = "eyes" | "forehead" | "halo"
-
-export type PropOption = {
-  id: string
-  name: string
-  emoji: string
-  anchor: PropAnchor
-  /** Fallback vertical position as fraction of frame height */
-  yRatio: number
-  /** Fallback font size as fraction of frame width */
-  sizeRatio: number
-  /** Multiplier relative to detected eye-to-eye distance */
-  faceScale: number
-}
-
-export const BOOTH_PROPS: PropOption[] = [
-  { id: "none", name: "None", emoji: "🚫", anchor: "eyes", yRatio: 0.4, sizeRatio: 0.16, faceScale: 1 },
-  { id: "shades", name: "Shades", emoji: "🕶️", anchor: "eyes", yRatio: 0.42, sizeRatio: 0.22, faceScale: 2.1 },
-  { id: "glasses", name: "Glasses", emoji: "👓", anchor: "eyes", yRatio: 0.42, sizeRatio: 0.22, faceScale: 2.1 },
-  { id: "nerd", name: "Round", emoji: "🥽", anchor: "eyes", yRatio: 0.42, sizeRatio: 0.21, faceScale: 2.0 },
-  { id: "crown", name: "Crown", emoji: "👑", anchor: "forehead", yRatio: 0.18, sizeRatio: 0.16, faceScale: 1.55 },
-  { id: "bow", name: "Ribbon", emoji: "🎀", anchor: "forehead", yRatio: 0.2, sizeRatio: 0.15, faceScale: 1.35 },
-  { id: "sparkles", name: "Sparkles", emoji: "✨", anchor: "halo", yRatio: 0.2, sizeRatio: 0.14, faceScale: 1.35 },
-  { id: "hearts", name: "Hearts", emoji: "💖", anchor: "halo", yRatio: 0.2, sizeRatio: 0.14, faceScale: 1.3 },
-  { id: "butterfly", name: "Butterfly", emoji: "🦋", anchor: "halo", yRatio: 0.22, sizeRatio: 0.13, faceScale: 1.25 },
-]

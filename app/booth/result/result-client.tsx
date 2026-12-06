@@ -51,6 +51,8 @@ type StripDesign = BaseDesign & {
       | "midnight"
       | "kawaii"
       | "retro"
+      | "christmas"
+      | "winter"
   }
 }
 
@@ -520,6 +522,306 @@ const STRIP_DESIGNS: StripDesign[] = [
       mutedText: "#f9a8d4",
       accent: "#ff5f7a",
       decoration: "retro",
+    },
+  },
+  {
+    kind: "strip",
+    id: "christmas-eve",
+    name: "Christmas Eve",
+    subtitle: "Pine green, holly red & warm gold.",
+    brand: "AmoreFrame",
+    accent: "🎄",
+    palette: ["#0f291e", "#b91c1c", "#fbbf24", "#fef3c7"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#1b4332_0%,#0f291e_55%,#071610_100%)]",
+    outerBorderClass: "border-amber-400/50",
+    photoFrameClass:
+      "border-amber-200/70 shadow-[0_14px_32px_rgba(0,0,0,0.45)]",
+    titleClass: "text-amber-100",
+    subtitleClass: "text-emerald-200",
+    canvas: {
+      background: "#0f291e",
+      border: "#fbbf24",
+      photoBorder: "#fde68a",
+      text: "#fef3c7",
+      mutedText: "#a7f3d0",
+      accent: "#f87171",
+      decoration: "christmas",
+    },
+  },
+  {
+    kind: "strip",
+    id: "candy-cane",
+    name: "Candy Cane",
+    subtitle: "Peppermint cream & festive crimson.",
+    brand: "AmoreFrame",
+    accent: "★",
+    palette: ["#fff5f5", "#dc2626", "#fecaca", "#7f1d1d"],
+    backgroundClass:
+      "bg-[linear-gradient(to_bottom,#fff5f5,#ffe4e6,#fecdd3)]",
+    outerBorderClass: "border-red-500/70",
+    photoFrameClass:
+      "border-red-600/80 shadow-[0_12px_28px_rgba(220,38,38,0.18)]",
+    titleClass: "text-red-900",
+    subtitleClass: "text-red-600",
+    canvas: {
+      background: "#fff5f5",
+      border: "#dc2626",
+      photoBorder: "#ef4444",
+      text: "#7f1d1d",
+      mutedText: "#b91c1c",
+      accent: "#dc2626",
+      decoration: "christmas",
+    },
+  },
+  {
+    kind: "strip",
+    id: "winter-wonderland",
+    name: "Winter Snow",
+    subtitle: "Icy glacier blue & frosted snow.",
+    brand: "AmoreFrame",
+    accent: "❄️",
+    palette: ["#e0f2fe", "#7dd3fc", "#0369a1", "#ffffff"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#f0f9ff_0%,#e0f2fe_50%,#bae6fd_100%)]",
+    outerBorderClass: "border-sky-300/80",
+    photoFrameClass:
+      "border-white shadow-[0_12px_30px_rgba(14,165,233,0.18)]",
+    titleClass: "text-sky-950",
+    subtitleClass: "text-sky-700",
+    canvas: {
+      background: "#e0f2fe",
+      border: "#38bdf8",
+      photoBorder: "#ffffff",
+      text: "#0c4a6e",
+      mutedText: "#0284c7",
+      accent: "#0369a1",
+      decoration: "winter",
+    },
+  },
+  {
+    kind: "strip",
+    id: "cozy-cocoa",
+    name: "Hot Cocoa",
+    subtitle: "Spiced mocha & marshmallow cream.",
+    brand: "AmoreFrame",
+    accent: "☕",
+    palette: ["#3b2314", "#8b5a2b", "#f5ebe0", "#d6ccc2"],
+    backgroundClass:
+      "bg-[linear-gradient(160deg,#4a2c1a_0%,#2b180e_60%,#1a0e07_100%)]",
+    outerBorderClass: "border-amber-200/35",
+    photoFrameClass:
+      "border-[#f5ebe0]/90 shadow-[0_14px_30px_rgba(0,0,0,0.45)]",
+    titleClass: "text-[#f5ebe0]",
+    subtitleClass: "text-amber-200/80",
+    canvas: {
+      background: "#2b180e",
+      border: "#d4a373",
+      photoBorder: "#f5ebe0",
+      text: "#f5ebe0",
+      mutedText: "#e6ccb2",
+      accent: "#ddb892",
+      decoration: "winter",
+    },
+  },
+  {
+    kind: "strip",
+    id: "december-nights",
+    name: "December Nights",
+    subtitle: "Midnight navy, silver frost & stars.",
+    brand: "AmoreFrame",
+    accent: "✦",
+    palette: ["#0b132b", "#1c2541", "#94a3b8", "#e2e8f0"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#1c2541_0%,#0b132b_55%,#050814_100%)]",
+    outerBorderClass: "border-slate-300/40",
+    photoFrameClass:
+      "border-slate-200/50 shadow-[0_14px_34px_rgba(148,163,184,0.18)]",
+    titleClass: "text-slate-100",
+    subtitleClass: "text-sky-200",
+    canvas: {
+      background: "#0b132b",
+      border: "#94a3b8",
+      photoBorder: "#cbd5e1",
+      text: "#f1f5f9",
+      mutedText: "#93c5fd",
+      accent: "#e2e8f0",
+      decoration: "winter",
+    },
+  },
+  {
+    kind: "strip",
+    id: "santa-velvet",
+    name: "Santa Velvet",
+    subtitle: "Holiday crimson with snowy trim.",
+    brand: "AmoreFrame",
+    accent: "🎁",
+    palette: ["#7f1d1d", "#dc2626", "#ffffff", "#fef2f2"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#b91c1c_0%,#7f1d1d_55%,#450a0a_100%)]",
+    outerBorderClass: "border-white/70",
+    photoFrameClass:
+      "border-white shadow-[0_14px_30px_rgba(0,0,0,0.38)]",
+    titleClass: "text-white",
+    subtitleClass: "text-red-100",
+    canvas: {
+      background: "#7f1d1d",
+      border: "#ffffff",
+      photoBorder: "#ffffff",
+      text: "#ffffff",
+      mutedText: "#fecaca",
+      accent: "#fde047",
+      decoration: "christmas",
+    },
+  },
+  {
+    kind: "strip",
+    id: "gingerbread-hug",
+    name: "Gingerbread",
+    subtitle: "Warm caramel & sugar icing borders.",
+    brand: "AmoreFrame",
+    accent: "🍪",
+    palette: ["#8c5327", "#b07d4f", "#fff8f0", "#f87171"],
+    backgroundClass:
+      "bg-[linear-gradient(to_bottom,#9c6644,#7f5539,#582f0e)]",
+    outerBorderClass: "border-[#fff8f0]/70",
+    photoFrameClass:
+      "border-[#fff8f0] shadow-[0_12px_28px_rgba(0,0,0,0.3)]",
+    titleClass: "text-[#fff8f0]",
+    subtitleClass: "text-amber-100",
+    canvas: {
+      background: "#7f5539",
+      border: "#fff8f0",
+      photoBorder: "#fff8f0",
+      text: "#fff8f0",
+      mutedText: "#fde68a",
+      accent: "#fca5a5",
+      decoration: "christmas",
+    },
+  },
+  {
+    kind: "strip",
+    id: "frosted-pine",
+    name: "Frosted Pine",
+    subtitle: "Sage evergreen & champagne frost.",
+    brand: "AmoreFrame",
+    accent: "❅",
+    palette: ["#1e3a2f", "#52796f", "#cad2c5", "#ffffff"],
+    backgroundClass:
+      "bg-[linear-gradient(to_bottom,#354f52,#2f3e46,#1b262c)]",
+    outerBorderClass: "border-emerald-200/45",
+    photoFrameClass:
+      "border-[#cad2c5] shadow-[0_14px_30px_rgba(0,0,0,0.35)]",
+    titleClass: "text-[#edf6f9]",
+    subtitleClass: "text-emerald-200",
+    canvas: {
+      background: "#2f3e46",
+      border: "#cad2c5",
+      photoBorder: "#edf6f9",
+      text: "#edf6f9",
+      mutedText: "#a7f3d0",
+      accent: "#d8f3dc",
+      decoration: "winter",
+    },
+  },
+  {
+    kind: "strip",
+    id: "new-years-eve",
+    name: "New Year Gold",
+    subtitle: "Obsidian night & champagne sparkle.",
+    brand: "AmoreFrame",
+    accent: "🥂",
+    palette: ["#09090b", "#eab308", "#fef08a", "#ffffff"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#27272a_0%,#09090b_55%,#000000_100%)]",
+    outerBorderClass: "border-yellow-400/55",
+    photoFrameClass:
+      "border-yellow-200/75 shadow-[0_14px_34px_rgba(234,179,8,0.2)]",
+    titleClass: "text-yellow-100",
+    subtitleClass: "text-yellow-300",
+    canvas: {
+      background: "#09090b",
+      border: "#eab308",
+      photoBorder: "#fef08a",
+      text: "#fef9c3",
+      mutedText: "#fde047",
+      accent: "#facc15",
+      decoration: "midnight",
+    },
+  },
+  {
+    kind: "strip",
+    id: "matcha-latte",
+    name: "Matcha Cream",
+    subtitle: "Soft matcha & oatmilk minimal.",
+    brand: "AmoreFrame",
+    accent: "🍵",
+    palette: ["#e9f5db", "#97a97c", "#718355", "#fefae0"],
+    backgroundClass:
+      "bg-[linear-gradient(to_bottom,#f4f9ec,#e9f5db,#cfe1b9)]",
+    outerBorderClass: "border-[#97a97c]/70",
+    photoFrameClass:
+      "border-white shadow-[0_12px_28px_rgba(113,131,85,0.18)]",
+    titleClass: "text-[#344e41]",
+    subtitleClass: "text-[#588157]",
+    canvas: {
+      background: "#e9f5db",
+      border: "#97a97c",
+      photoBorder: "#ffffff",
+      text: "#344e41",
+      mutedText: "#588157",
+      accent: "#588157",
+      decoration: "white",
+    },
+  },
+  {
+    kind: "strip",
+    id: "lavender-mist",
+    name: "Lavender Mist",
+    subtitle: "Dreamy lilac & soft periwinkle.",
+    brand: "AmoreFrame",
+    accent: "💜",
+    palette: ["#f3e8ff", "#d8b4fe", "#9333ea", "#ffffff"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#faf5ff_0%,#f3e8ff_50%,#e9d5ff_100%)]",
+    outerBorderClass: "border-purple-300/80",
+    photoFrameClass:
+      "border-white shadow-[0_12px_28px_rgba(147,51,234,0.16)]",
+    titleClass: "text-purple-950",
+    subtitleClass: "text-purple-600",
+    canvas: {
+      background: "#f3e8ff",
+      border: "#c084fc",
+      photoBorder: "#ffffff",
+      text: "#3b0764",
+      mutedText: "#7e22ce",
+      accent: "#a855f7",
+      decoration: "kawaii",
+    },
+  },
+  {
+    kind: "strip",
+    id: "newspaper-press",
+    name: "Daily Love",
+    subtitle: "Classic editorial newsprint press.",
+    brand: "THE AMORE TIMES",
+    accent: "❖",
+    palette: ["#f4f1ea", "#262626", "#737373", "#ffffff"],
+    backgroundClass:
+      "bg-[linear-gradient(to_bottom,#f6f3ec,#ede8dd,#e5dfd3)]",
+    outerBorderClass: "border-neutral-800/75",
+    photoFrameClass:
+      "border-neutral-900/85 shadow-[0_10px_24px_rgba(0,0,0,0.14)]",
+    titleClass: "text-neutral-900",
+    subtitleClass: "text-neutral-600",
+    canvas: {
+      background: "#f4f1ea",
+      border: "#262626",
+      photoBorder: "#171717",
+      text: "#171717",
+      mutedText: "#525252",
+      accent: "#262626",
+      decoration: "vintage",
     },
   },
 ]
@@ -1609,6 +1911,28 @@ function StripDecorations({
     )
   }
 
+  if (design.canvas.decoration === "christmas") {
+    return (
+      <div className={`pointer-events-none absolute inset-0 opacity-90 ${size}`}>
+        <span className="absolute left-3 top-3">🎄</span>
+        <span className="absolute right-3 top-3">❄️</span>
+        <span className="absolute left-3 bottom-3">🎁</span>
+        <span className="absolute right-3 bottom-3">★</span>
+      </div>
+    )
+  }
+
+  if (design.canvas.decoration === "winter") {
+    return (
+      <div className={`pointer-events-none absolute inset-0 opacity-85 ${size}`}>
+        <span className="absolute left-3 top-3">❄️</span>
+        <span className="absolute right-3 top-3">✧</span>
+        <span className="absolute left-3 bottom-3">❅</span>
+        <span className="absolute right-3 bottom-3">❄️</span>
+      </div>
+    )
+  }
+
   return (
     <div className="pointer-events-none absolute inset-4 rounded-[1.2rem] border border-black/10" />
   )
@@ -1917,6 +2241,22 @@ function drawCanvasDecorations(
     ctx.fillText("●", STRIP_WIDTH - 80, 82)
     ctx.fillText("◆", 80, stripHeight - 72)
     ctx.fillText("★", STRIP_WIDTH - 80, stripHeight - 72)
+  }
+
+  if (decoration === "christmas") {
+    ctx.font = `32px Arial`
+    ctx.fillText("🎄", 80, 82)
+    ctx.fillText("❄️", STRIP_WIDTH - 80, 82)
+    ctx.fillText("🎁", 80, stripHeight - 72)
+    ctx.fillText("★", STRIP_WIDTH - 80, stripHeight - 72)
+  }
+
+  if (decoration === "winter") {
+    ctx.font = `32px Arial`
+    ctx.fillText("❄️", 80, 82)
+    ctx.fillText("✧", STRIP_WIDTH - 80, 82)
+    ctx.fillText("❅", 80, stripHeight - 72)
+    ctx.fillText("❄️", STRIP_WIDTH - 80, stripHeight - 72)
   }
 
   if (decoration === "white") {
