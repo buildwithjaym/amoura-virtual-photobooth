@@ -7,14 +7,17 @@ import {
   Check,
   Download,
   Loader2,
-  PartyPopper,
-  Pencil,
   RefreshCcw,
   Rows3,
   Sparkles,
-  Wand2,
   X,
 } from "lucide-react"
+import { BoothStepper } from "@/components/booth/BoothStepper"
+import {
+  BOOTH_FILTERS,
+  SINGLE_PHOTOS_STORAGE_KEY,
+  type FilterOption as SharedFilterOption,
+} from "@/lib/booth/filters"
 
 type BaseDesign = {
   id: string
@@ -72,21 +75,15 @@ type CardDesign = BaseDesign & {
 
 type DesignOption = StripDesign | CardDesign
 
-type FilterOption = {
-  id: string
-  name: string
-  subtitle: string
-  cssFilter: string
-  canvasFilter: string
-}
+type FilterOption = SharedFilterOption
 
 type StickerSlot = "topLeft" | "topRight" | "bottomLeft" | "bottomRight"
 type StickerMap = Partial<Record<StickerSlot, string>>
 
 type WizardStep = "design" | "stickers" | "filters" | "caption" | "download"
 
-const STORAGE_KEY = "amoreframe_single_photos"
-const MAX_PHOTOS = 3
+const STORAGE_KEY = SINGLE_PHOTOS_STORAGE_KEY
+const MAX_PHOTOS = 4
 const MAX_CAPTION = 50
 
 const STRIP_WIDTH = 900
@@ -95,11 +92,16 @@ const PHOTO_HEIGHT = 560
 const TOP_PADDING = 110
 const GAP = 34
 const BOTTOM_PADDING = 190
-const STRIP_HEIGHT =
-  TOP_PADDING +
-  PHOTO_HEIGHT * MAX_PHOTOS +
-  GAP * (MAX_PHOTOS - 1) +
-  BOTTOM_PADDING
+
+function getStripHeight(photoCount: number) {
+  const count = Math.max(1, Math.min(MAX_PHOTOS, photoCount))
+  return (
+    TOP_PADDING +
+    PHOTO_HEIGHT * count +
+    GAP * (count - 1) +
+    BOTTOM_PADDING
+  )
+}
 
 const CARD_WIDTH = 760
 const CARD_HEIGHT = 1120
@@ -111,7 +113,24 @@ const STICKER_SLOTS: StickerSlot[] = [
   "bottomRight",
 ]
 
-const STICKER_OPTIONS = ["❤️", "✨", "🔥", "😂", "🎉", "📸", "🌸", "⭐"]
+const STICKER_OPTIONS = [
+  "🕶️",
+  "👓",
+  "👑",
+  "🎀",
+  "❤️",
+  "💖",
+  "✨",
+  "🦋",
+  "🔥",
+  "😂",
+  "🎉",
+  "📸",
+  "🌸",
+  "⭐",
+  "💘",
+  "💋",
+]
 
 const WIZARD_STEPS: { id: WizardStep; label: string }[] = [
   { id: "design", label: "Design" },
@@ -403,6 +422,106 @@ const STRIP_DESIGNS: StripDesign[] = [
       decoration: "kawaii",
     },
   },
+  {
+    kind: "strip",
+    id: "crimson-velvet",
+    name: "Crimson Velvet",
+    subtitle: "Deep AmoreFrame signature crimson-noir.",
+    brand: "AmoreFrame",
+    accent: "♥",
+    palette: ["#4b0916", "#c21f3a", "#ff5f7a", "#f8eeee"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#5b0c1c_0%,#24060d_52%,#0b0305_100%)]",
+    outerBorderClass: "border-amoura-red-soft/45",
+    photoFrameClass:
+      "border-amoura-pink/35 shadow-[0_16px_36px_rgba(194,31,58,0.28)]",
+    titleClass: "text-amoura-cream",
+    subtitleClass: "text-amoura-pink",
+    canvas: {
+      background: "#1c050a",
+      border: "#c21f3a",
+      photoBorder: "#f3a2b1",
+      text: "#f8eeee",
+      mutedText: "#f3a2b1",
+      accent: "#ff5f7a",
+      decoration: "romance",
+    },
+  },
+  {
+    kind: "strip",
+    id: "rose-gold-luxe",
+    name: "Rose Gold Luxe",
+    subtitle: "Warm champagne-blush & gilded glow.",
+    brand: "AmoreFrame",
+    accent: "✦",
+    palette: ["#230e14", "#e6b8a2", "#f3a2b1", "#f6e7df"],
+    backgroundClass:
+      "bg-[linear-gradient(160deg,#2a1017_0%,#15070b_55%,#090305_100%)]",
+    outerBorderClass: "border-amber-200/40",
+    photoFrameClass:
+      "border-amber-100/40 shadow-[0_14px_30px_rgba(230,184,162,0.18)]",
+    titleClass: "text-amber-50",
+    subtitleClass: "text-rose-200",
+    canvas: {
+      background: "#1a090e",
+      border: "#e6b8a2",
+      photoBorder: "#f6e7df",
+      text: "#fef3c7",
+      mutedText: "#f3a2b1",
+      accent: "#e6b8a2",
+      decoration: "noir",
+    },
+  },
+  {
+    kind: "strip",
+    id: "espresso-film",
+    name: "Espresso Film",
+    subtitle: "Warm analog film & cream borders.",
+    brand: "AmoreFrame",
+    accent: "●",
+    palette: ["#261812", "#d8c3a5", "#a47148", "#f6e7df"],
+    backgroundClass:
+      "bg-[linear-gradient(to_bottom,#261812,#170e0b,#0d0705)]",
+    outerBorderClass: "border-amber-800/60",
+    photoFrameClass:
+      "border-[#f6e7df]/85 shadow-[0_14px_32px_rgba(0,0,0,0.45)]",
+    titleClass: "text-[#f6e7df]",
+    subtitleClass: "text-amber-200/80",
+    canvas: {
+      background: "#1b100c",
+      border: "#a47148",
+      photoBorder: "#f6e7df",
+      text: "#f6e7df",
+      mutedText: "#d8c3a5",
+      accent: "#d8c3a5",
+      decoration: "vintage",
+    },
+  },
+  {
+    kind: "strip",
+    id: "y2k-cyber",
+    name: "Y2K Cyber",
+    subtitle: "Glossy plum & electric starlight.",
+    brand: "AmoreFrame",
+    accent: "★",
+    palette: ["#1e0a24", "#ff5f7a", "#c084fc", "#f8eeee"],
+    backgroundClass:
+      "bg-[radial-gradient(circle_at_top,#3b1146_0%,#190720_55%,#09030e_100%)]",
+    outerBorderClass: "border-fuchsia-400/45",
+    photoFrameClass:
+      "border-fuchsia-300/45 shadow-[0_14px_34px_rgba(192,132,252,0.22)]",
+    titleClass: "text-fuchsia-50",
+    subtitleClass: "text-pink-300",
+    canvas: {
+      background: "#190720",
+      border: "#e879f9",
+      photoBorder: "#f0abfc",
+      text: "#fdf4ff",
+      mutedText: "#f9a8d4",
+      accent: "#ff5f7a",
+      decoration: "retro",
+    },
+  },
 ]
 
 const CARD_DESIGNS: CardDesign[] = [
@@ -497,45 +616,7 @@ const CARD_DESIGNS: CardDesign[] = [
 
 const ALL_DESIGNS: DesignOption[] = [...STRIP_DESIGNS, ...CARD_DESIGNS]
 
-const FILTERS: FilterOption[] = [
-  {
-    id: "original",
-    name: "Original",
-    subtitle: "Natural tone",
-    cssFilter: "none",
-    canvasFilter: "none",
-  },
-  {
-    id: "warm",
-    name: "Warm Glow",
-    subtitle: "Soft and cozy",
-    cssFilter: "sepia(18%) saturate(118%) brightness(103%) contrast(102%)",
-    canvasFilter: "sepia(18%) saturate(118%) brightness(103%) contrast(102%)",
-  },
-  {
-    id: "dreamy",
-    name: "Dreamy Pink",
-    subtitle: "Romantic tint",
-    cssFilter:
-      "saturate(112%) brightness(104%) contrast(98%) sepia(8%) hue-rotate(-10deg)",
-    canvasFilter:
-      "saturate(112%) brightness(104%) contrast(98%) sepia(8%) hue-rotate(-10deg)",
-  },
-  {
-    id: "film",
-    name: "B&W Film",
-    subtitle: "Classic mono",
-    cssFilter: "grayscale(100%) contrast(108%) brightness(102%)",
-    canvasFilter: "grayscale(100%) contrast(108%) brightness(102%)",
-  },
-  {
-    id: "fresh",
-    name: "Fresh Air",
-    subtitle: "Cool and clean",
-    cssFilter: "saturate(106%) brightness(103%) hue-rotate(10deg)",
-    canvasFilter: "saturate(106%) brightness(103%) hue-rotate(10deg)",
-  },
-]
+const FILTERS: FilterOption[] = BOOTH_FILTERS
 
 export default function ResultClient() {
   const [photos, setPhotos] = useState<string[]>([])
@@ -547,10 +628,7 @@ export default function ResultClient() {
   const [caption, setCaption] = useState("")
   const [loading, setLoading] = useState(true)
   const [isDownloading, setIsDownloading] = useState(false)
-  const [wizardOpen, setWizardOpen] = useState(false)
   const [wizardStepIndex, setWizardStepIndex] = useState(0)
-
-  const hasAutoOpened = useRef(false)
 
   const selectedDesign =
     ALL_DESIGNS.find((design) => design.id === selectedDesignId) ??
@@ -584,29 +662,11 @@ export default function ResultClient() {
     }
   }, [])
 
-  useEffect(() => {
-    if (!loading && photos.length > 0 && !hasAutoOpened.current) {
-      hasAutoOpened.current = true
-      setWizardOpen(true)
-      setWizardStepIndex(0)
-    }
-  }, [loading, photos])
-
   const previewPhotos = useMemo(() => photos.slice(0, MAX_PHOTOS), [photos])
-
-  const filledStickerCount = STICKER_SLOTS.filter(
-    (slot) => stickers[slot]
-  ).length
 
   function retakePhotos() {
     sessionStorage.removeItem(STORAGE_KEY)
     window.location.href = "/booth/single"
-  }
-
-  function openWizardAt(stepId: WizardStep) {
-    const index = WIZARD_STEPS.findIndex((step) => step.id === stepId)
-    setWizardStepIndex(index === -1 ? 0 : index)
-    setWizardOpen(true)
   }
 
   function addSticker(emoji: string) {
@@ -634,8 +694,9 @@ export default function ResultClient() {
       const canvas = document.createElement("canvas")
 
       if (selectedDesign.kind === "strip") {
+        const stripHeight = getStripHeight(previewPhotos.length)
         canvas.width = STRIP_WIDTH
-        canvas.height = STRIP_HEIGHT
+        canvas.height = stripHeight
 
         const ctx = canvas.getContext("2d")
         if (!ctx) return
@@ -647,6 +708,7 @@ export default function ResultClient() {
           filter: selectedFilter,
           caption,
           stickers,
+          stripHeight,
         })
       } else {
         canvas.width = CARD_WIDTH
@@ -691,12 +753,6 @@ export default function ResultClient() {
       </main>
     )
   }
-
-  const captionLabel = selectedDesign.kind === "card" ? "Card name" : "Caption"
-  const stickerSummary =
-    filledStickerCount === 0
-      ? "None yet"
-      : `${filledStickerCount} added`
 
   return (
     <>
@@ -753,9 +809,13 @@ export default function ResultClient() {
               </div>
             </header>
 
-            <section className="mt-4 grid gap-4 lg:grid-cols-[minmax(230px,0.68fr)_minmax(360px,1fr)]">
-              <section className="rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/45 p-3 backdrop-blur-xl sm:p-5">
-                <div className="flex h-[500px] items-center justify-center sm:h-[590px] lg:h-[calc(100vh-9.75rem)] lg:min-h-[520px] lg:max-h-[680px]">
+            <div className="mt-3">
+              <BoothStepper currentStepIndex={2} />
+            </div>
+
+            <section className="mt-4 grid gap-4 lg:grid-cols-[minmax(280px,0.78fr)_minmax(0,1fr)]">
+              <section className="rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/45 p-4 backdrop-blur-xl sm:p-5">
+                <div className="flex h-[50dvh] min-h-[340px] items-center justify-center sm:h-[56dvh] lg:h-[calc(100dvh-11.5rem)] lg:min-h-[480px] lg:max-h-[720px]">
                   <div
                     key={`${selectedDesignId}-${selectedFilterId}-${caption}-${JSON.stringify(
                       stickers
@@ -788,136 +848,170 @@ export default function ResultClient() {
                 </div>
               </section>
 
-              <aside className="rounded-[1.6rem] border border-amoura-red-soft/20 bg-white/[0.035] p-5 lg:max-h-[calc(100vh-9.75rem)] lg:overflow-y-auto">
-                <div className="text-center">
-                  <p className="text-xs font-bold uppercase tracking-[0.24em] text-amoura-red-soft">
-                    Virtual Memory Booth
-                  </p>
-                  <h1 className="amoura-serif mt-3 text-3xl leading-none text-amoura-cream sm:text-4xl">
-                    Your memory, your way.
+              {/* Inline Stepper Studio (no modal) */}
+              <aside className="flex min-w-0 flex-col rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/50 p-4 backdrop-blur-2xl sm:p-5 lg:h-[calc(100dvh-9.5rem)] lg:min-h-[520px] lg:max-h-[760px]">
+                {/* Clickable Stepper Pills */}
+                <div className="flex items-center gap-1.5 overflow-x-auto pb-2 [scrollbar-width:none]">
+                  {WIZARD_STEPS.map((wizardStep, index) => {
+                    const active = index === wizardStepIndex
+                    const done = index < wizardStepIndex
+                    return (
+                      <button
+                        key={wizardStep.id}
+                        type="button"
+                        onClick={() => setWizardStepIndex(index)}
+                        className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                          active
+                            ? "bg-amoura-red text-white shadow-[0_0_18px_rgba(194,31,58,0.4)]"
+                            : done
+                              ? "border border-amoura-red-soft/35 bg-amoura-red/15 text-amoura-pink"
+                              : "border border-white/10 bg-white/[0.04] text-amoura-muted hover:text-amoura-cream"
+                        }`}
+                      >
+                        {index + 1}. {wizardStep.label}
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <div className="mt-2 flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                  <h1 className="amoura-serif text-2xl leading-none text-amoura-cream sm:text-3xl">
+                    {STEP_TITLES[WIZARD_STEPS[wizardStepIndex].id]}
                   </h1>
-                  <p className="mt-3 text-sm text-amoura-muted">
-                    Design, sticker, filter, and caption it — one guided step
-                    at a time.
-                  </p>
+                  {selectedDesign.kind === "card" && previewPhotos.length > 1 && (
+                    <div className="flex items-center gap-1">
+                      {previewPhotos.map((_, idx) => (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => setSelectedPhotoIndex(idx)}
+                          className={`h-7 w-7 rounded-full text-xs font-bold transition ${
+                            selectedPhotoIndex === idx
+                              ? "bg-amoura-red text-white"
+                              : "border border-white/15 bg-white/[0.05] text-amoura-muted hover:text-amoura-cream"
+                          }`}
+                          aria-label={`Use photo ${idx + 1} for card`}
+                        >
+                          {idx + 1}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
-                <button
-                  onClick={() => openWizardAt("design")}
-                  className="amoura-btn-primary mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-semibold"
-                >
-                  <Wand2 className="h-4 w-4" />
-                  Customize Your Memory
-                </button>
+                {/* Active Step Controls */}
+                <div className="mt-4 min-h-0 flex-1 overflow-y-auto pr-1">
+                  {WIZARD_STEPS[wizardStepIndex].id === "design" && (
+                    <DesignStep
+                      activeTab={activeTab}
+                      setActiveTab={setActiveTab}
+                      selectedDesignId={selectedDesignId}
+                      setSelectedDesignId={setSelectedDesignId}
+                      photos={previewPhotos}
+                      filter={selectedFilter}
+                    />
+                  )}
 
-                <div className="mt-6 grid gap-3 rounded-2xl border border-amoura-red-soft/15 bg-black/25 p-4">
-                  <SummaryRow
-                    label="Design"
-                    value={selectedDesign.name}
-                    onEdit={() => openWizardAt("design")}
-                  />
-                  <SummaryRow
-                    label="Stickers"
-                    value={stickerSummary}
-                    onEdit={() => openWizardAt("stickers")}
-                  />
-                  <SummaryRow
-                    label="Filter"
-                    value={selectedFilter.name}
-                    onEdit={() => openWizardAt("filters")}
-                  />
-                  <SummaryRow
-                    label={captionLabel}
-                    value={caption || "Not set"}
-                    onEdit={() => openWizardAt("caption")}
-                  />
+                  {WIZARD_STEPS[wizardStepIndex].id === "stickers" && (
+                    <StickerStep stickers={stickers} onAdd={addSticker} />
+                  )}
+
+                  {WIZARD_STEPS[wizardStepIndex].id === "filters" && (
+                    <FilterStep
+                      selectedFilterId={selectedFilterId}
+                      setSelectedFilterId={setSelectedFilterId}
+                    />
+                  )}
+
+                  {WIZARD_STEPS[wizardStepIndex].id === "caption" && (
+                    <CaptionStep
+                      kind={selectedDesign.kind}
+                      caption={caption}
+                      setCaption={setCaption}
+                    />
+                  )}
+
+                  {WIZARD_STEPS[wizardStepIndex].id === "download" && (
+                    <div className="space-y-4">
+                      <p className="text-sm leading-6 text-amoura-muted">
+                        Your {selectedDesign.kind === "card" ? "collectible card" : `${previewPhotos.length}-shot photostrip`} is ready to save.
+                      </p>
+
+                      <div className="grid gap-3">
+                        <button
+                          type="button"
+                          onClick={handleDownload}
+                          disabled={isDownloading}
+                          className="amoura-btn-primary inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
+                        >
+                          {isDownloading ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <Download className="h-4 w-4" />
+                          )}
+                          {isDownloading ? "Preparing image..." : "Download Image"}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={retakePhotos}
+                          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-amoura-red-soft/25 bg-black/35 px-6 py-3 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/50"
+                        >
+                          <RefreshCcw className="h-4 w-4" />
+                          Retake Photos
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3">
+                {/* Bottom Thumb-Friendly Stepper Navigation */}
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
                   <button
-                    onClick={handleDownload}
-                    disabled={isDownloading}
-                    className="amoura-btn-primary inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
+                    type="button"
+                    onClick={() =>
+                      setWizardStepIndex((current) => Math.max(0, current - 1))
+                    }
+                    className={`inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-amoura-red-soft/20 bg-black/35 px-5 py-2.5 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45 ${
+                      wizardStepIndex === 0 ? "invisible" : ""
+                    }`}
                   >
-                    {isDownloading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
+                    <ArrowLeft className="h-4 w-4" />
+                    Back
+                  </button>
+
+                  {wizardStepIndex < WIZARD_STEPS.length - 1 ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setWizardStepIndex((current) =>
+                          Math.min(WIZARD_STEPS.length - 1, current + 1)
+                        )
+                      }
+                      className="amoura-btn-primary inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
+                    >
+                      {wizardStepIndex === WIZARD_STEPS.length - 2
+                        ? "Review & Download"
+                        : "Next"}
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={handleDownload}
+                      disabled={isDownloading}
+                      className="amoura-btn-primary inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-70"
+                    >
                       <Download className="h-4 w-4" />
-                    )}
-                    Download
-                  </button>
-
-                  <button
-                    onClick={retakePhotos}
-                    className="inline-flex items-center justify-center gap-2 rounded-full border border-amoura-red-soft/20 bg-black/35 px-5 py-3.5 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45"
-                  >
-                    <RefreshCcw className="h-4 w-4" />
-                    Retake
-                  </button>
+                      Download
+                    </button>
+                  )}
                 </div>
               </aside>
             </section>
           </div>
         </section>
       </main>
-
-      {wizardOpen ? (
-        <WizardModal
-          photos={previewPhotos}
-          activeTab={activeTab}
-          setActiveTab={setActiveTab}
-          selectedDesign={selectedDesign}
-          selectedDesignId={selectedDesignId}
-          setSelectedDesignId={setSelectedDesignId}
-          selectedPhotoIndex={selectedPhotoIndex}
-          setSelectedPhotoIndex={setSelectedPhotoIndex}
-          stickers={stickers}
-          onAddSticker={addSticker}
-          onRemoveSticker={removeSticker}
-          selectedFilter={selectedFilter}
-          selectedFilterId={selectedFilterId}
-          setSelectedFilterId={setSelectedFilterId}
-          caption={caption}
-          setCaption={setCaption}
-          stepIndex={wizardStepIndex}
-          setStepIndex={setWizardStepIndex}
-          onClose={() => setWizardOpen(false)}
-          onDownload={handleDownload}
-          isDownloading={isDownloading}
-          onRetake={retakePhotos}
-        />
-      ) : null}
     </>
-  )
-}
-
-function SummaryRow({
-  label,
-  value,
-  onEdit,
-}: {
-  label: string
-  value: string
-  onEdit: () => void
-}) {
-  return (
-    <div className="flex items-center justify-between gap-3">
-      <div className="min-w-0">
-        <p className="text-[11px] uppercase tracking-wide text-amoura-muted">
-          {label}
-        </p>
-        <p className="truncate text-sm font-semibold text-amoura-cream">
-          {value}
-        </p>
-      </div>
-      <button
-        onClick={onEdit}
-        className="shrink-0 rounded-full border border-white/10 p-1.5 text-amoura-muted transition hover:text-amoura-cream"
-        aria-label={`Edit ${label}`}
-      >
-        <Pencil className="h-3.5 w-3.5" />
-      </button>
-    </div>
   )
 }
 
@@ -929,220 +1023,23 @@ function tabClass(active: boolean) {
   }`
 }
 
-function WizardModal({
-  photos,
-  activeTab,
-  setActiveTab,
-  selectedDesign,
-  selectedDesignId,
-  setSelectedDesignId,
-  selectedPhotoIndex,
-  setSelectedPhotoIndex,
-  stickers,
-  onAddSticker,
-  onRemoveSticker,
-  selectedFilter,
-  selectedFilterId,
-  setSelectedFilterId,
-  caption,
-  setCaption,
-  stepIndex,
-  setStepIndex,
-  onClose,
-  onDownload,
-  isDownloading,
-  onRetake,
-}: {
-  photos: string[]
-  activeTab: "strips" | "cards"
-  setActiveTab: (tab: "strips" | "cards") => void
-  selectedDesign: DesignOption
-  selectedDesignId: string
-  setSelectedDesignId: (id: string) => void
-  selectedPhotoIndex: number
-  setSelectedPhotoIndex: (index: number) => void
-  stickers: StickerMap
-  onAddSticker: (emoji: string) => void
-  onRemoveSticker: (slot: StickerSlot) => void
-  selectedFilter: FilterOption
-  selectedFilterId: string
-  setSelectedFilterId: (id: string) => void
-  caption: string
-  setCaption: (value: string) => void
-  stepIndex: number
-  setStepIndex: (updater: number | ((current: number) => number)) => void
-  onClose: () => void
-  onDownload: () => void
-  isDownloading: boolean
-  onRetake: () => void
-}) {
-  const step = WIZARD_STEPS[stepIndex].id
-  const isFirst = stepIndex === 0
-  const isBeforeLast = stepIndex === WIZARD_STEPS.length - 2
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-3 backdrop-blur-md sm:p-4">
-      <div className="animate-scaleIn flex max-h-[92vh] w-full max-w-lg flex-col overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-[#0b0608] shadow-2xl">
-        <div className="flex items-start justify-between gap-3 border-b border-white/5 px-5 pb-4 pt-5">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-amoura-red-soft">
-              Virtual Memory Booth
-            </p>
-            <h3 className="amoura-serif mt-1 text-2xl text-amoura-cream">
-              {STEP_TITLES[step]}
-            </h3>
-          </div>
-          <button
-            onClick={onClose}
-            className="shrink-0 rounded-full border border-white/10 p-2 text-amoura-muted transition hover:text-amoura-cream"
-            aria-label="Close"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        </div>
-
-        <div className="flex items-center justify-center gap-2 py-3">
-          {WIZARD_STEPS.map((wizardStep, index) => (
-            <button
-              key={wizardStep.id}
-              onClick={() => setStepIndex(index)}
-              aria-label={`Go to ${wizardStep.label}`}
-              className={`h-1.5 rounded-full transition-all ${
-                index === stepIndex
-                  ? "w-6 bg-amoura-red-soft"
-                  : index < stepIndex
-                    ? "w-1.5 bg-amoura-red-soft/50"
-                    : "w-1.5 bg-white/15"
-              }`}
-            />
-          ))}
-        </div>
-
-        <div className="flex-1 overflow-y-auto px-5 pb-2">
-          {step !== "download" && (
-            <div
-              key={`${selectedDesignId}-${selectedFilterId}-${selectedPhotoIndex}-${caption}-${JSON.stringify(
-                stickers
-              )}`}
-              className="animate-fadeIn mb-5 flex h-40 items-center justify-center sm:h-48"
-            >
-              {selectedDesign.kind === "strip" ? (
-                <StripPreview
-                  photos={photos}
-                  design={selectedDesign}
-                  filter={selectedFilter}
-                  caption={caption}
-                  stickers={stickers}
-                  onRemoveSticker={onRemoveSticker}
-                />
-              ) : (
-                <CardPreview
-                  photo={photos[selectedPhotoIndex] ?? photos[0]}
-                  design={selectedDesign}
-                  filter={selectedFilter}
-                  caption={caption}
-                  stickers={stickers}
-                  onRemoveSticker={onRemoveSticker}
-                />
-              )}
-            </div>
-          )}
-
-          {step === "design" && (
-            <DesignStep
-              activeTab={activeTab}
-              setActiveTab={setActiveTab}
-              selectedDesignId={selectedDesignId}
-              setSelectedDesignId={setSelectedDesignId}
-              previewPhoto={photos[0]}
-              filter={selectedFilter}
-            />
-          )}
-
-          {step === "stickers" && (
-            <StickerStep stickers={stickers} onAdd={onAddSticker} />
-          )}
-
-          {step === "filters" && (
-            <FilterStep
-              selectedFilterId={selectedFilterId}
-              setSelectedFilterId={setSelectedFilterId}
-            />
-          )}
-
-          {step === "caption" && (
-            <CaptionStep
-              kind={selectedDesign.kind}
-              caption={caption}
-              setCaption={setCaption}
-            />
-          )}
-
-          {step === "download" && (
-            <DownloadStep
-              selectedDesign={selectedDesign}
-              photo={photos[selectedPhotoIndex] ?? photos[0]}
-              photos={photos}
-              filter={selectedFilter}
-              caption={caption}
-              stickers={stickers}
-              onRemoveSticker={onRemoveSticker}
-              onDownload={onDownload}
-              isDownloading={isDownloading}
-              onRetake={onRetake}
-              onClose={onClose}
-            />
-          )}
-        </div>
-
-        {step !== "download" && (
-          <div
-            className="flex items-center justify-between gap-3 border-t border-white/5 px-5 pt-4"
-            style={{ paddingBottom: "max(env(safe-area-inset-bottom), 1.25rem)" }}
-          >
-            <button
-              onClick={() => setStepIndex((current) => Math.max(0, current - 1))}
-              className={`inline-flex items-center gap-1.5 rounded-full border border-amoura-red-soft/20 bg-black/35 px-5 py-3 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45 ${
-                isFirst ? "invisible" : ""
-              }`}
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back
-            </button>
-
-            <button
-              onClick={() =>
-                setStepIndex((current) =>
-                  Math.min(WIZARD_STEPS.length - 1, current + 1)
-                )
-              }
-              className="amoura-btn-primary inline-flex flex-1 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
-            >
-              {isBeforeLast ? "Review & Download" : "Next"}
-            </button>
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
 function DesignStep({
   activeTab,
   setActiveTab,
   selectedDesignId,
   setSelectedDesignId,
-  previewPhoto,
+  photos,
   filter,
 }: {
   activeTab: "strips" | "cards"
   setActiveTab: (tab: "strips" | "cards") => void
   selectedDesignId: string
   setSelectedDesignId: (id: string) => void
-  previewPhoto?: string
+  photos: string[]
   filter: FilterOption
 }) {
   const list: DesignOption[] = activeTab === "strips" ? STRIP_DESIGNS : CARD_DESIGNS
+  const previewPhoto = photos[0]
 
   return (
     <div>
@@ -1172,7 +1069,7 @@ function DesignStep({
               {design.kind === "strip" ? (
                 <StripPoster
                   design={design}
-                  photo={previewPhoto}
+                  photos={photos}
                   filter={filter}
                   active={active}
                 />
@@ -1306,127 +1203,6 @@ function CaptionStep({
   )
 }
 
-function DownloadStep({
-  selectedDesign,
-  photo,
-  photos,
-  filter,
-  caption,
-  stickers,
-  onRemoveSticker,
-  onDownload,
-  isDownloading,
-  onRetake,
-  onClose,
-}: {
-  selectedDesign: DesignOption
-  photo?: string
-  photos: string[]
-  filter: FilterOption
-  caption: string
-  stickers: StickerMap
-  onRemoveSticker: (slot: StickerSlot) => void
-  onDownload: () => void
-  isDownloading: boolean
-  onRetake: () => void
-  onClose: () => void
-}) {
-  return (
-    <div className="pb-2 text-center">
-      <div className="relative mx-auto mb-4 flex h-16 w-16 items-center justify-center">
-        <span className="absolute inset-0 animate-ping rounded-full bg-amoura-red-soft/30" />
-        <span
-          className="animate-fadeIn absolute -top-2 -left-6 text-lg"
-          style={{ animationDelay: "80ms" }}
-        >
-          ✨
-        </span>
-        <span
-          className="animate-fadeIn absolute -top-1 -right-6 text-lg"
-          style={{ animationDelay: "180ms" }}
-        >
-          🎉
-        </span>
-        <span
-          className="animate-fadeIn absolute -bottom-2 left-1/2 -translate-x-1/2 text-base"
-          style={{ animationDelay: "260ms" }}
-        >
-          💕
-        </span>
-        <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-amoura-red-soft/30 bg-amoura-red/15">
-          <PartyPopper className="h-7 w-7 text-amoura-red-soft" />
-        </div>
-      </div>
-
-      <h4 className="amoura-serif text-2xl text-amoura-cream">
-        Your memory is ready! 🎉
-      </h4>
-      <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-amoura-muted">
-        Take a look, then download it to keep forever.
-      </p>
-
-      <div className="animate-scaleIn relative mx-auto mt-5 flex h-56 items-center justify-center sm:h-64">
-        {selectedDesign.kind === "strip" ? (
-          <StripPreview
-            photos={photos}
-            design={selectedDesign}
-            filter={filter}
-            caption={caption}
-            stickers={stickers}
-            onRemoveSticker={onRemoveSticker}
-          />
-        ) : (
-          <CardPreview
-            photo={photo}
-            design={selectedDesign}
-            filter={filter}
-            caption={caption}
-            stickers={stickers}
-            onRemoveSticker={onRemoveSticker}
-          />
-        )}
-      </div>
-
-      <div className="mt-6 grid gap-2.5">
-        <button
-          onClick={onDownload}
-          disabled={isDownloading}
-          className="amoura-btn-primary inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
-        >
-          {isDownloading ? (
-            <>
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Preparing...
-            </>
-          ) : (
-            <>
-              <Download className="h-4 w-4" />
-              Download {selectedDesign.kind === "card" ? "Card" : "Strip"}
-            </>
-          )}
-        </button>
-
-        <div className="grid grid-cols-2 gap-2.5">
-          <button
-            onClick={onRetake}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-amoura-red-soft/20 bg-black/35 px-5 py-3 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45"
-          >
-            <RefreshCcw className="h-4 w-4" />
-            Retake
-          </button>
-          <button
-            onClick={onClose}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-amoura-red-soft/20 bg-black/35 px-5 py-3 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45"
-          >
-            <Check className="h-4 w-4" />
-            Done
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function StickerOverlay({
   stickers,
   onRemove,
@@ -1478,33 +1254,41 @@ function StripPreview({
   stickers: StickerMap
   onRemoveSticker?: (slot: StickerSlot) => void
 }) {
+  const displayPhotos = photos.slice(0, MAX_PHOTOS)
+  const stripHeight = getStripHeight(displayPhotos.length)
+
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden">
+    <div className="flex h-full w-full items-center justify-center p-1">
       <div
-        className={`relative flex h-[96%] max-h-[96%] w-auto max-w-full flex-col overflow-hidden rounded-[1.45rem] border p-2.5 shadow-2xl sm:p-3 ${design.backgroundClass} ${design.outerBorderClass}`}
-        style={{ aspectRatio: `${STRIP_WIDTH} / ${STRIP_HEIGHT}` }}
+        className={`relative flex h-full max-h-full w-auto max-w-full flex-col overflow-hidden rounded-[1.35rem] border p-2.5 shadow-2xl sm:p-3.5 ${design.backgroundClass} ${design.outerBorderClass}`}
+        style={{ aspectRatio: `${STRIP_WIDTH} / ${stripHeight}` }}
       >
         <StripDecorations design={design} />
         <StickerOverlay stickers={stickers} onRemove={onRemoveSticker} />
 
         <div className="relative z-10 shrink-0 text-center">
           <p
-            className={`text-[clamp(0.82rem,0.75vw+0.5rem,1.35rem)] font-bold ${design.titleClass}`}
+            className={`text-[clamp(0.75rem,0.7vw+0.42rem,1.25rem)] font-bold leading-tight ${design.titleClass}`}
           >
             {design.brand}
           </p>
           <p
-            className={`mt-0.5 text-[0.42rem] uppercase tracking-[0.22em] sm:text-[0.5rem] ${design.subtitleClass}`}
+            className={`mt-0.5 text-[0.4rem] uppercase tracking-[0.2em] sm:text-[0.48rem] ${design.subtitleClass}`}
           >
             {design.name}
           </p>
         </div>
 
-        <div className="relative z-10 mt-2 grid min-h-0 flex-1 grid-rows-3 gap-1.5 sm:gap-2">
-          {photos.slice(0, MAX_PHOTOS).map((photo, index) => (
+        <div
+          className="relative z-10 mt-1.5 grid min-h-0 flex-1 gap-1.5 sm:mt-2 sm:gap-2"
+          style={{
+            gridTemplateRows: `repeat(${Math.max(1, displayPhotos.length)}, minmax(0, 1fr))`,
+          }}
+        >
+          {displayPhotos.map((photo, index) => (
             <div
               key={`${photo}-${index}`}
-              className={`min-h-0 overflow-hidden rounded-[0.8rem] border-[3px] bg-black/10 sm:border-[4px] ${design.photoFrameClass}`}
+              className={`min-h-0 overflow-hidden rounded-[0.7rem] border-[2.5px] bg-black/10 sm:rounded-[0.8rem] sm:border-[3.5px] ${design.photoFrameClass}`}
             >
               <img
                 src={photo}
@@ -1517,19 +1301,19 @@ function StripPreview({
         </div>
 
         {caption ? (
-          <div className="relative z-10 mt-2 shrink-0 rounded-xl border border-white/10 bg-black/20 px-2 py-1.5 text-center">
+          <div className="relative z-10 mt-1.5 shrink-0 rounded-xl border border-white/10 bg-black/20 px-2 py-1 text-center sm:mt-2 sm:py-1.5">
             <p
-              className={`truncate text-[0.52rem] leading-3 sm:text-[0.66rem] sm:leading-4 ${design.titleClass}`}
+              className={`truncate text-[0.5rem] leading-3 sm:text-[0.64rem] sm:leading-4 ${design.titleClass}`}
             >
               {caption}
             </p>
           </div>
         ) : null}
 
-        <div className={`relative z-10 mt-2 shrink-0 text-center ${design.titleClass}`}>
-          <p className="text-base leading-none sm:text-lg">{design.accent}</p>
+        <div className={`relative z-10 mt-1 shrink-0 text-center sm:mt-1.5 ${design.titleClass}`}>
+          <p className="text-sm leading-none sm:text-base">{design.accent}</p>
           <p
-            className={`mt-0.5 text-[0.38rem] uppercase tracking-[0.16em] sm:text-[0.46rem] ${design.subtitleClass}`}
+            className={`mt-0.5 text-[0.36rem] uppercase tracking-[0.16em] sm:text-[0.44rem] ${design.subtitleClass}`}
           >
             Captured with love
           </p>
@@ -1555,9 +1339,9 @@ function CardPreview({
   onRemoveSticker?: (slot: StickerSlot) => void
 }) {
   return (
-    <div className="flex h-full w-full items-center justify-center overflow-hidden">
+    <div className="flex h-full w-full items-center justify-center p-1">
       <div
-        className={`relative flex h-[96%] max-h-[96%] w-auto max-w-full flex-col overflow-hidden rounded-[1.75rem] border-[3px] p-3 shadow-2xl sm:p-4 ${design.backgroundClass} ${design.outerBorderClass}`}
+        className={`relative flex h-full max-h-full w-auto max-w-full flex-col overflow-hidden rounded-[1.5rem] border-[3px] p-3 shadow-2xl sm:rounded-[1.75rem] sm:p-4 ${design.backgroundClass} ${design.outerBorderClass}`}
         style={{ aspectRatio: `${CARD_WIDTH} / ${CARD_HEIGHT}` }}
       >
         <div
@@ -1629,18 +1413,29 @@ function CardPreview({
 
 function StripPoster({
   design,
-  photo,
+  photos,
   filter,
   active,
 }: {
   design: StripDesign
-  photo?: string
+  photos: string[]
   filter: FilterOption
   active: boolean
 }) {
+  const slotCount = Math.max(1, Math.min(MAX_PHOTOS, photos.length || 3))
+  const slots = Array.from({ length: slotCount }, (_, i) => photos[i])
+  const aspectClass =
+    slotCount === 1
+      ? "aspect-[9/11]"
+      : slotCount === 2
+        ? "aspect-[9/17]"
+        : slotCount === 4
+          ? "aspect-[9/28]"
+          : "aspect-[9/24]"
+
   return (
     <div
-      className={`relative mx-auto aspect-[9/24] w-full max-w-[170px] overflow-hidden rounded-[1.2rem] border p-2.5 transition ${design.backgroundClass} ${
+      className={`relative mx-auto ${aspectClass} w-full max-w-[170px] overflow-hidden rounded-[1.2rem] border p-2.5 transition ${design.backgroundClass} ${
         active
           ? "border-amoura-red-soft shadow-[0_0_35px_rgba(194,31,58,0.2)]"
           : design.outerBorderClass
@@ -1659,7 +1454,7 @@ function StripPoster({
       </div>
 
       <div className="relative z-10 mt-2 grid gap-1.5">
-        {[0, 1, 2].map((index) => (
+        {slots.map((photo, index) => (
           <div
             key={index}
             className={`overflow-hidden rounded-md border-[2px] ${design.photoFrameClass}`}
@@ -1826,6 +1621,7 @@ async function drawStrip({
   filter,
   caption,
   stickers,
+  stripHeight,
 }: {
   ctx: CanvasRenderingContext2D
   photos: string[]
@@ -1833,13 +1629,14 @@ async function drawStrip({
   filter: FilterOption
   caption: string
   stickers: StickerMap
+  stripHeight: number
 }) {
   drawRoundedRect(
     ctx,
     0,
     0,
     STRIP_WIDTH,
-    STRIP_HEIGHT,
+    stripHeight,
     64,
     design.canvas.background
   )
@@ -1849,13 +1646,13 @@ async function drawStrip({
     24,
     24,
     STRIP_WIDTH - 48,
-    STRIP_HEIGHT - 48,
+    stripHeight - 48,
     46,
     design.canvas.border,
     8
   )
 
-  drawCanvasDecorations(ctx, design)
+  drawCanvasDecorations(ctx, design, stripHeight)
 
   ctx.textAlign = "center"
   ctx.fillStyle = design.canvas.text
@@ -1888,7 +1685,7 @@ async function drawStrip({
 
   if (caption) {
     const captionBoxX = 120
-    const captionBoxY = STRIP_HEIGHT - 138
+    const captionBoxY = stripHeight - 138
     const captionBoxWidth = STRIP_WIDTH - 240
     const captionBoxHeight = 58
 
@@ -1921,14 +1718,14 @@ async function drawStrip({
 
     ctx.fillStyle = design.canvas.text
     ctx.font = "500 24px Arial, sans-serif"
-    ctx.fillText(caption, STRIP_WIDTH / 2, STRIP_HEIGHT - 100)
+    ctx.fillText(caption, STRIP_WIDTH / 2, stripHeight - 100)
   }
 
   ctx.fillStyle = design.canvas.accent
   ctx.font = "bold 42px Georgia, serif"
-  ctx.fillText(design.accent, STRIP_WIDTH / 2, STRIP_HEIGHT - 42)
+  ctx.fillText(design.accent, STRIP_WIDTH / 2, stripHeight - 42)
 
-  drawStickers(ctx, stickers, STRIP_WIDTH, STRIP_HEIGHT, 46, 64)
+  drawStickers(ctx, stickers, STRIP_WIDTH, stripHeight, 46, 64)
 }
 
 async function drawCard({
@@ -2067,7 +1864,8 @@ function drawStickers(
 
 function drawCanvasDecorations(
   ctx: CanvasRenderingContext2D,
-  design: StripDesign
+  design: StripDesign,
+  stripHeight: number
 ) {
   const decoration = design.canvas.decoration
 
@@ -2081,7 +1879,7 @@ function drawCanvasDecorations(
   if (decoration === "vintage") {
     ctx.globalAlpha = 0.3
 
-    for (let y = 44; y < STRIP_HEIGHT - 44; y += 44) {
+    for (let y = 44; y < stripHeight - 44; y += 44) {
       drawRoundedRect(ctx, 34, y, 24, 20, 5, design.canvas.text)
       drawRoundedRect(ctx, STRIP_WIDTH - 58, y, 24, 20, 5, design.canvas.text)
     }
@@ -2091,41 +1889,41 @@ function drawCanvasDecorations(
     ctx.font = `34px Georgia, serif`
     ctx.fillText("♥", 80, 82)
     ctx.fillText("♥", STRIP_WIDTH - 80, 82)
-    ctx.fillText("♡", 80, STRIP_HEIGHT - 72)
-    ctx.fillText("♡", STRIP_WIDTH - 80, STRIP_HEIGHT - 72)
+    ctx.fillText("♡", 80, stripHeight - 72)
+    ctx.fillText("♡", STRIP_WIDTH - 80, stripHeight - 72)
   }
 
   if (decoration === "noir" || decoration === "midnight") {
     ctx.font = `34px Georgia, serif`
     ctx.fillText("✦", 80, 82)
     ctx.fillText("☾", STRIP_WIDTH - 80, 88)
-    ctx.fillText("✧", 80, STRIP_HEIGHT - 72)
-    ctx.fillText("✦", STRIP_WIDTH - 80, STRIP_HEIGHT - 72)
+    ctx.fillText("✧", 80, stripHeight - 72)
+    ctx.fillText("✦", STRIP_WIDTH - 80, stripHeight - 72)
   }
 
   if (decoration === "barkada") {
     ctx.font = `32px Arial`
     ctx.fillText("🌼", 80, 82)
     ctx.fillText("😊", STRIP_WIDTH - 80, 90)
-    ctx.fillText("🌸", 76, STRIP_HEIGHT * 0.46)
-    ctx.fillText("🌈", STRIP_WIDTH - 76, STRIP_HEIGHT * 0.56)
-    ctx.fillText("✿", 82, STRIP_HEIGHT - 72)
-    ctx.fillText("🌼", STRIP_WIDTH - 82, STRIP_HEIGHT - 72)
+    ctx.fillText("🌸", 76, stripHeight * 0.46)
+    ctx.fillText("🌈", STRIP_WIDTH - 76, stripHeight * 0.56)
+    ctx.fillText("✿", 82, stripHeight - 72)
+    ctx.fillText("🌼", STRIP_WIDTH - 82, stripHeight - 72)
   }
 
   if (decoration === "retro") {
     ctx.font = `34px Georgia, serif`
     ctx.fillText("★", 80, 82)
     ctx.fillText("●", STRIP_WIDTH - 80, 82)
-    ctx.fillText("◆", 80, STRIP_HEIGHT - 72)
-    ctx.fillText("★", STRIP_WIDTH - 80, STRIP_HEIGHT - 72)
+    ctx.fillText("◆", 80, stripHeight - 72)
+    ctx.fillText("★", STRIP_WIDTH - 80, stripHeight - 72)
   }
 
   if (decoration === "white") {
     ctx.globalAlpha = 0.16
     ctx.strokeStyle = design.canvas.text
     ctx.lineWidth = 2
-    drawRoundedBorder(ctx, 44, 44, STRIP_WIDTH - 88, STRIP_HEIGHT - 88, 36)
+    drawRoundedBorder(ctx, 44, 44, STRIP_WIDTH - 88, stripHeight - 88, 36)
   }
 
   ctx.restore()
