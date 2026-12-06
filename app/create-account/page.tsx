@@ -14,6 +14,11 @@ import {
   X,
 } from "lucide-react"
 import { createClient } from "@/utils/supabase/client"
+import {
+  readPendingAuthNext,
+  sanitizeNextPath,
+  savePendingAuthNext,
+} from "@/lib/auth/redirect"
 
 export default function CreateAccountPage() {
   return (
@@ -35,6 +40,15 @@ function CreateAccountContent() {
   const supabase = createClient()
 
   const error = searchParams.get("error")
+  const rawNext = searchParams.get("next")
+  const nextPath = sanitizeNextPath(rawNext ?? readPendingAuthNext())
+  const isDualInvite = nextPath.startsWith("/booth/dual")
+
+  useEffect(() => {
+    if (rawNext) {
+      savePendingAuthNext(rawNext)
+    }
+  }, [rawNext])
 
   useEffect(() => {
     if (error) {
@@ -67,7 +81,7 @@ function CreateAccountContent() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${siteUrl}/auth/callback?intent=signup&next=/dashboard`,
+          redirectTo: `${siteUrl}/auth/callback?intent=signup&next=${encodeURIComponent(nextPath)}`,
           queryParams: {
             prompt: "select_account",
           },
@@ -157,6 +171,13 @@ function CreateAccountContent() {
                   Create Account
                 </p>
 
+                {isDualInvite && (
+                  <div className="mx-auto mb-3 inline-flex items-center gap-2 rounded-full border border-amoura-red-soft/30 bg-amoura-red/15 px-3.5 py-1.5 text-xs font-semibold text-amoura-pink">
+                    <Heart className="h-3.5 w-3.5 text-amoura-red-soft" />
+                    Dual Mode invite saved — you&apos;ll enter the room next
+                  </div>
+                )}
+
                 <h2 className="amoura-serif text-4xl leading-tight text-amoura-cream sm:text-5xl">
                   Join AmoreFrame.
                 </h2>
@@ -201,7 +222,11 @@ function CreateAccountContent() {
             <p className="mt-5 text-center text-sm text-amoura-muted">
               Already have an account?{" "}
               <Link
-                href="/login"
+                href={
+                  nextPath !== "/dashboard"
+                    ? `/login?next=${encodeURIComponent(nextPath)}`
+                    : "/login"
+                }
                 className="font-semibold text-amoura-red-soft transition hover:text-amoura-pink"
               >
                 Sign in

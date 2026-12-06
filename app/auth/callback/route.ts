@@ -59,12 +59,13 @@ export async function GET(request: Request) {
   if (intent === "signup" && !isNewUser) {
     await supabase.auth.signOut()
 
-    return NextResponse.redirect(
-      new URL(
-        "/login?message=existing_account",
-        requestUrl.origin
-      )
-    )
+    const loginUrl = new URL("/login", requestUrl.origin)
+    loginUrl.searchParams.set("message", "existing_account")
+    if (next && next !== "/dashboard") {
+      loginUrl.searchParams.set("next", next)
+    }
+
+    return NextResponse.redirect(loginUrl)
   }
 
   return NextResponse.redirect(new URL(next, requestUrl.origin))

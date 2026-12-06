@@ -13,6 +13,11 @@ import {
   X,
 } from "lucide-react"
 import { createClient } from "@/utils/supabase/client"
+import {
+  readPendingAuthNext,
+  sanitizeNextPath,
+  savePendingAuthNext,
+} from "@/lib/auth/redirect"
 
 export default function LoginPage() {
   return (
@@ -34,6 +39,15 @@ function LoginContent() {
 
   const message = searchParams.get("message")
   const error = searchParams.get("error")
+  const rawNext = searchParams.get("next")
+  const nextPath = sanitizeNextPath(rawNext ?? readPendingAuthNext())
+  const isDualInvite = nextPath.startsWith("/booth/dual")
+
+  useEffect(() => {
+    if (rawNext) {
+      savePendingAuthNext(rawNext)
+    }
+  }, [rawNext])
 
   useEffect(() => {
     if (message === "existing_account") {
@@ -72,7 +86,7 @@ function LoginContent() {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${siteUrl}/auth/callback?intent=login&next=/dashboard`,
+          redirectTo: `${siteUrl}/auth/callback?intent=login&next=${encodeURIComponent(nextPath)}`,
           queryParams: {
             prompt: "select_account",
           },
@@ -149,8 +163,14 @@ function LoginContent() {
           <div className="relative z-10 mt-10 text-center">
             <div className="mx-auto mb-4 flex w-fit items-center gap-2 rounded-full border border-amoura-red-soft/20 bg-white/[0.04] px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-amoura-pink">
               <Heart className="h-3.5 w-3.5" />
-              Welcome back
+              {isDualInvite ? "Dual Mode Invite" : "Welcome back"}
             </div>
+
+            {isDualInvite && (
+              <p className="mx-auto mb-3 max-w-xs rounded-full border border-amoura-red-soft/25 bg-amoura-red/15 px-3.5 py-1.5 text-xs font-semibold text-amoura-pink">
+                Sign in to jump straight into your partner&apos;s room
+              </p>
+            )}
 
             <h1 className="amoura-serif text-4xl leading-tight text-amoura-cream sm:text-5xl">
               Continue your memories.
@@ -185,7 +205,11 @@ function LoginContent() {
             <p className="text-amoura-muted">
               New to AmoreFrame?{" "}
               <Link
-                href="/create-account"
+                href={
+                  nextPath !== "/dashboard"
+                    ? `/create-account?next=${encodeURIComponent(nextPath)}`
+                    : "/create-account"
+                }
                 className="font-semibold text-amoura-red-soft transition hover:text-amoura-pink"
               >
                 Create an account

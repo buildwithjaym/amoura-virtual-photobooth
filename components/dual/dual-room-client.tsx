@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { motion } from "framer-motion"
 import {
   ArrowLeft,
   Camera,
@@ -10,9 +11,9 @@ import {
   Heart,
   Loader2,
   RefreshCcw,
-  Send,
   Users,
 } from "lucide-react"
+import { clearPendingAuthNext } from "@/lib/auth/redirect"
 import { createClient } from "@/utils/supabase/client"
 import {
   getDisplayName,
@@ -102,6 +103,7 @@ export default function DualRoomClient({ roomCode }: Props) {
       }
 
       setCurrentUserId(user.id)
+      clearPendingAuthNext()
 
       const { data: roomData, error: roomError } = await supabase
         .from("dual_rooms")
@@ -372,7 +374,12 @@ export default function DualRoomClient({ roomCode }: Props) {
         </header>
 
         <section className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <section className="rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/45 p-5 backdrop-blur-xl sm:p-7">
+          <motion.section
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.32, ease: "easeOut" }}
+            className="rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/45 p-5 backdrop-blur-xl sm:p-7"
+          >
             <div className="inline-flex items-center gap-2 rounded-full border border-amoura-red-soft/20 bg-amoura-red/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-amoura-red-soft">
               <Heart className="h-4 w-4" />
               Invite your partner
@@ -396,9 +403,10 @@ export default function DualRoomClient({ roomCode }: Props) {
               </p>
             </div>
 
-            <button
+            <motion.button
+              whileTap={{ scale: 0.98 }}
               onClick={copyLink}
-              className="amoura-btn-primary mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-4 text-sm font-semibold"
+              className="amoura-btn-primary mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-5 py-4 text-sm font-semibold"
             >
               {copied ? (
                 <>
@@ -411,10 +419,15 @@ export default function DualRoomClient({ roomCode }: Props) {
                   Copy Invite Link
                 </>
               )}
-            </button>
-          </section>
+            </motion.button>
+          </motion.section>
 
-          <aside className="rounded-[1.75rem] border border-amoura-red-soft/20 bg-[radial-gradient(circle_at_top,#25070f_0%,#0a0507_40%,#040404_100%)] p-5 backdrop-blur-xl sm:p-7">
+          <motion.aside
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.36, delay: 0.06, ease: "easeOut" }}
+            className="rounded-[1.75rem] border border-amoura-red-soft/20 bg-[radial-gradient(circle_at_top,#25070f_0%,#0a0507_40%,#040404_100%)] p-5 backdrop-blur-xl sm:p-7"
+          >
             <div className="grid gap-3 sm:grid-cols-2">
               <MemberStatusCard
                 title="Host"
@@ -502,7 +515,7 @@ export default function DualRoomClient({ roomCode }: Props) {
                 Room expires in {timeLeft}
               </p>
             </div>
-          </aside>
+          </motion.aside>
         </section>
       </section>
     </main>
@@ -543,11 +556,16 @@ function MemberStatusCard({
                 : "bg-amber-500/10 text-amber-200"
           }`}
         >
-          <span
-            className={`h-2 w-2 rounded-full ${
-              waiting ? "bg-zinc-400" : online ? "bg-emerald-400" : "bg-amber-300"
-            }`}
-          />
+          <span className="relative flex h-2 w-2">
+            {online && !waiting && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+            )}
+            <span
+              className={`relative inline-flex h-2 w-2 rounded-full ${
+                waiting ? "bg-zinc-400" : online ? "bg-emerald-400" : "bg-amber-300"
+              }`}
+            />
+          </span>
           {waiting ? "Waiting" : online ? "Online" : "Offline"}
         </span>
 
