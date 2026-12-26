@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 import { BoothStepper } from "@/components/booth/BoothStepper"
 import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverlay"
+import { PrintDispenseModal } from "@/components/booth/PrintDispenseModal"
 import {
   drawJpgTemplateStrip,
   getTemplatesForShotCount,
@@ -48,6 +49,9 @@ export default function ResultClient() {
   const [isDeveloping, setIsDeveloping] = useState(true)
   const [isDownloading, setIsDownloading] = useState(false)
   const [justDownloaded, setJustDownloaded] = useState(false)
+  const [printDataUrl, setPrintDataUrl] = useState<string | null>(null)
+  const [printFilename, setPrintFilename] = useState("amoreframe-photostrip.jpg")
+  const [showPrintModal, setShowPrintModal] = useState(false)
   const [wizardStepIndex, setWizardStepIndex] = useState(0)
 
   const availableTemplates = useMemo(
@@ -126,13 +130,12 @@ export default function ResultClient() {
         filter: selectedFilter,
       })
 
-      const link = document.createElement("a")
-      link.href = canvas.toDataURL("image/jpeg", 0.95)
-      link.download = `amoreframe-${selectedTemplate.id}-${selectedFilter.id}-${Date.now()}.jpg`
-      link.click()
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.95)
+      const filename = `amoreframe-${selectedTemplate.id}-${selectedFilter.id}-${Date.now()}.jpg`
 
-      setJustDownloaded(true)
-      window.setTimeout(() => setJustDownloaded(false), 2400)
+      setPrintDataUrl(dataUrl)
+      setPrintFilename(filename)
+      setShowPrintModal(true)
     } catch (error) {
       console.error("Download error:", error)
       alert("We could not download your photostrip. Please try again.")
@@ -427,6 +430,25 @@ export default function ResultClient() {
           </section>
         </div>
       </section>
+
+      <PrintDispenseModal
+        open={showPrintModal}
+        imageDataUrl={printDataUrl}
+        filename={printFilename}
+        templateName={selectedTemplate.name}
+        modeLabel="AmoreFrame Photostrip"
+        onPrintComplete={() => {
+          if (!printDataUrl) return
+          const link = document.createElement("a")
+          link.href = printDataUrl
+          link.download = printFilename
+          link.click()
+          setJustDownloaded(true)
+          window.setTimeout(() => setJustDownloaded(false), 2400)
+        }}
+        onClose={() => setShowPrintModal(false)}
+        onRetake={retakePhotos}
+      />
     </main>
   )
 }

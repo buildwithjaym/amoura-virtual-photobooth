@@ -16,7 +16,8 @@ const geistMono = Geist_Mono({
   display: "swap",
 })
 
-const siteUrl = "https://www.amoreframephotobooth.site"
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://www.amoreframephotobooth.site"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -27,9 +28,10 @@ export const metadata: Metadata = {
   },
 
   description:
-    "AmoreFrame is a romantic virtual photobooth for couples, dates, anniversaries, friends, and long-distance memories. Create beautiful photostrips together, even when apart.",
+    "Capture 1 to 4 shot photostrips with real-time camera filters, 18+ printed strip designs, and live Dual Mode for couples and friends. Free, mobile-first, and ready to share.",
 
   applicationName: "AmoreFrame",
+  referrer: "origin-when-cross-origin",
 
   keywords: [
     "AmoreFrame",
@@ -40,13 +42,13 @@ export const metadata: Metadata = {
     "date night photobooth",
     "long distance couple app",
     "long distance photobooth",
+    "dual mode photobooth",
     "photo strip maker",
-    "photostrip maker",
+    "2x6 photostrip maker",
     "mobile photobooth",
     "browser photobooth",
     "PWA photobooth",
-    "romantic photo booth",
-    "online photo strip",
+    "realtime camera filters",
   ],
 
   authors: [{ name: "AmoreFrame", url: siteUrl }],
@@ -81,7 +83,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AmoreFrame — Romantic Virtual Photobooth",
     description:
-      "Create romantic photostrips together, even from afar. AmoreFrame is made for couples, dates, anniversaries, friends, and long-distance memories.",
+      "Snap single or dual photostrips together with real-time filters, curated strip designs, and instant download & social sharing.",
     type: "website",
     url: "/",
     siteName: "AmoreFrame",
@@ -100,7 +102,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "AmoreFrame — Romantic Virtual Photobooth",
     description:
-      "Create beautiful photobooth memories with someone you love, even when apart.",
+      "Snap single or dual photostrips together with real-time filters and instant social sharing.",
     images: ["/images/amoreframe-og.png"],
   },
 
@@ -132,11 +134,27 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0B0507",
+  themeColor: "#090405",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+}
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "AmoreFrame",
+  url: siteUrl,
+  applicationCategory: "PhotographyApplication",
+  operatingSystem: "Any",
+  description:
+    "Romantic virtual photobooth for single and dual sessions with real-time filters, curated photostrip designs, and instant download and sharing.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
 }
 
 export default function RootLayout({
@@ -147,8 +165,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-[#0B0507] text-amoura-cream antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-[#030303] text-amoura-cream antialiased`}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         <PWARegister />
         <Analytics />
         {children}

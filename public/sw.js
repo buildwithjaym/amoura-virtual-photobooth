@@ -1,54 +1,137 @@
-const CACHE_NAME = "amoreframe-v1"
+const SHELL_CACHE = "amoreframe-shell-v2"
+const ASSET_CACHE = "amoreframe-assets-v2"
+const CURRENT_CACHES = [SHELL_CACHE, ASSET_CACHE]
 
-const STATIC_ASSETS = [
+const CORE_ASSETS = [
   "/",
+  "/offline",
   "/manifest.json",
   "/favicon.ico",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
   "/icons/apple-icon.png",
-  "/images/amoreframe-og.png"
+  "/images/amoreframe-og.png",
 ]
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches
+      .open(SHELL_CACHE)
+      .then((cache) =>
+        Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url)))
+      )
   )
-
   self.skipWaiting()
 })
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) =>
-      Promise.all(
-        cacheNames
-          .filter((cacheName) => cacheName !== CACHE_NAME)
-          .map((cacheName) => caches.delete(cacheName))
+    caches
+      .keys()
+      .then((cacheNames) =>
+        Promise.all(
+          cacheNames
+            .filter((name) => !CURRENT_CACHES.includes(name))
+            .map((name) => caches.delete(name))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   )
-
-  self.clients.claim()
 })
 
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") {
+    self.skipWaiting()
+  }
+})
+
+function isBypassPath(pathname) {
+  return (
+    pathname.startsWith("/auth") ||
+    pathname.startsWith("/api") ||
+    pathname.startsWith("/admin") ||
+    pathname.startsWith("/dashboard") ||
+    pathname.startsWith("/login") ||
+    pathname.startsWith("/create-account")
+  )
+}
+
+function isCacheFirstAsset(pathname) {
+  return (
+    pathname.startsWith("/photostrips/") ||
+    pathname.startsWith("/_next/static/") ||
+    pathname.startsWith("/icons/") ||
+    pathname.startsWith("/images/")
+  )
+}
+
 self.addEventListener("fetch", (event) => {
-  const requestUrl = new URL(event.request.url)
+  const { request } = event
+  if (request.method !== "GET") return
 
-  if (event.request.method !== "GET") return
+  const requestUrl = new URL(request.url)
 
-  if (
-    requestUrl.pathname.startsWith("/auth") ||
-    requestUrl.pathname.startsWith("/dashboard") ||
-    requestUrl.pathname.startsWith("/login") ||
-    requestUrl.pathname.startsWith("/create-account")
-  ) {
+  // Only handle same-origin requests so Supabase/analytics stay live
+  if (requestUrl.origin !== self.location.origin) return
+
+  if (isBypassPath(requestUrl.pathname)) return
+
+  // Cache-first for static assets & 2x6 photostrip templates
+  if (isCacheFirstAsset(requestUrl.pathname)) {
+    event.respondWith(
+      caches.open(ASSET_CACHE).then(async (cache) => {
+        const cached = await cache.match(request)
+        if (cached) return cached
+
+        try {
+          const response = await fetch(request)
+          if (response && response.status === 200) {
+            cache.put(request, response.clone())
+          }
+          return response
+        } catch {
+          return cached || Response.error()
+        }
+      })
+    )
     return
   }
 
+  // Network-first for navigations with offline fallback
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone()
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy))
+          }
+          return response
+        })
+        .catch(async () => {
+          const cached = await caches.match(request)
+          if (cached) return cached
+          const offlineFallback = await caches.match("/offline")
+          return offlineFallback || Response.error()
+        })
+    )
+    return
+  }
+
+  // Stale-while-revalidate for other same-origin GET requests
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      return cachedResponse || fetch(event.request)
+    caches.match(request).then((cached) => {
+      const networkFetch = fetch(request)
+        .then((response) => {
+          if (response && response.status === 200) {
+            const copy = response.clone()
+            caches.open(SHELL_CACHE).then((cache) => cache.put(request, copy))
+          }
+          return response
+        })
+        .catch(() => cached)
+
+      return cached || networkFetch
     })
   )
 })

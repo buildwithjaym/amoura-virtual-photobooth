@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react"
 import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverlay"
+import { PrintDispenseModal } from "@/components/booth/PrintDispenseModal"
 import {
   drawJpgTemplateStrip,
   getTemplatesForShotCount,
@@ -52,6 +53,9 @@ export default function DualResultClient() {
   const [isDeveloping, setIsDeveloping] = useState(true)
   const [isDownloading, setIsDownloading] = useState(false)
   const [justDownloaded, setJustDownloaded] = useState(false)
+  const [printDataUrl, setPrintDataUrl] = useState<string | null>(null)
+  const [printFilename, setPrintFilename] = useState("amoreframe-dual-strip.jpg")
+  const [showPrintModal, setShowPrintModal] = useState(false)
   const [wizardStepIndex, setWizardStepIndex] = useState(0)
 
   useEffect(() => {
@@ -136,13 +140,12 @@ export default function DualResultClient() {
         filter: selectedFilter,
       })
 
-      const link = document.createElement("a")
-      link.href = canvas.toDataURL("image/jpeg", 0.95)
-      link.download = `amoreframe-dual-${selectedTemplate.id}-${data.roomCode}.jpg`
-      link.click()
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.95)
+      const filename = `amoreframe-dual-${selectedTemplate.id}-${data.roomCode}.jpg`
 
-      setJustDownloaded(true)
-      window.setTimeout(() => setJustDownloaded(false), 2400)
+      setPrintDataUrl(dataUrl)
+      setPrintFilename(filename)
+      setShowPrintModal(true)
     } catch (error) {
       console.error("Dual download error:", error)
       alert("We could not generate the photostrip. Please try again.")
@@ -431,6 +434,25 @@ export default function DualResultClient() {
           </section>
         </div>
       </section>
+
+      <PrintDispenseModal
+        open={showPrintModal}
+        imageDataUrl={printDataUrl}
+        filename={printFilename}
+        templateName={selectedTemplate.name}
+        modeLabel={`${data.hostName} & ${data.partnerName} · AmoreFrame Dual Strip`}
+        onPrintComplete={() => {
+          if (!printDataUrl) return
+          const link = document.createElement("a")
+          link.href = printDataUrl
+          link.download = printFilename
+          link.click()
+          setJustDownloaded(true)
+          window.setTimeout(() => setJustDownloaded(false), 2400)
+        }}
+        onClose={() => setShowPrintModal(false)}
+        onRetake={retake}
+      />
     </main>
   )
 }

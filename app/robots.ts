@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next"
 
 const baseUrl =
-  process.env.NEXT_PUBLIC_APP_URL || "https://www.amoreframephotobooth.site"
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
+  "https://www.amoreframephotobooth.site"
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,28 +12,8 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         disallow: [
-          "/dashboard",
-          "/dashboard/",
-          "/auth/",
-          "/login",
-          "/create-account",
-        ],
-      },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: [
-          "/dashboard",
-          "/dashboard/",
-          "/auth/",
-          "/login",
-          "/create-account",
-        ],
-      },
-      {
-        userAgent: "Bingbot",
-        allow: "/",
-        disallow: [
+          "/admin",
+          "/admin/",
           "/dashboard",
           "/dashboard/",
           "/auth/",
