@@ -9,19 +9,20 @@ import {
   Download,
   Loader2,
   RefreshCcw,
+  Sparkles,
 } from "lucide-react"
 import { BoothStepper } from "@/components/booth/BoothStepper"
 import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverlay"
 import {
+  drawJpgTemplateStrip,
   getTemplatesForShotCount,
+  JpgStripPreview,
   STRIP_2X6_HEIGHT,
   STRIP_2X6_WIDTH,
-  type JpgStripTemplate,
 } from "@/components/photostrips"
 import {
   BOOTH_FILTERS,
   SINGLE_PHOTOS_STORAGE_KEY,
-  type FilterOption,
 } from "@/lib/booth/filters"
 
 type WizardStep = "design" | "save"
@@ -35,7 +36,7 @@ const WIZARD_STEPS: { id: WizardStep; label: string }[] = [
 ]
 
 const STEP_TITLES: Record<WizardStep, string> = {
-  design: "Pick your 2×6 strip",
+  design: "Pick your photostrip",
   save: "Filter & Download",
 }
 
@@ -46,6 +47,7 @@ export default function ResultClient() {
   const [loading, setLoading] = useState(true)
   const [isDeveloping, setIsDeveloping] = useState(true)
   const [isDownloading, setIsDownloading] = useState(false)
+  const [justDownloaded, setJustDownloaded] = useState(false)
   const [wizardStepIndex, setWizardStepIndex] = useState(0)
 
   const availableTemplates = useMemo(
@@ -108,6 +110,7 @@ export default function ResultClient() {
 
     try {
       setIsDownloading(true)
+      setJustDownloaded(false)
 
       const canvas = document.createElement("canvas")
       canvas.width = STRIP_2X6_WIDTH
@@ -119,14 +122,17 @@ export default function ResultClient() {
       await drawJpgTemplateStrip({
         ctx,
         template: selectedTemplate,
-        photos,
+        media: { mode: "single", photos },
         filter: selectedFilter,
       })
 
       const link = document.createElement("a")
       link.href = canvas.toDataURL("image/jpeg", 0.95)
-      link.download = `amoreframe-2x6-${selectedTemplate.id}-${selectedFilter.id}-${Date.now()}.jpg`
+      link.download = `amoreframe-${selectedTemplate.id}-${selectedFilter.id}-${Date.now()}.jpg`
       link.click()
+
+      setJustDownloaded(true)
+      window.setTimeout(() => setJustDownloaded(false), 2400)
     } catch (error) {
       console.error("Download error:", error)
       alert("We could not download your photostrip. Please try again.")
@@ -141,7 +147,7 @@ export default function ResultClient() {
         <div className="text-center">
           <Loader2 className="mx-auto h-8 w-8 animate-spin text-amoura-red-soft" />
           <p className="mt-4 text-amoura-muted">
-            Preparing your 2×6 photostrip...
+            Preparing your photostrip...
           </p>
         </div>
       </main>
@@ -167,7 +173,7 @@ export default function ResultClient() {
                   Memory Booth
                 </p>
                 <p className="text-xs text-amoura-muted">
-                  2×6 Photostrip · Choose Strip → Filter &amp; Save
+                  Choose Strip → Filter &amp; Save
                 </p>
               </div>
             </div>
@@ -178,11 +184,12 @@ export default function ResultClient() {
           </div>
 
           <section className="mt-4 grid gap-4 lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1fr)]">
-            {/* Left: Full 2x6 Preview */}
+            {/* Left: Full Strip Preview */}
             <section className="relative flex flex-col justify-between rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/45 p-4 backdrop-blur-xl sm:p-5">
               <div className="mb-2 flex items-center justify-between gap-2 text-xs">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amoura-red-soft/25 bg-amoura-red/10 px-3 py-1 font-semibold text-amoura-pink">
-                  2×6 in Print · {selectedTemplate.slots.length} Frames
+                  {selectedTemplate.slots.length}{" "}
+                  {selectedTemplate.slots.length === 1 ? "Frame" : "Frames"}
                 </span>
                 <span className="text-amoura-muted">{selectedTemplate.name}</span>
               </div>
@@ -194,12 +201,12 @@ export default function ResultClient() {
                       key="processing"
                       label={
                         isDownloading
-                          ? "Exporting 2×6 print..."
-                          : "Developing your 2×6 strip..."
+                          ? "Downloading your photostrip..."
+                          : "Developing your photostrip..."
                       }
                       sublabel={
                         isDownloading
-                          ? "Rendering high-resolution 600×1800 JPG"
+                          ? "Rendering high-resolution print"
                           : "Placing your shots into the photostrip"
                       }
                     />
@@ -212,8 +219,9 @@ export default function ResultClient() {
                       className="flex h-full w-full items-center justify-center"
                     >
                       <JpgStripPreview
+                        fit="stage"
                         template={selectedTemplate}
-                        photos={photos}
+                        media={{ mode: "single", photos }}
                         filter={selectedFilter}
                       />
                     </motion.div>
@@ -253,9 +261,9 @@ export default function ResultClient() {
                 </h1>
               </div>
 
-              <div className="mt-4 min-h-0 flex-1 overflow-y-auto pr-1">
+              <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
                 {WIZARD_STEPS[wizardStepIndex].id === "design" && (
-                  <div className="grid grid-cols-2 gap-3 pb-2 sm:grid-cols-3">
+                  <div className="grid grid-cols-2 gap-3 pb-2 pt-1 sm:grid-cols-3">
                     {availableTemplates.map((template) => {
                       const active = template.designId === selectedTemplate.designId
                       return (
@@ -273,14 +281,17 @@ export default function ResultClient() {
                           }`}
                         >
                           {template.popular && (
-                            <span className="absolute -top-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-gradient-to-r from-amoura-red to-amoura-red-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(255,95,122,0.5)]">
-                              ★ Popular
+                            <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amoura-red to-amoura-red-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(255,95,122,0.45)]">
+                              <Sparkles className="h-2.5 w-2.5" />
+                              Popular
                             </span>
                           )}
-                          <div className="relative mt-1 w-full max-w-[115px] overflow-hidden rounded-lg shadow-lg">
+
+                          <div className="relative w-full max-w-[108px] overflow-hidden rounded-lg shadow-lg">
                             <JpgStripPreview
+                              fit="thumb"
                               template={template}
-                              photos={photos}
+                              media={{ mode: "single", photos }}
                               filter={selectedFilter}
                             />
                             {active && (
@@ -303,7 +314,7 @@ export default function ResultClient() {
                 )}
 
                 {WIZARD_STEPS[wizardStepIndex].id === "save" && (
-                  <div className="space-y-5 pb-2">
+                  <div className="space-y-4 pb-2">
                     <div>
                       <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-amoura-muted">
                         Choose Filter
@@ -340,35 +351,19 @@ export default function ResultClient() {
                       </div>
                     </div>
 
-                    <div className="grid gap-2.5 pt-1">
-                      <button
-                        type="button"
-                        onClick={handleDownload}
-                        disabled={isDownloading}
-                        className="amoura-btn-primary inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-70"
-                      >
-                        {isDownloading ? (
-                          <Loader2 className="h-4 w-4 animate-spin" />
-                        ) : (
-                          <Download className="h-4 w-4" />
-                        )}
-                        {isDownloading ? "Exporting 2×6 JPG..." : "Download 2×6 Photostrip"}
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={retakePhotos}
-                        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-amoura-red-soft/25 bg-black/35 px-6 py-2.5 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/50"
-                      >
-                        <RefreshCcw className="h-4 w-4" />
-                        Retake Photos
-                      </button>
-                    </div>
+                    <button
+                      type="button"
+                      onClick={retakePhotos}
+                      className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full border border-amoura-red-soft/25 bg-black/35 px-6 py-2.5 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/50"
+                    >
+                      <RefreshCcw className="h-4 w-4" />
+                      Retake Photos
+                    </button>
                   </div>
                 )}
               </div>
 
-              {/* Bottom Thumb-Zone Navigation */}
+              {/* Single Bottom Action Bar (No Redundant Download Buttons) */}
               <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/10 pt-3">
                 <button
                   type="button"
@@ -382,23 +377,50 @@ export default function ResultClient() {
                 </button>
 
                 {wizardStepIndex === 0 ? (
-                  <button
+                  <motion.button
                     type="button"
+                    whileTap={{ scale: 0.97 }}
                     onClick={() => setWizardStepIndex(1)}
-                    className="amoura-btn-primary inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
+                    className="amoura-btn-primary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold"
                   >
                     Next · Filter &amp; Save
-                  </button>
+                  </motion.button>
                 ) : (
-                  <button
+                  <motion.button
                     type="button"
+                    whileHover={{ scale: 1.01 }}
+                    whileTap={{ scale: 0.96 }}
                     onClick={handleDownload}
                     disabled={isDownloading}
-                    className="amoura-btn-primary inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold disabled:opacity-70"
+                    className="amoura-btn-primary relative inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold shadow-[0_0_28px_rgba(194,31,58,0.45)] disabled:opacity-75"
                   >
-                    <Download className="h-4 w-4" />
-                    Download 2×6
-                  </button>
+                    {isDownloading ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Downloading Photostrip...
+                      </>
+                    ) : justDownloaded ? (
+                      <>
+                        <Check className="h-4 w-4" />
+                        Photostrip Saved!
+                      </>
+                    ) : (
+                      <>
+                        <motion.span
+                          animate={{ y: [0, 2, 0] }}
+                          transition={{
+                            duration: 1.5,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                          }}
+                          className="inline-flex"
+                        >
+                          <Download className="h-4 w-4" />
+                        </motion.span>
+                        Download Photostrip
+                      </>
+                    )}
+                  </motion.button>
                 )}
               </div>
             </aside>
@@ -407,135 +429,4 @@ export default function ResultClient() {
       </section>
     </main>
   )
-}
-
-function JpgStripPreview({
-  template,
-  photos,
-  filter,
-}: {
-  template: JpgStripTemplate
-  photos: string[]
-  filter: FilterOption
-}) {
-  return (
-    <div
-      className="relative h-full max-h-full w-auto max-w-full overflow-hidden rounded-xl shadow-2xl"
-      style={{ aspectRatio: `${template.width} / ${template.height}` }}
-    >
-      <img
-        src={template.imageSrc}
-        alt={template.name}
-        className="h-full w-full object-cover"
-      />
-
-      {template.slots.map((slot, index) => {
-        const photo = photos[index % photos.length]
-        if (!photo) return null
-
-        return (
-          <div
-            key={index}
-            className="absolute overflow-hidden"
-            style={{
-              left: `${(slot.x / template.width) * 100}%`,
-              top: `${(slot.y / template.height) * 100}%`,
-              width: `${(slot.width / template.width) * 100}%`,
-              height: `${(slot.height / template.height) * 100}%`,
-              borderRadius: slot.radius
-                ? `${(slot.radius / template.width) * 100}% / ${(slot.radius / template.height) * 100}%`
-                : undefined,
-            }}
-          >
-            <img
-              src={photo}
-              alt={`Shot ${index + 1}`}
-              className="h-full w-full object-cover"
-              style={{ filter: filter.cssFilter, transition: "filter 250ms ease" }}
-            />
-          </div>
-        )
-      })}
-    </div>
-  )
-}
-
-async function drawJpgTemplateStrip({
-  ctx,
-  template,
-  photos,
-  filter,
-}: {
-  ctx: CanvasRenderingContext2D
-  template: JpgStripTemplate
-  photos: string[]
-  filter: FilterOption
-}) {
-  const bgTemplate = await loadImage(template.imageSrc)
-  ctx.drawImage(bgTemplate, 0, 0, template.width, template.height)
-
-  for (let i = 0; i < template.slots.length; i += 1) {
-    const slot = template.slots[i]
-    const photoSrc = photos[i % photos.length]
-    if (!photoSrc) continue
-
-    const img = await loadImage(photoSrc)
-
-    ctx.save()
-    if (slot.radius && slot.radius > 0) {
-      roundedPath(ctx, slot.x, slot.y, slot.width, slot.height, slot.radius)
-      ctx.clip()
-    }
-    drawImageCover(ctx, img, slot.x, slot.y, slot.width, slot.height, filter.canvasFilter)
-    ctx.restore()
-  }
-}
-
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const img = new Image()
-    img.crossOrigin = "anonymous"
-    img.onload = () => resolve(img)
-    img.onerror = (err) => reject(err)
-    img.src = src
-  })
-}
-
-function drawImageCover(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  dx: number,
-  dy: number,
-  dw: number,
-  dh: number,
-  filter: string
-) {
-  const scale = Math.max(dw / img.width, dh / img.height)
-  const sw = dw / scale
-  const sh = dh / scale
-  const sx = (img.width - sw) / 2
-  const sy = (img.height - sh) / 2
-
-  ctx.save()
-  ctx.filter = filter === "none" ? "none" : filter
-  ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh)
-  ctx.restore()
-}
-
-function roundedPath(
-  ctx: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  width: number,
-  height: number,
-  radius: number
-) {
-  const r = Math.min(radius, width / 2, height / 2)
-  ctx.beginPath()
-  ctx.moveTo(x + r, y)
-  ctx.arcTo(x + width, y, x + width, y + height, r)
-  ctx.arcTo(x + width, y + height, x, y + height, r)
-  ctx.arcTo(x, y + height, x, y, r)
-  ctx.arcTo(x, y, x + width, y, r)
-  ctx.closePath()
 }
