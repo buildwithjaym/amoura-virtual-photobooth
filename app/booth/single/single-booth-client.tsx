@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   Camera,
   Check,
-  Clapperboard,
   Loader2,
   RefreshCcw,
   SlidersHorizontal,
@@ -14,12 +13,7 @@ import {
   X,
 } from "lucide-react"
 import { BoothStepper } from "@/components/booth/BoothStepper"
-import {
-  CaptureModeToggle,
-  type CaptureMode,
-} from "@/components/booth/CaptureModeToggle"
 import { FilterCarousel } from "@/components/booth/FilterCarousel"
-import { MotionClipPreview } from "@/components/booth/MotionClipPreview"
 import { ShotCountStep } from "@/components/booth/ShotCountStep"
 import {
   BOOTH_FILTERS,
@@ -27,13 +21,6 @@ import {
   SINGLE_PHOTOS_STORAGE_KEY,
   type ShotCount,
 } from "@/lib/booth/filters"
-import {
-  getMotionCodec,
-  isMotionAbortError,
-  MOTION_LOOP_SECONDS,
-  recordBoomerang,
-  type MotionClip,
-} from "@/lib/booth/motion"
 
 type CameraPermission = "checking" | "granted" | "prompt" | "denied" | "unsupported"
 
@@ -42,14 +29,11 @@ export default function SingleBoothClient() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const streamRef = useRef<MediaStream | null>(null)
   const isStartingRef = useRef(false)
-  const motionAbortRef = useRef<AbortController | null>(null)
-  const motionClipUrlRef = useRef<string | null>(null)
   const captureRunRef = useRef(0)
 
   const [stepIndex, setStepIndex] = useState<0 | 1>(0)
   const [shotCount, setShotCount] = useState<ShotCount>(3)
   const [selectedFilterId, setSelectedFilterId] = useState<string>("original")
-  const [captureMode, setCaptureMode] = useState<CaptureMode>("photo")
 
   const [permission, setPermission] = useState<CameraPermission>("checking")
   const [isCameraReady, setIsCameraReady] = useState(false)
@@ -60,14 +44,6 @@ export default function SingleBoothClient() {
   const [isCapturing, setIsCapturing] = useState(false)
   const [captureMessage, setCaptureMessage] = useState("")
   const [showFlash, setShowFlash] = useState(false)
-  const [motionPhase, setMotionPhase] = useState<"forward" | "reverse" | null>(
-    null
-  )
-  const [motionProgress, setMotionProgress] = useState(0)
-  const [motionClip, setMotionClip] = useState<MotionClip | null>(null)
-  const [isMotionPreviewOpen, setIsMotionPreviewOpen] = useState(false)
-  const [motionError, setMotionError] = useState("")
-  const motionSupported = useMemo(() => Boolean(getMotionCodec()), [])
 
   const selectedFilter = useMemo(
     () => BOOTH_FILTERS.find((f) => f.id === selectedFilterId) ?? BOOTH_FILTERS[0],
@@ -93,13 +69,7 @@ export default function SingleBoothClient() {
   useEffect(() => {
     return () => {
       captureRunRef.current += 1
-      motionAbortRef.current?.abort()
       stopCamera()
-
-      if (motionClipUrlRef.current) {
-        URL.revokeObjectURL(motionClipUrlRef.current)
-        motionClipUrlRef.current = null
-      }
     }
   }, [])
 
@@ -252,19 +222,8 @@ export default function SingleBoothClient() {
     setCaptureMessage("")
   }
 
-  function handleCaptureModeChange(mode: CaptureMode) {
-    setCaptureMode(mode)
-    setMotionError("")
-    setCaptureMessage("")
-  }
-
   function handleStepClick(index: number) {
     if (index === 0 && !isCapturing) {
-      captureRunRef.current += 1
-      motionAbortRef.current?.abort()
-      setMotionPhase(null)
-      setMotionProgress(0)
-      setIsMotionPreviewOpen(false)
       stopCamera()
       setStepIndex(0)
     }
@@ -273,10 +232,12 @@ export default function SingleBoothClient() {
   async function takeNextPhoto() {
     if (!isCameraReady || isCapturing || isComplete) return
 
+    const runId = ++captureRunRef.current
     setIsCapturing(true)
     setCaptureMessage("Get ready...")
 
-    await runCountdown()
+    await runCountdown(runId)
+    if (captureRunRef.current !== runId) return
 
     const captured = capturePhoto()
 
@@ -294,139 +255,24 @@ export default function SingleBoothClient() {
     setCountdown(null)
 
     window.setTimeout(() => {
-      setIsCapturing(false)
-    }, 650)
-  }
-
-  async function recordMotion() {
-    const video = videoRef.current
-
-    if (!video || !isCameraReady || isCapturing) return
-
-    if (!motionSupported) {
-      setMotionError("Boomerang clips aren't supported in this browser.")
-      return
-    }
-
-    const runId = ++captureRunRef.current
-
-    setIsCapturing(true)
-    setCaptureMessage("")
-    setMotionError("")
-    setMotionPhase(null)
-    setMotionProgress(0)
-
-    try {
-      await runCountdown()
-
-      if (runId !== captureRunRef.current) return
-
-      const controller = new AbortController()
-      motionAbortRef.current = controller
-
-      const clip = await recordBoomerang({
-        video,
-        filter: selectedFilter.canvasFilter,
-        signal: controller.signal,
-        onPhase: (phase, progress) => {
-          setMotionPhase(phase)
-          setMotionProgress(progress)
-        },
-      })
-
-      if (runId !== captureRunRef.current) {
-        URL.revokeObjectURL(clip.url)
-        return
+      if (captureRunRef.current === runId) {
+        setIsCapturing(false)
       }
-
-      if (motionClipUrlRef.current) {
-        URL.revokeObjectURL(motionClipUrlRef.current)
-      }
-
-      motionClipUrlRef.current = clip.url
-      setMotionClip(clip)
-      setIsMotionPreviewOpen(true)
-      setCaptureMessage("Boomerang captured!")
-    } catch (error) {
-      if (!isMotionAbortError(error)) {
-        console.error("Motion capture error:", error)
-        setMotionError(
-          error instanceof Error
-            ? error.message
-            : "We couldn't record your boomerang. Please try again."
-        )
-      }
-    } finally {
-      motionAbortRef.current = null
-      setMotionPhase(null)
-      setMotionProgress(0)
-      setCountdown(null)
-      setIsCapturing(false)
-    }
+    }, 600)
   }
 
-  async function saveMotionClip(): Promise<boolean> {
-    const clip = motionClip
-
-    if (!clip) return false
-
-    const filename = `amoreframe-motion-${Date.now()}.${clip.extension}`
-    const file = new File([clip.blob], filename, { type: clip.mimeType })
-
-    if (typeof navigator !== "undefined" && navigator.canShare?.({ files: [file] })) {
-      try {
-        await navigator.share({ files: [file], title: "AmoreFrame boomerang" })
-        setCaptureMessage("Clip saved to your device.")
-        return true
-      } catch (error) {
-        if (error instanceof DOMException && error.name === "AbortError") return false
-        // Share can fail on desktop; fall through to a normal download.
-      }
-    }
-
-    const link = document.createElement("a")
-    link.href = clip.url
-    link.download = filename
-    document.body.appendChild(link)
-    link.click()
-    link.remove()
-    setCaptureMessage("Clip saved to your device.")
-    return true
-  }
-
-  function useMotionFrame() {
-    if (!motionClip || photos.length >= shotCount) return
-
-    setPhotos((current) =>
-      current.length >= shotCount ? current : [...current, motionClip.poster]
-    )
-    setCaptureMessage("Frame added to your strip.")
-    setIsMotionPreviewOpen(false)
-  }
-
-  function retakeMotion() {
-    captureRunRef.current += 1
-    motionAbortRef.current?.abort()
-
-    if (motionClipUrlRef.current) {
-      URL.revokeObjectURL(motionClipUrlRef.current)
-      motionClipUrlRef.current = null
-    }
-
-    setMotionClip(null)
-    setIsMotionPreviewOpen(false)
-    setMotionError("")
-    setCaptureMessage("")
-    setMotionPhase(null)
-    setMotionProgress(0)
-  }
-
-  function runCountdown() {
+  function runCountdown(runId: number) {
     return new Promise<void>((resolve) => {
       let value = 3
       setCountdown(value)
 
       const interval = window.setInterval(() => {
+        if (captureRunRef.current !== runId) {
+          window.clearInterval(interval)
+          resolve()
+          return
+        }
+
         value -= 1
 
         if (value <= 0) {
@@ -487,6 +333,7 @@ export default function SingleBoothClient() {
   }
 
   function retakeAll() {
+    captureRunRef.current += 1
     setPhotos([])
     setCountdown(null)
     setIsCapturing(false)
@@ -534,17 +381,31 @@ export default function SingleBoothClient() {
           : "grid-cols-4"
 
   return (
-    <main className="amoura-page min-h-[100dvh] overflow-x-hidden">
-      <section className="relative min-h-[100dvh] px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
+    <main
+      className={`amoura-page overflow-x-hidden ${
+        stepIndex === 1 ? "h-[100dvh] overflow-hidden lg:h-auto lg:min-h-[100dvh]" : "min-h-[100dvh]"
+      }`}
+    >
+      <section
+        className={`relative px-3 py-2.5 sm:px-6 sm:py-4 lg:px-8 ${
+          stepIndex === 1 ? "h-full lg:min-h-[100dvh]" : "min-h-[100dvh]"
+        }`}
+      >
         <div className="pointer-events-none absolute right-[-18%] top-[-12%] h-[420px] w-[420px] rounded-full bg-amoura-red/25 blur-[130px]" />
         <div className="pointer-events-none absolute left-[-18%] bottom-[-12%] h-[320px] w-[320px] rounded-full bg-amoura-red-deep/20 blur-[120px]" />
 
-        <div className="relative mx-auto flex min-h-[calc(100dvh-1.5rem)] w-full max-w-7xl flex-col gap-3 pb-52 sm:min-h-[calc(100dvh-2rem)] lg:pb-0">
+        <div
+          className={`relative mx-auto flex w-full max-w-7xl flex-col gap-2.5 sm:gap-3 ${
+            stepIndex === 1
+              ? "h-full pb-[148px] lg:min-h-[calc(100dvh-2rem)] lg:pb-0"
+              : "min-h-[calc(100dvh-1.5rem)] pb-28 sm:min-h-[calc(100dvh-2rem)] lg:pb-0"
+          }`}
+        >
           {/* Top header */}
-          <header className="flex items-center justify-between rounded-2xl border border-amoura-red-soft/20 bg-black/45 px-3 py-2 backdrop-blur-xl sm:rounded-[1.5rem] sm:px-5 sm:py-2.5">
+          <header className="flex shrink-0 items-center justify-between rounded-2xl border border-amoura-red-soft/20 bg-black/45 px-3 py-2 backdrop-blur-xl sm:rounded-[1.5rem] sm:px-5 sm:py-2.5">
             <Link
               href="/dashboard"
-              className="inline-flex min-h-[40px] items-center gap-1.5 text-xs font-semibold text-amoura-muted transition hover:text-amoura-cream sm:gap-2 sm:text-sm"
+              className="inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-amoura-muted transition hover:text-amoura-cream sm:gap-2 sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4" />
               Dashboard
@@ -558,7 +419,7 @@ export default function SingleBoothClient() {
                     stopCamera()
                     setStepIndex(0)
                   }}
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-amoura-red-soft/25 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-amoura-pink transition hover:border-amoura-red-soft/50"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-amoura-red-soft/25 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-amoura-pink transition hover:border-amoura-red-soft/50"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   {shotCount} {shotCount === 1 ? "Shot" : "Shots"}
@@ -572,19 +433,19 @@ export default function SingleBoothClient() {
                 <p className="text-[11px] text-amoura-muted sm:text-xs">
                   {stepIndex === 0
                     ? "Step 1 · Choose shots"
-                    : captureMode === "motion"
-                      ? `Boomerang mode · ${MOTION_LOOP_SECONDS.toFixed(1)}s loop`
-                      : `${photos.length}/${shotCount} captured`}
+                    : `${photos.length}/${shotCount} captured`}
                 </p>
               </div>
             </div>
           </header>
 
           {/* Stepper */}
-          <BoothStepper
-            currentStepIndex={stepIndex}
-            onStepClick={handleStepClick}
-          />
+          <div className="shrink-0">
+            <BoothStepper
+              currentStepIndex={stepIndex}
+              onStepClick={handleStepClick}
+            />
+          </div>
 
           {/* STEP 1: Shot Count Selection */}
           {stepIndex === 0 && (
@@ -597,10 +458,10 @@ export default function SingleBoothClient() {
 
           {/* STEP 2: iPhone-inspired Camera & Side Dock */}
           {stepIndex === 1 && (
-            <section className="grid flex-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+            <section className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-4">
               {/* Left: Viewfinder */}
-              <div className="relative min-w-0 overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/50 p-2 shadow-[0_0_70px_rgba(194,31,58,0.14)] backdrop-blur-xl sm:p-3">
-                <div className="relative flex h-[50dvh] min-h-[290px] items-center justify-center overflow-hidden rounded-[1.35rem] border border-white/10 bg-black sm:h-[58dvh] lg:h-[calc(100dvh-10.5rem)] lg:min-h-[440px]">
+              <div className="relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[1.5rem] border border-amoura-red-soft/20 bg-black/50 p-1.5 shadow-[0_0_70px_rgba(194,31,58,0.14)] backdrop-blur-xl sm:rounded-[1.75rem] sm:p-3">
+                <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-[1.2rem] border border-white/10 bg-black sm:rounded-[1.35rem] lg:h-[calc(100dvh-10.5rem)] lg:min-h-[440px]">
                   <video
                     ref={videoRef}
                     playsInline
@@ -695,21 +556,28 @@ export default function SingleBoothClient() {
                     </div>
                   )}
 
-                  {captureMessage && countdown === null && !motionPhase && (
-                    <div className="absolute bottom-3 left-1/2 z-20 w-[calc(100%-2rem)] max-w-xs -translate-x-1/2 rounded-full border border-amoura-red-soft/25 bg-black/75 px-4 py-2 text-center backdrop-blur-xl">
-                      <p className="text-xs font-semibold text-amoura-cream">
-                        {captureMessage}
-                      </p>
+                  {/* Mobile inline captured thumbnails floating at bottom-left of viewfinder */}
+                  {photos.length > 0 && !isComplete && (
+                    <div className="absolute bottom-3 left-3 z-10 flex items-center gap-1.5 rounded-2xl border border-white/15 bg-black/65 p-1.5 backdrop-blur-xl lg:hidden">
+                      {photos.map((photo, idx) => (
+                        <div
+                          key={`${photo.slice(-16)}-${idx}`}
+                          className="relative h-10 w-12 overflow-hidden rounded-lg border border-white/20"
+                        >
+                          <img
+                            src={photo}
+                            alt={`Shot ${idx + 1}`}
+                            className="h-full w-full object-cover"
+                          />
+                        </div>
+                      ))}
                     </div>
                   )}
 
-                  {motionError && countdown === null && !motionPhase && (
-                    <div
-                      role="status"
-                      className="absolute bottom-3 left-1/2 z-20 w-[calc(100%-2rem)] max-w-xs -translate-x-1/2 rounded-2xl border border-amoura-red/45 bg-black/85 px-4 py-2 text-center backdrop-blur-xl"
-                    >
-                      <p className="text-xs font-semibold text-amoura-red-soft">
-                        {motionError}
+                  {captureMessage && countdown === null && (
+                    <div className="absolute bottom-3 left-1/2 z-20 w-[calc(100%-2rem)] max-w-xs -translate-x-1/2 rounded-full border border-amoura-red-soft/25 bg-black/75 px-4 py-2 text-center backdrop-blur-xl">
+                      <p className="text-xs font-semibold text-amoura-cream">
+                        {captureMessage}
                       </p>
                     </div>
                   )}
@@ -722,38 +590,6 @@ export default function SingleBoothClient() {
                     </div>
                   )}
 
-                  {motionPhase && (
-                    <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-black/55 px-6 text-center backdrop-blur-sm">
-                      <span className="inline-flex items-center gap-2 rounded-full border border-amoura-red-soft/40 bg-black/70 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-amoura-red-soft">
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-amoura-red-soft" />
-                        {motionPhase === "forward" ? "Recording" : "Boomerang"}
-                      </span>
-
-                      <p className="text-sm font-semibold text-amoura-cream">
-                        {motionPhase === "forward"
-                          ? "Hold your pose…"
-                          : "Looping back…"}
-                      </p>
-
-                      <div className="h-1.5 w-44 overflow-hidden rounded-full bg-white/20">
-                        <div
-                          className="h-full rounded-full bg-gradient-to-r from-amoura-red-soft to-amoura-red transition-[width] duration-150"
-                          style={{
-                            width: `${Math.round(
-                              (motionPhase === "reverse"
-                                ? 0.5 + motionProgress * 0.5
-                                : motionProgress * 0.5) * 100
-                            )}%`,
-                          }}
-                        />
-                      </div>
-
-                      <p className="text-[11px] text-amoura-muted">
-                        Boomerang · {MOTION_LOOP_SECONDS.toFixed(1)}s seamless loop
-                      </p>
-                    </div>
-                  )}
-
                   <div
                     aria-hidden="true"
                     className={`pointer-events-none absolute inset-0 z-30 bg-white transition-opacity duration-150 ease-out ${
@@ -761,7 +597,7 @@ export default function SingleBoothClient() {
                     }`}
                   />
 
-                  {isComplete && !motionPhase && (
+                  {isComplete && (
                     <div className="absolute inset-x-4 bottom-4 z-20 rounded-2xl border border-amoura-red-soft/30 bg-black/80 p-3.5 text-center backdrop-blur-xl">
                       <div className="mx-auto mb-1.5 flex h-9 w-9 items-center justify-center rounded-full border border-amoura-red-soft/30 bg-amoura-red/15">
                         <Check className="h-4 w-4 text-amoura-red-soft" />
@@ -777,9 +613,9 @@ export default function SingleBoothClient() {
               </div>
 
               {/* Right: Desktop iPhone-style Side Dock + Captured Strip */}
-              <aside className="flex min-w-0 flex-col gap-3 lg:h-[calc(100dvh-10.5rem)]">
+              <aside className="hidden min-w-0 flex-col gap-3 lg:flex lg:h-[calc(100dvh-10.5rem)]">
                 {/* Desktop iOS Glassmorphic Side Controls */}
-                <div className="hidden min-h-0 flex-1 flex-col justify-between gap-3 overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/55 p-4 backdrop-blur-2xl lg:flex">
+                <div className="flex flex-1 flex-col justify-between gap-3 overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/55 p-4 backdrop-blur-2xl">
                   <div className="flex items-center justify-between px-1">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amoura-pink">
                       <Sparkles className="h-3.5 w-3.5 text-amoura-red-soft" />
@@ -821,84 +657,48 @@ export default function SingleBoothClient() {
                   </div>
 
                   {/* iPhone-style Shutter Dock */}
-                  <div className="space-y-2.5 border-t border-white/10 pt-3">
-                    <CaptureModeToggle
-                      mode={captureMode}
-                      onChange={handleCaptureModeChange}
-                      disabled={isCapturing}
-                      motionSupported={motionSupported}
-                    />
-
-                    {motionError && (
-                      <p
-                        role="status"
-                        className="px-1 text-[11px] font-medium text-amoura-red-soft"
+                  <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-3">
+                    {photos.length > 0 ? (
+                      <button
+                        type="button"
+                        onClick={retakeAll}
+                        aria-label="Retake all photos"
+                        className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-amoura-cream transition hover:border-amoura-red-soft/50 active:scale-95"
                       >
-                        {motionError}
-                      </p>
+                        <RefreshCcw className="h-4 w-4" />
+                      </button>
+                    ) : (
+                      <div className="h-12 w-12 shrink-0" />
                     )}
 
-                    <div className="flex items-center justify-between gap-3">
-                      {photos.length > 0 ? (
-                        <button
-                          type="button"
-                          onClick={retakeAll}
-                          aria-label="Retake all photos"
-                          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-amoura-cream transition hover:border-amoura-red-soft/50 active:scale-95"
-                        >
-                          <RefreshCcw className="h-4 w-4" />
-                        </button>
-                      ) : (
-                        <div className="h-12 w-12 shrink-0" />
-                      )}
+                    {!isComplete ? (
+                      <button
+                        type="button"
+                        onClick={takeNextPhoto}
+                        disabled={!isCameraReady || isCapturing}
+                        aria-label={nextButtonLabel}
+                        className="group relative flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full border-[3px] border-white/85 p-1 transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"
+                      >
+                        <span className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-amoura-red-soft to-amoura-red text-white shadow-[0_0_24px_rgba(194,31,58,0.5)]">
+                          {isCapturing ? (
+                            <Loader2 className="h-5 w-5 animate-spin" />
+                          ) : (
+                            <Camera className="h-5 w-5" />
+                          )}
+                        </span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={continueToPreview}
+                        className="amoura-btn-primary inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                      >
+                        Open Strip Studio
+                      </button>
+                    )}
 
-                      {!isComplete || captureMode === "motion" ? (
-                        <button
-                          type="button"
-                          onClick={
-                            captureMode === "motion" ? recordMotion : takeNextPhoto
-                          }
-                          disabled={!isCameraReady || isCapturing}
-                          aria-label={
-                            captureMode === "motion"
-                              ? "Record boomerang clip"
-                              : nextButtonLabel
-                          }
-                          className="group relative flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full border-[3px] border-white/85 p-1 transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          <span className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-amoura-red-soft to-amoura-red text-white shadow-[0_0_24px_rgba(194,31,58,0.5)]">
-                            {isCapturing ? (
-                              <Loader2 className="h-5 w-5 animate-spin" />
-                            ) : captureMode === "motion" ? (
-                              <Clapperboard className="h-5 w-5" />
-                            ) : (
-                              <Camera className="h-5 w-5" />
-                            )}
-                          </span>
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={continueToPreview}
-                          className="amoura-btn-primary inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
-                        >
-                          Open Strip Studio
-                        </button>
-                      )}
-
-                      {captureMode === "motion" && isComplete ? (
-                        <button
-                          type="button"
-                          onClick={continueToPreview}
-                          className="inline-flex min-h-[44px] w-12 shrink-0 items-center justify-center text-[11px] font-semibold text-amoura-pink underline-offset-2 hover:underline"
-                        >
-                          Studio
-                        </button>
-                      ) : (
-                        <div className="w-12 shrink-0 text-right text-xs font-semibold text-amoura-muted">
-                          {photos.length}/{shotCount}
-                        </div>
-                      )}
+                    <div className="w-12 shrink-0 text-right text-xs font-semibold text-amoura-muted">
+                      {photos.length}/{shotCount}
                     </div>
                   </div>
                 </div>
@@ -913,9 +713,7 @@ export default function SingleBoothClient() {
 
                   {photos.length === 0 ? (
                     <p className="mt-2 text-center text-xs text-amoura-muted">
-                      {captureMode === "motion"
-                        ? "Tap the shutter to record a boomerang loop."
-                        : "Tap the shutter to take your first shot."}
+                      Tap the shutter to take your first shot.
                     </p>
                   ) : (
                     <div className={`mt-2.5 grid gap-2 ${capturedGridClass}`}>
@@ -943,36 +741,6 @@ export default function SingleBoothClient() {
                       ))}
                     </div>
                   )}
-
-                  {motionClip && (
-                    <div className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-amoura-red-soft/25 bg-black/40 p-2">
-                      <video
-                        src={motionClip.url}
-                        poster={motionClip.poster}
-                        muted
-                        loop
-                        autoPlay
-                        playsInline
-                        className="h-14 w-10 shrink-0 rounded-lg border border-white/10 object-cover"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-xs font-semibold text-amoura-cream">
-                          Boomerang clip
-                        </p>
-                        <p className="text-[10px] text-amoura-muted">
-                          {motionClip.extension.toUpperCase()} ·{" "}
-                          {(motionClip.durationMs / 1000).toFixed(1)}s loop
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setIsMotionPreviewOpen(true)}
-                        className="inline-flex min-h-[36px] shrink-0 items-center justify-center rounded-full border border-amoura-red-soft/30 bg-white/[0.04] px-3 text-[11px] font-semibold text-amoura-pink transition hover:border-amoura-red-soft/55"
-                      >
-                        Preview
-                      </button>
-                    </div>
-                  )}
                 </div>
               </aside>
             </section>
@@ -980,29 +748,13 @@ export default function SingleBoothClient() {
         </div>
       </section>
 
-      {/* Fixed mobile iPhone-style thumb dock */}
+      {/* Fixed mobile iPhone-style thumb dock — zero vertical scroll */}
       {stepIndex === 1 && (
         <div
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-amoura-red-soft/20 bg-black/90 px-3 pt-2.5 backdrop-blur-2xl lg:hidden"
-          style={{ paddingBottom: "max(env(safe-area-inset-bottom), 0.75rem)" }}
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-amoura-red-soft/20 bg-black/90 px-3 pt-2 backdrop-blur-2xl lg:hidden"
+          style={{ paddingBottom: "max(env(safe-area-inset-bottom), 0.65rem)" }}
         >
-          <div className="mx-auto flex w-full max-w-7xl flex-col gap-2.5">
-            <CaptureModeToggle
-              mode={captureMode}
-              onChange={handleCaptureModeChange}
-              disabled={isCapturing}
-              motionSupported={motionSupported}
-            />
-
-            {motionError && (
-              <p
-                role="status"
-                className="px-1 text-[11px] font-medium text-amoura-red-soft"
-              >
-                {motionError}
-              </p>
-            )}
-
+          <div className="mx-auto flex w-full max-w-7xl flex-col gap-2">
             {!isComplete && (
               <FilterCarousel
                 compact
@@ -1026,25 +778,17 @@ export default function SingleBoothClient() {
                 <div className="h-12 w-12 shrink-0" />
               )}
 
-              {!isComplete || captureMode === "motion" ? (
+              {!isComplete ? (
                 <button
                   type="button"
-                  onClick={
-                    captureMode === "motion" ? recordMotion : takeNextPhoto
-                  }
+                  onClick={takeNextPhoto}
                   disabled={!isCameraReady || isCapturing}
-                  aria-label={
-                    captureMode === "motion"
-                      ? "Record boomerang clip"
-                      : nextButtonLabel
-                  }
-                  className="relative flex h-[64px] w-[64px] shrink-0 items-center justify-center rounded-full border-[3px] border-white/85 p-1 transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"
+                  aria-label={nextButtonLabel}
+                  className="relative flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full border-[3px] border-white/85 p-1 transition active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <span className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-amoura-red-soft to-amoura-red text-white shadow-[0_0_24px_rgba(194,31,58,0.5)]">
                     {isCapturing ? (
                       <Loader2 className="h-5 w-5 animate-spin" />
-                    ) : captureMode === "motion" ? (
-                      <Clapperboard className="h-5 w-5" />
                     ) : (
                       <Camera className="h-5 w-5" />
                     )}
@@ -1054,40 +798,18 @@ export default function SingleBoothClient() {
                 <button
                   type="button"
                   onClick={continueToPreview}
-                  className="amoura-btn-primary inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold"
+                  className="amoura-btn-primary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold"
                 >
                   Continue to Strip Studio
                 </button>
               )}
 
-              {captureMode === "motion" && isComplete ? (
-                <button
-                  type="button"
-                  onClick={continueToPreview}
-                  className="inline-flex min-h-[44px] w-12 shrink-0 items-center justify-center text-[11px] font-semibold text-amoura-pink underline-offset-2 hover:underline"
-                >
-                  Studio
-                </button>
-              ) : (
-                <div className="w-12 shrink-0 text-right text-xs font-semibold text-amoura-muted">
-                  {photos.length}/{shotCount}
-                </div>
-              )}
+              <div className="w-12 shrink-0 text-right text-xs font-semibold text-amoura-muted">
+                {photos.length}/{shotCount}
+              </div>
             </div>
           </div>
         </div>
-      )}
-
-      {isMotionPreviewOpen && motionClip && (
-        <MotionClipPreview
-          clip={motionClip}
-          filterName={selectedFilter.name}
-          canUseFrame={photos.length < shotCount}
-          onSave={saveMotionClip}
-          onUseFrame={useMotionFrame}
-          onRetake={retakeMotion}
-          onClose={() => setIsMotionPreviewOpen(false)}
-        />
       )}
     </main>
   )
