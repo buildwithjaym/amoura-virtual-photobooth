@@ -27,12 +27,12 @@ export type RecordBoomerangOptions = {
 
 export const MOTION_WIDTH = 720
 export const MOTION_HEIGHT = 1280
-export const MOTION_FPS = 15
+export const MOTION_FPS = 20
 export const MOTION_FORWARD_MS = 2200
 export const MOTION_LEAD_MS = 220
 export const MOTION_LOOP_MS = (MOTION_FORWARD_MS + MOTION_LEAD_MS) * 2
 export const MOTION_LOOP_SECONDS = MOTION_LOOP_MS / 1000
-export const MOTION_BITRATE = 4_000_000
+export const MOTION_BITRATE = 6_000_000
 
 /**
  * VP8 is first because real-time canvas capture matters more here than the
@@ -196,8 +196,7 @@ export async function recordBoomerang({
   })
 
   const frameInterval = 1000 / fps
-  const frameCount = Math.max(2, Math.round((forwardMs / 1000) * fps))
-  const frames: string[] = []
+  const frames: { dataUrl: string; drawnAt: number }[] = []
   let poster = ""
   let recordedMs = Math.round((forwardMs + MOTION_LEAD_MS) * 2)
   let completed = false
@@ -215,52 +214,68 @@ export async function recordBoomerang({
 
       const startedAt = performance.now()
       drawLiveFrame()
-      frames.push(canvas.toDataURL("image/jpeg", 0.78))
+      frames.push({
+        dataUrl: canvas.toDataURL("image/jpeg", 0.82),
+        drawnAt: performance.now(),
+      })
       await delay(frameInterval - (performance.now() - startedAt), signal)
     }
 
-    // Forward pass: record live video and keep compressed frames for the reverse pass.
-    // JPEG data URLs are used instead of canvas.toBlob because toBlob can stall for
-    // hundreds of milliseconds on some browsers, which stretches the live recording.
-    for (let index = 0; index < frameCount; index += 1) {
+    // Forward pass: record live video and buffer compressed frames for the reverse
+    // pass. The pass is bounded by wall-clock time rather than a frame count, so the
+    // loop keeps a predictable length even when a device draws slower than the target
+    // frame rate. JPEG data URLs are used instead of canvas.toBlob because toBlob can
+    // stall for hundreds of milliseconds on some browsers, which stretches playback.
+    const forwardUntil = passStartedAt + MOTION_LEAD_MS + forwardMs
+
+    while (performance.now() < forwardUntil) {
       if (signal?.aborted) throw abortError()
 
       const startedAt = performance.now()
       drawLiveFrame()
-      frames.push(canvas.toDataURL("image/jpeg", 0.78))
-
-      if (index === frameCount - 1) {
-        poster = canvas.toDataURL("image/jpeg", 0.9)
-      }
+      frames.push({
+        dataUrl: canvas.toDataURL("image/jpeg", 0.84),
+        drawnAt: performance.now(),
+      })
 
       onPhase?.(
         "forward",
-        Math.min(
-          1,
-          (performance.now() - passStartedAt) /
-            (MOTION_LEAD_MS + forwardMs)
-        )
+        Math.min(1, (performance.now() - passStartedAt) / (MOTION_LEAD_MS + forwardMs))
       )
       await delay(frameInterval - (performance.now() - startedAt), signal)
     }
 
-    // Reverse pass: replay the buffered frames at the same frame rate. The next
-    // frame is decoded while the current one is on screen, so decoding never
-    // stretches the playback timing.
+    // The last captured frame doubles as the poster, so no extra JPEG encode runs.
+    poster = frames[frames.length - 1]?.dataUrl ?? ""
+
+    if (frames.length < 2) {
+      throw new Error("The boomerang clip came out too short. Please try again.")
+    }
+
+    // Reverse pass: replay the buffered frames using the time each one was
+    // actually on screen, so the reverse half plays at the same speed as the
+    // forward half even when a device captures slower than the target rate. The
+    // next frame is decoded while the current one is on screen.
     let currentBitmap: ImageBitmap | null = null
 
     try {
       currentBitmap = await createImageBitmap(
-        dataUrlToBlob(frames[frames.length - 1])
+        dataUrlToBlob(frames[frames.length - 1].dataUrl)
       )
 
       for (let index = frames.length - 1; index >= 0; index -= 1) {
         if (signal?.aborted) throw abortError()
 
         const startedAt = performance.now()
+        const frame = frames[index]
+        const nextForwardFrame = frames[index + 1]
+        const holdMs = nextForwardFrame
+          ? Math.min(500, Math.max(1, nextForwardFrame.drawnAt - frame.drawnAt))
+          : frameInterval
+
         const upcomingBitmapPromise =
           index > 0
-            ? createImageBitmap(dataUrlToBlob(frames[index - 1]))
+            ? createImageBitmap(dataUrlToBlob(frames[index - 1].dataUrl))
             : null
 
         const bitmapToDraw = currentBitmap
@@ -273,7 +288,7 @@ export async function recordBoomerang({
 
         onPhase?.("reverse", (frames.length - index) / frames.length)
 
-        const remaining = frameInterval - (performance.now() - startedAt)
+        const remaining = holdMs - (performance.now() - startedAt)
 
         if (upcomingBitmapPromise) {
           const [, upcomingBitmap] = await Promise.all([

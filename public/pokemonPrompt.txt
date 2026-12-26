@@ -1,0 +1,1385 @@
+You are a Senior Frontend Engineer specializing in Next.js 15, React, TypeScript, Tailwind CSS, Framer Motion, shadcn/ui, Canvas API, responsive design, accessibility, and performance optimization.
+
+I am building AmoreFrame, a premium virtual photobooth Progressive Web App.
+
+Your task is to build a complete reusable photostrip component system inspired by collectible creature cards and elemental trading card styles.
+
+The designs must feel inspired by electric, fire, water, grass, psychic, dark, fairy, metal, dragon, ice, fighting, and colorless card styles.
+
+Do not copy official Pokémon card layouts, logos, names, icons, symbols, characters, fonts, artwork, card backs, rarity symbols, or copyrighted assets.
+
+Create an original AmoreFrame visual system using collectible-card styling, elemental themes, premium foil effects, original icons, original labels, and unique layouts.
+
+PROJECT STACK
+
+Use:
+
+Next.js 15 App Router
+React
+TypeScript
+Tailwind CSS
+Framer Motion
+shadcn/ui
+Canvas API
+Supabase-compatible data structures
+Client-side rendering where required
+
+PROJECT GOAL
+
+Build a reusable photostrip component system containing 24 unique photostrip designs.
+
+The 24 designs will use:
+
+12 elemental themes
+2 layout variants per theme
+
+Themes:
+
+Electric
+Fire
+Water
+Grass
+Psychic
+Dark
+Fairy
+Metal
+Dragon
+Ice
+Fighting
+Colorless
+
+Variants:
+
+Classic Card
+Full Art
+
+Final design count:
+
+Electric Classic
+Electric Full Art
+Fire Classic
+Fire Full Art
+Water Classic
+Water Full Art
+Grass Classic
+Grass Full Art
+Psychic Classic
+Psychic Full Art
+Dark Classic
+Dark Full Art
+Fairy Classic
+Fairy Full Art
+Metal Classic
+Metal Full Art
+Dragon Classic
+Dragon Full Art
+Ice Classic
+Ice Full Art
+Fighting Classic
+Fighting Full Art
+Colorless Classic
+Colorless Full Art
+
+IMPORTANT DEVELOPMENT RULES
+
+Do not rewrite the whole application.
+
+Do not change existing business logic.
+
+Do not remove current features.
+
+Do not change camera capture logic.
+
+Do not change session logic.
+
+Do not change download or sharing behavior unless integration requires a small adapter.
+
+Do not add large dependencies.
+
+Do not create 24 duplicated hardcoded components.
+
+Use shared layouts, shared components, theme configuration objects, and small wrapper components.
+
+Each photostrip must remain reusable.
+
+Each component must support both live preview and final Canvas export.
+
+Use strict TypeScript.
+
+Do not use any.
+
+Avoid unnecessary React state.
+
+Avoid unnecessary effects.
+
+Avoid repeated layout code.
+
+Avoid inline style objects when Tailwind classes or CSS variables provide a cleaner solution.
+
+Use semantic HTML.
+
+Support keyboard navigation.
+
+Support reduced motion.
+
+Support mobile, tablet, laptop, and large desktop screens.
+
+FOLDER STRUCTURE
+
+Create this structure:
+
+src/
+└── components/
+└── photostrips/
+├── index.ts
+│
+├── shared/
+│   ├── PhotostripImage.tsx
+│   ├── PhotostripFrame.tsx
+│   ├── PhotostripHeader.tsx
+│   ├── PhotostripFooter.tsx
+│   ├── PhotostripBadge.tsx
+│   ├── PhotostripLoading.tsx
+│   ├── PhotostripPlaceholder.tsx
+│   └── photostrip-utils.ts
+│
+├── collector-card/
+│   ├── index.ts
+│   │
+│   ├── components/
+│   │   ├── CollectorCardStrip.tsx
+│   │   ├── CollectorCardHeader.tsx
+│   │   ├── CollectorCardGallery.tsx
+│   │   ├── CollectorCardPhoto.tsx
+│   │   ├── CollectorCardStats.tsx
+│   │   ├── CollectorCardMove.tsx
+│   │   ├── CollectorCardBadge.tsx
+│   │   ├── CollectorCardFooter.tsx
+│   │   └── CollectorCardEffects.tsx
+│   │
+│   ├── layouts/
+│   │   ├── ClassicCardLayout.tsx
+│   │   └── FullArtLayout.tsx
+│   │
+│   ├── patterns/
+│   │   ├── ElectricPattern.tsx
+│   │   ├── FirePattern.tsx
+│   │   ├── WaterPattern.tsx
+│   │   ├── GrassPattern.tsx
+│   │   ├── PsychicPattern.tsx
+│   │   ├── DarkPattern.tsx
+│   │   ├── FairyPattern.tsx
+│   │   ├── MetalPattern.tsx
+│   │   ├── DragonPattern.tsx
+│   │   ├── IcePattern.tsx
+│   │   ├── FightingPattern.tsx
+│   │   └── ColorlessPattern.tsx
+│   │
+│   ├── effects/
+│   │   ├── FoilEffect.tsx
+│   │   ├── HolographicEffect.tsx
+│   │   ├── GlowEffect.tsx
+│   │   ├── GrainEffect.tsx
+│   │   ├── SparkleEffect.tsx
+│   │   └── ShineEffect.tsx
+│   │
+│   ├── themes/
+│   │   ├── electric-theme.ts
+│   │   ├── fire-theme.ts
+│   │   ├── water-theme.ts
+│   │   ├── grass-theme.ts
+│   │   ├── psychic-theme.ts
+│   │   ├── dark-theme.ts
+│   │   ├── fairy-theme.ts
+│   │   ├── metal-theme.ts
+│   │   ├── dragon-theme.ts
+│   │   ├── ice-theme.ts
+│   │   ├── fighting-theme.ts
+│   │   ├── colorless-theme.ts
+│   │   └── index.ts
+│   │
+│   ├── variants/
+│   │   ├── ElectricClassicStrip.tsx
+│   │   ├── ElectricFullArtStrip.tsx
+│   │   ├── FireClassicStrip.tsx
+│   │   ├── FireFullArtStrip.tsx
+│   │   ├── WaterClassicStrip.tsx
+│   │   ├── WaterFullArtStrip.tsx
+│   │   ├── GrassClassicStrip.tsx
+│   │   ├── GrassFullArtStrip.tsx
+│   │   ├── PsychicClassicStrip.tsx
+│   │   ├── PsychicFullArtStrip.tsx
+│   │   ├── DarkClassicStrip.tsx
+│   │   ├── DarkFullArtStrip.tsx
+│   │   ├── FairyClassicStrip.tsx
+│   │   ├── FairyFullArtStrip.tsx
+│   │   ├── MetalClassicStrip.tsx
+│   │   ├── MetalFullArtStrip.tsx
+│   │   ├── DragonClassicStrip.tsx
+│   │   ├── DragonFullArtStrip.tsx
+│   │   ├── IceClassicStrip.tsx
+│   │   ├── IceFullArtStrip.tsx
+│   │   ├── FightingClassicStrip.tsx
+│   │   ├── FightingFullArtStrip.tsx
+│   │   ├── ColorlessClassicStrip.tsx
+│   │   └── ColorlessFullArtStrip.tsx
+│   │
+│   ├── config/
+│   │   ├── collector-strip-registry.ts
+│   │   ├── collector-strip-defaults.ts
+│   │   └── collector-strip-labels.ts
+│   │
+│   ├── types/
+│   │   ├── collector-strip.types.ts
+│   │   ├── collector-theme.types.ts
+│   │   └── collector-layout.types.ts
+│   │
+│   └── utils/
+│       ├── get-collector-theme.ts
+│       ├── get-collector-layout.ts
+│       ├── normalize-strip-photos.ts
+│       └── build-strip-metadata.ts
+│
+├── selectors/
+│   ├── PhotostripSelector.tsx
+│   ├── PhotostripPreviewCard.tsx
+│   ├── PhotostripCategoryTabs.tsx
+│   ├── PhotostripThemeCarousel.tsx
+│   └── PhotostripVariantPicker.tsx
+│
+├── preview/
+│   ├── PhotostripLivePreview.tsx
+│   ├── PhotostripPreviewSkeleton.tsx
+│   └── PhotostripPreviewBoundary.tsx
+│
+├── export/
+│   ├── PhotostripExportCanvas.tsx
+│   ├── render-photostrip.ts
+│   ├── download-photostrip.ts
+│   └── share-photostrip.ts
+│
+├── config/
+│   ├── photostrip-registry.ts
+│   ├── photostrip-categories.ts
+│   └── photostrip-dimensions.ts
+│
+└── types/
+├── photostrip.types.ts
+├── photostrip-theme.types.ts
+└── photostrip-export.types.ts
+
+CORE ARCHITECTURE
+
+Use one main renderer:
+
+CollectorCardStrip.tsx
+
+This component receives:
+
+photos
+theme
+layout
+title
+subtitle
+session date
+session number
+player names
+stats
+moves
+rarity
+premium status
+preview mode
+export mode
+
+The component must select the correct layout based on the layout value.
+
+Example:
+
+const LayoutComponent = layouts[layout]
+
+return <LayoutComponent {...props} />
+
+Do not place theme-specific JSX inside the main renderer.
+
+Theme-specific styling must come from theme configuration objects and pattern components.
+
+LAYOUT REQUIREMENTS
+
+Classic Card Layout
+
+Use a structured collectible-card appearance.
+
+Include:
+
+Top title area
+Session type
+AmoreFrame title
+Points or HP-style value
+Element badge
+Main photo section
+Three supporting photos
+Move or memory descriptions
+Session number
+Rarity badge
+Date
+AmoreFrame footer branding
+
+Photo arrangement:
+
+One large hero photo
+Three smaller photos below or beside it
+
+The layout must fit four photos.
+
+Full Art Layout
+
+Use edge-to-edge photography.
+
+Include:
+
+Four photos
+Gradient overlays
+Floating title area
+Small metadata section
+Element icon
+Rarity badge
+Subtle foil effect
+Minimal text
+AmoreFrame footer branding
+
+The photos must remain the focus.
+
+Full Art must look clearly different from Classic Card.
+
+THEME REQUIREMENTS
+
+Every theme must have a distinct identity.
+
+Do not only change the background color.
+
+Each theme must change:
+
+Primary palette
+Secondary palette
+Border treatment
+Pattern
+Glow behavior
+Foil behavior
+Badge shape
+Corner decoration
+Texture
+Typography accents
+Photo frame shape
+Metadata styling
+
+ELECTRIC
+
+Palette:
+
+Bright yellow
+Amber
+Black
+Warm white
+
+Visual identity:
+
+Lightning bolts
+Sharp diagonal accents
+Fast energy lines
+Electric glow
+High-contrast border
+Yellow foil reflection
+
+Classic style:
+
+Strong yellow frame
+Black inner panel
+Angular photo frames
+Lightning badge
+
+Full Art style:
+
+Edge-to-edge photos
+Animated electric streaks
+Soft yellow flare
+Minimal black metadata panel
+
+FIRE
+
+Palette:
+
+Orange
+Red
+Deep brown
+Gold
+
+Visual identity:
+
+Flame curves
+Heat glow
+Ember particles
+Warm gradients
+Burnished metallic border
+
+Classic style:
+
+Layered red and orange frame
+Rounded flame corners
+Dark warm information panel
+
+Full Art style:
+
+Edge-to-edge photos
+Flame gradient near the bottom
+Ember particles
+Gold title treatment
+
+WATER
+
+Palette:
+
+Blue
+Cyan
+Navy
+Pearl white
+
+Visual identity:
+
+Ripples
+Bubbles
+Fluid lines
+Glass panels
+Reflective blue foil
+
+Classic style:
+
+Rounded water frame
+Glossy cyan borders
+Wave pattern behind metadata
+
+Full Art style:
+
+Soft glass overlay
+Ripple highlights
+Blue edge glow
+Floating metadata panel
+
+GRASS
+
+Palette:
+
+Green
+Lime
+Cream
+Soft yellow
+
+Visual identity:
+
+Leaves
+Vines
+Organic curves
+Natural paper texture
+Soft light particles
+
+Classic style:
+
+Leaf border details
+Cream information panel
+Green frame
+Rounded photo corners
+
+Full Art style:
+
+Edge-to-edge photos
+Soft plant overlays
+Light green glow
+Minimal botanical frame
+
+PSYCHIC
+
+Palette:
+
+Purple
+Magenta
+Indigo
+Pink
+
+Visual identity:
+
+Orbit rings
+Stars
+Aura glow
+Dreamy gradients
+Floating particles
+
+Classic style:
+
+Purple frame
+Circular symbols
+Soft glowing border
+Dark violet metadata panel
+
+Full Art style:
+
+Holographic purple overlay
+Orbit animations
+Pink light leaks
+Floating translucent title panel
+
+DARK
+
+Palette:
+
+Black
+Charcoal
+Deep purple
+Muted red
+
+Visual identity:
+
+Sharp shadows
+Smoke texture
+Broken lines
+Low glow
+Premium dark foil
+
+Classic style:
+
+Dark frame
+Thin violet highlights
+Angular metadata blocks
+Minimal red accents
+
+Full Art style:
+
+Edge-to-edge dark photography
+Shadow vignette
+Smoky overlay
+Small premium badge
+
+FAIRY
+
+Palette:
+
+Pink
+Rose
+Cream
+Lavender
+
+Visual identity:
+
+Sparkles
+Soft stars
+Heart-like shapes
+Pearl shimmer
+Rounded decorative borders
+
+Classic style:
+
+Soft pink frame
+Cream information panel
+Sparkle corners
+Rounded photo frames
+
+Full Art style:
+
+Pastel gradients
+Pearl foil
+Floating sparkle particles
+Soft translucent labels
+
+METAL
+
+Palette:
+
+Silver
+Steel
+Charcoal
+White
+
+Visual identity:
+
+Chrome reflections
+Brushed metal
+Mechanical lines
+Embossed borders
+Cool highlights
+
+Classic style:
+
+Silver frame
+Dark steel panel
+Squared corners
+Metal badge
+
+Full Art style:
+
+Edge-to-edge photos
+Chrome title
+Subtle scan lines
+Reflective metallic foil
+
+DRAGON
+
+Palette:
+
+Gold
+Navy
+Deep red
+Black
+
+Visual identity:
+
+Scale patterns
+Crown-like frame details
+Legendary glow
+Heavy ornamental corners
+Gold foil
+
+Classic style:
+
+Large gold frame
+Navy information panel
+Scale texture
+Premium rarity badge
+
+Full Art style:
+
+Hero-focused layout
+Strong gold framing
+Dark vignette
+Legendary particle effect
+
+ICE
+
+Palette:
+
+Pale blue
+White
+Silver
+Cool gray
+
+Visual identity:
+
+Crystals
+Frost
+Snow particles
+Glass edges
+Cool glow
+
+Classic style:
+
+Frosted border
+White information panel
+Crystal corners
+Blue photo frames
+
+Full Art style:
+
+Frozen edge overlay
+Snow particles
+Light blue gradient
+Glass metadata panel
+
+FIGHTING
+
+Palette:
+
+Brown
+Orange
+Red
+Stone gray
+
+Visual identity:
+
+Impact lines
+Rock textures
+Bold shapes
+Heavy borders
+Strong contrast
+
+Classic style:
+
+Thick frame
+Stone texture
+Angular photo frames
+Bold title
+
+Full Art style:
+
+Edge-to-edge photos
+Impact graphics
+Dark bottom panel
+Strong warm highlights
+
+COLORLESS
+
+Palette:
+
+Cream
+White
+Gray
+Soft gold
+
+Visual identity:
+
+Neutral premium styling
+Clean borders
+Paper texture
+Minimal geometric patterns
+Flexible photo treatment
+
+Classic style:
+
+Clean cream card
+Soft gray frame
+Simple information layout
+Subtle gold badge
+
+Full Art style:
+
+Minimal edge-to-edge layout
+White translucent metadata
+Soft grain
+Neutral premium foil
+
+TYPE DEFINITIONS
+
+Create strict TypeScript types.
+
+Use a union for theme IDs:
+
+export type CollectorThemeId =
+| "electric"
+| "fire"
+| "water"
+| "grass"
+| "psychic"
+| "dark"
+| "fairy"
+| "metal"
+| "dragon"
+| "ice"
+| "fighting"
+| "colorless";
+
+Use a union for layout IDs:
+
+export type CollectorLayoutId =
+| "classic"
+| "full-art";
+
+Create a theme interface with:
+
+id
+name
+shortName
+description
+layoutSupport
+premium
+previewImage
+colors
+effects
+pattern
+borderStyle
+photoStyle
+badgeStyle
+labels
+
+Example shape:
+
+export interface CollectorTheme {
+id: CollectorThemeId;
+name: string;
+shortName: string;
+description: string;
+premium: boolean;
+previewImage: string;
+
+colors: {
+background: string;
+surface: string;
+surfaceStrong: string;
+border: string;
+borderHighlight: string;
+accent: string;
+secondaryAccent: string;
+text: string;
+mutedText: string;
+};
+
+effects: {
+foil: boolean;
+holographic: boolean;
+grain: boolean;
+glow: boolean;
+particles: boolean;
+shine: boolean;
+};
+
+pattern: CollectorThemeId;
+
+borderStyle: {
+radius: string;
+width: string;
+className: string;
+};
+
+photoStyle: {
+radius: string;
+className: string;
+overlayClassName: string;
+};
+
+badgeStyle: {
+className: string;
+iconClassName: string;
+};
+
+labels: {
+points: string;
+firstMove: string;
+secondMove: string;
+rarity: string;
+session: string;
+};
+}
+
+Create a shared strip props interface.
+
+Include:
+
+photos: string[]
+themeId
+layoutId
+title
+subtitle
+sessionDate
+sessionNumber
+playerNames
+points
+firstMove
+secondMove
+rarity
+premium
+className
+previewMode
+exportMode
+onLoad
+onError
+
+Normalize the photos array.
+
+Rules:
+
+Support one to four photos.
+Use placeholders when fewer than four photos exist.
+Use only the first four photos when more than four photos exist.
+Never break the layout due to missing photos.
+Add descriptive alt text.
+Support blob URLs, remote URLs, local paths, and base64 data URLs.
+
+VARIANT COMPONENTS
+
+Each variant wrapper must stay small.
+
+Example:
+
+export function ElectricClassicStrip(
+props: Omit<CollectorCardStripProps, "themeId" | "layoutId">
+) {
+return (
+<CollectorCardStrip
+{...props}
+themeId="electric"
+layoutId="classic"
+/>
+);
+}
+
+Do not duplicate the main JSX inside wrappers.
+
+REGISTRY
+
+Create one registry containing all 24 variants.
+
+Each entry must include:
+
+id
+name
+themeId
+layoutId
+description
+category
+premium
+thumbnail
+component
+sortOrder
+
+Example IDs:
+
+electric-classic
+electric-full-art
+fire-classic
+fire-full-art
+water-classic
+water-full-art
+
+Continue the same format for all themes.
+
+The selector and live preview must read from the registry.
+
+SELECTOR REQUIREMENTS
+
+Create a premium theme selector.
+
+Desktop:
+
+Responsive grid
+Three to four columns
+Preview thumbnail
+Theme name
+Variant label
+Premium badge
+Selected state
+Keyboard focus state
+
+Mobile:
+
+Horizontal swipe carousel
+One large active preview
+Small next and previous previews
+Touch-friendly buttons
+No dense 24-item grid
+
+Add category tabs:
+
+All
+Classic
+Full Art
+Premium
+
+Add a theme filter if useful.
+
+Do not load all animated effects inside thumbnail cards.
+
+Use static preview images for thumbnails.
+
+Only render the active strip with full visual effects.
+
+LIVE PREVIEW REQUIREMENTS
+
+Create PhotostripLivePreview.tsx.
+
+It must:
+
+Receive the selected registry ID
+Receive captured photos
+Render the correct strip
+Update without page refresh
+Avoid layout jumps
+Show a loading skeleton
+Show a fallback when rendering fails
+Maintain the strip aspect ratio
+Scale correctly on mobile
+Avoid unnecessary rerenders
+
+Use React.memo where it helps.
+
+Memoize normalized photos and theme configuration.
+
+EXPORT REQUIREMENTS
+
+The exported image must closely match the live preview.
+
+Support:
+
+PNG export
+High-resolution rendering
+Transparent background option when supported
+Watermark option
+Premium no-watermark option
+Custom export width
+Custom export height
+Device pixel ratio scaling
+
+Recommended export sizes:
+
+Standard preview:
+360 by 1080 pixels
+
+HD export:
+1080 by 3240 pixels
+
+Alternative card layout:
+1080 by 1920 pixels
+
+Store dimensions in photostrip-dimensions.ts.
+
+Canvas export must:
+
+Wait for all images
+Handle cross-origin images safely
+Use high-resolution output
+Disable continuous animations
+Hide interactive buttons
+Hide selection controls
+Keep foil and patterns visible
+Avoid blurry text
+Avoid stretched photos
+Use object-fit cover behavior
+Clean temporary objects after export
+
+PERFORMANCE REQUIREMENTS
+
+Do not render all 24 live photostrips at once.
+
+Render static thumbnails for unselected themes.
+
+Render only the selected strip in live preview.
+
+Lazy-load pattern and effect components when useful.
+
+Use CSS gradients for lightweight effects.
+
+Avoid large texture files.
+
+Keep texture assets compressed.
+
+Pause decorative animations when the strip leaves the viewport.
+
+Disable or reduce animations when prefers-reduced-motion is active.
+
+Avoid state updates during every animation frame.
+
+Do not use continuous mouse tracking on mobile.
+
+Use requestAnimationFrame only when needed.
+
+Do not cause the camera preview to rerender during theme selection.
+
+ACCESSIBILITY REQUIREMENTS
+
+Add:
+
+Keyboard-accessible selector controls
+Visible focus rings
+ARIA labels
+ARIA pressed states
+Descriptive image alt text
+Readable text contrast
+Reduced motion support
+Touch targets of at least 44 by 44 pixels
+Screen reader labels for premium status
+Screen reader labels for selected designs
+
+Do not rely on color alone for selection.
+
+Show selection using:
+
+Border
+Check icon
+Text label
+ARIA state
+
+RESPONSIVE REQUIREMENTS
+
+Support:
+
+320-pixel mobile screens
+375-pixel mobile screens
+Tablet portrait
+Tablet landscape
+Laptop
+Desktop
+Large desktop
+
+The photostrip must scale within its container.
+
+Do not use fixed widths without max-width handling.
+
+Use aspect-ratio utilities.
+
+Prevent horizontal overflow.
+
+Keep text readable at small sizes.
+
+Use clamp for typography when useful.
+
+ANIMATION REQUIREMENTS
+
+Use Framer Motion for:
+
+Theme selector transitions
+Preview entrance
+Small selected-state animation
+Optional foil movement
+Optional sparkle movement
+
+Keep motion subtle.
+
+Do not animate every element.
+
+Do not use heavy blur animations.
+
+Do not run endless animation during Canvas export.
+
+Respect prefers-reduced-motion.
+
+VISUAL QUALITY REQUIREMENTS
+
+The final result must feel:
+
+Premium
+Cinematic
+Collectible
+Emotional
+Playful
+Polished
+Distinct for every theme
+
+Avoid:
+
+Cheap neon effects
+Overloaded particles
+Unreadable labels
+Excessive glow
+Random gradients
+Identical layouts with different colors
+Official Pokémon graphics
+Copyrighted card symbols
+Childish placeholder icons
+Crowded mobile interfaces
+
+ORIGINAL AMOREFRAME LABELS
+
+Use original labels such as:
+
+Moment Points
+Bond Points
+Memory Level
+Signature Pose
+Special Moment
+Session Class
+Collector Edition
+Memory Rarity
+Capture Number
+Final Frame
+Shared Ability
+Mood Type
+
+Do not use official trading card labels when they copy protected branding too closely.
+
+DEFAULT CONTENT
+
+Provide default values.
+
+Example:
+
+title: "Captured Together"
+subtitle: "AmoreFrame Collector Edition"
+points: 120
+firstMove: "Camera Ready"
+secondMove: "Perfect Timing"
+rarity: "Rare Memory"
+sessionNumber: "AF-001"
+
+EMPTY STATE
+
+When no photos exist, show:
+
+A styled placeholder frame
+An AmoreFrame camera icon
+Text reading "Your captured moment will appear here"
+
+Do not show broken image icons.
+
+ERROR HANDLING
+
+Handle:
+
+Missing image
+Failed remote image
+Invalid theme ID
+Invalid layout ID
+Empty photos
+Canvas export failure
+Unsupported share API
+Slow image loading
+
+Use safe fallbacks.
+
+Do not crash the result page.
+
+PUBLIC EXPORTS
+
+The root photostrips index.ts must export:
+
+CollectorCardStrip
+All 24 variants
+PhotostripSelector
+PhotostripLivePreview
+Shared types
+Registry
+Theme IDs
+Layout IDs
+
+The collector-card index.ts must export:
+
+CollectorCardStrip
+ClassicCardLayout
+FullArtLayout
+All 24 variant wrappers
+Theme configurations
+Collector types
+
+OUTPUT FORMAT
+
+Build the project in small groups.
+
+Return three complete photostrip variants per response.
+
+For each response:
+
+1. State which three variants are included.
+2. Show the exact file path before each file.
+3. Provide complete code for every required file.
+4. Do not use incomplete snippets.
+5. Do not use placeholder comments such as "add code here."
+6. Include all imports.
+7. Include all types.
+8. Make every file compile.
+9. Explain where each file belongs.
+10. Provide a usage example.
+11. Provide a verification checklist.
+12. State which three variants come next.
+
+Before creating the first three variants, build the shared foundation first.
+
+FOUNDATION ORDER
+
+Create these files first:
+
+src/components/photostrips/types/photostrip.types.ts
+src/components/photostrips/types/photostrip-theme.types.ts
+src/components/photostrips/types/photostrip-export.types.ts
+
+src/components/photostrips/collector-card/types/collector-strip.types.ts
+src/components/photostrips/collector-card/types/collector-theme.types.ts
+src/components/photostrips/collector-card/types/collector-layout.types.ts
+
+src/components/photostrips/collector-card/config/collector-strip-defaults.ts
+src/components/photostrips/collector-card/config/collector-strip-labels.ts
+
+src/components/photostrips/collector-card/utils/normalize-strip-photos.ts
+src/components/photostrips/collector-card/utils/get-collector-theme.ts
+src/components/photostrips/collector-card/utils/get-collector-layout.ts
+src/components/photostrips/collector-card/utils/build-strip-metadata.ts
+
+src/components/photostrips/shared/PhotostripImage.tsx
+src/components/photostrips/shared/PhotostripPlaceholder.tsx
+src/components/photostrips/shared/PhotostripBadge.tsx
+
+src/components/photostrips/collector-card/components/CollectorCardStrip.tsx
+src/components/photostrips/collector-card/components/CollectorCardHeader.tsx
+src/components/photostrips/collector-card/components/CollectorCardGallery.tsx
+src/components/photostrips/collector-card/components/CollectorCardPhoto.tsx
+src/components/photostrips/collector-card/components/CollectorCardStats.tsx
+src/components/photostrips/collector-card/components/CollectorCardMove.tsx
+src/components/photostrips/collector-card/components/CollectorCardBadge.tsx
+src/components/photostrips/collector-card/components/CollectorCardFooter.tsx
+src/components/photostrips/collector-card/components/CollectorCardEffects.tsx
+
+src/components/photostrips/collector-card/layouts/ClassicCardLayout.tsx
+src/components/photostrips/collector-card/layouts/FullArtLayout.tsx
+
+FIRST THREE VARIANTS
+
+After the shared foundation, create:
+
+ElectricClassicStrip.tsx
+ElectricFullArtStrip.tsx
+FireClassicStrip.tsx
+
+Then continue in groups of three:
+
+FireFullArtStrip.tsx
+WaterClassicStrip.tsx
+WaterFullArtStrip.tsx
+
+GrassClassicStrip.tsx
+GrassFullArtStrip.tsx
+PsychicClassicStrip.tsx
+
+PsychicFullArtStrip.tsx
+DarkClassicStrip.tsx
+DarkFullArtStrip.tsx
+
+FairyClassicStrip.tsx
+FairyFullArtStrip.tsx
+MetalClassicStrip.tsx
+
+MetalFullArtStrip.tsx
+DragonClassicStrip.tsx
+DragonFullArtStrip.tsx
+
+IceClassicStrip.tsx
+IceFullArtStrip.tsx
+FightingClassicStrip.tsx
+
+FightingFullArtStrip.tsx
+ColorlessClassicStrip.tsx
+ColorlessFullArtStrip.tsx
+
+FINAL INTEGRATION
+
+After all 24 variants are complete, build:
+
+collector-strip-registry.ts
+photostrip-registry.ts
+PhotostripSelector.tsx
+PhotostripPreviewCard.tsx
+PhotostripCategoryTabs.tsx
+PhotostripThemeCarousel.tsx
+PhotostripVariantPicker.tsx
+PhotostripLivePreview.tsx
+PhotostripPreviewSkeleton.tsx
+PhotostripPreviewBoundary.tsx
+PhotostripExportCanvas.tsx
+render-photostrip.ts
+download-photostrip.ts
+share-photostrip.ts
+collector-card/index.ts
+photostrips/index.ts
+
+FINAL ACCEPTANCE CHECKLIST
+
+The work is complete only when:
+
+All 24 photostrips exist.
+All 24 designs appear visibly different.
+Classic and Full Art layouts look different.
+Each elemental theme has unique patterns and styling.
+No official Pokémon assets appear.
+No duplicated full component code appears.
+All files use strict TypeScript.
+All imports resolve.
+The selector displays all 24 designs.
+The live preview changes correctly.
+Mobile interaction stays smooth.
+Desktop layout stays organized.
+Canvas export matches the preview.
+Missing photos show placeholders.
+Reduced motion works.
+Keyboard selection works.
+Premium labels work.
+Watermark settings work.
+No camera logic changes.
+No session logic changes.
+No current feature is removed.
+
+Start by generating the shared foundation and the first three variants:
+
+Electric Classic
+Electric Full Art
+Fire Classic
