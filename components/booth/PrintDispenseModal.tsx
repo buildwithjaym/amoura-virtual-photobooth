@@ -177,7 +177,7 @@ export function PrintDispenseModal({
           role="dialog"
           aria-modal="true"
           aria-label="Photostrip dispensing preview"
-          className="fixed inset-0 z-[90] flex flex-col items-center justify-center overflow-y-auto px-4 py-6 backdrop-blur-xl"
+          className="fixed inset-0 z-[90] flex h-[100dvh] flex-col items-center justify-center overflow-hidden px-4 py-3 backdrop-blur-xl sm:py-4"
           style={{
             background:
               "radial-gradient(circle at 50% 16%, rgba(194,31,58,0.48), rgba(22,4,8,0.97) 58%, rgba(4,1,2,0.995) 100%)",
@@ -188,14 +188,14 @@ export function PrintDispenseModal({
             type="button"
             onClick={onClose}
             aria-label="Close print preview"
-            className="fixed right-4 top-4 z-50 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/55 text-amoura-cream backdrop-blur-md transition hover:border-amoura-red-soft/50 hover:bg-black/80"
+            className="fixed right-3 top-3 z-50 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-black/55 text-amoura-cream backdrop-blur-md transition hover:border-amoura-red-soft/50 hover:bg-black/80 sm:right-4 sm:top-4 sm:h-11 sm:w-11"
           >
             <X className="h-5 w-5" />
           </button>
 
-          <div className="flex w-full max-w-[360px] flex-col items-center">
+          <div className="flex h-full max-h-[820px] w-full max-w-[356px] flex-col items-center justify-between gap-2">
             {/* Status pill */}
-            <div className="mb-4 flex min-h-[34px] items-center justify-center">
+            <div className="flex min-h-[32px] shrink-0 items-center justify-center">
               <AnimatePresence mode="wait">
                 {printComplete ? (
                   <motion.div
@@ -231,14 +231,14 @@ export function PrintDispenseModal({
               </AnimatePresence>
             </div>
 
-            {/* Printer Housing & Slit Stage */}
-            <div className="relative flex w-full max-w-[332px] flex-col items-center">
-              {/* Top Printer Body */}
+            {/* Printer Housing & Slit Stage (flex-1 so it ALWAYS fits inside 100dvh with zero scroll) */}
+            <div className="relative flex min-h-0 w-full max-w-[328px] flex-1 flex-col items-center justify-center">
+              {/* Vibrating Printer Unit */}
               <motion.div
                 initial={{ opacity: 0, y: -12, scale: 0.96 }}
                 animate={{
                   opacity: 1,
-                  y: printComplete ? 0 : [0, -0.6, 0.5, 0],
+                  y: printComplete ? 0 : [0, -0.5, 0.5, 0],
                   scale: 1,
                 }}
                 transition={{
@@ -246,12 +246,61 @@ export function PrintDispenseModal({
                   scale: { duration: 0.3 },
                   y: printComplete
                     ? { duration: 0.2 }
-                    : { duration: 0.24, repeat: 8, ease: "easeInOut" },
+                    : { duration: 0.22, repeat: 9, ease: "easeInOut" },
                 }}
-                className="relative z-30 w-full rounded-[1.25rem] border border-white/75 bg-gradient-to-b from-[#fbf7f7] via-[#ede4e4] to-[#cfc0c0] px-5 pb-3 pt-3 shadow-[0_20px_48px_rgba(0,0,0,0.68),inset_0_2px_0_rgba(255,255,255,0.95),inset_0_-3px_8px_rgba(0,0,0,0.16)]"
+                className="relative flex max-h-full w-full flex-col items-center"
               >
-                {/* Brand emblem + status LED */}
-                <div className="mb-2 flex items-center justify-between px-1">
+                {/* Printer Body (z-10 so the emerging photostrip slides OVER the lower lip, straight out of the black slit!) */}
+                <div className="relative z-10 w-full rounded-[1.35rem] border border-white/75 bg-gradient-to-b from-[#fbf7f7] via-[#ede4e4] to-[#cfc0c0] px-5 pb-4 pt-3 shadow-[0_20px_48px_rgba(0,0,0,0.68),inset_0_2px_0_rgba(255,255,255,0.95),inset_0_-3px_8px_rgba(0,0,0,0.16)]">
+                  {/* Spacer matching z-40 brand row */}
+                  <div aria-hidden="true" className="invisible mb-2.5 flex items-center justify-between px-1">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.22em]">
+                      AmoreFrame Print
+                    </span>
+                    <span className="h-2.5 w-2.5" />
+                  </div>
+
+                  {/* Recessed dark dispensing slit */}
+                  <div className="relative h-[18px] w-full overflow-hidden rounded-full bg-gradient-to-b from-[#030101] via-[#0b0305] to-[#1e0b0f] shadow-[inset_0_4px_8px_rgba(0,0,0,0.98),0_1px_0_rgba(255,255,255,0.75)]">
+                    {/* Light sweep inside slot while printing */}
+                    {!printComplete && (
+                      <motion.div
+                        initial={{ x: "-100%" }}
+                        animate={{ x: "100%" }}
+                        transition={{
+                          duration: 0.9,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                        className="h-full w-1/3 bg-gradient-to-r from-transparent via-amoura-red-soft/55 to-transparent"
+                      />
+                    )}
+                  </div>
+
+                  {/* Thin progress bar embedded on lower bevel */}
+                  <div className="mt-2.5 h-[3px] w-full overflow-hidden rounded-full bg-black/10">
+                    <motion.div
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 2.25, ease: [0.22, 1, 0.36, 1] }}
+                      className={`h-full origin-left rounded-full transition-colors duration-300 ${
+                        printComplete ? "bg-emerald-500" : "bg-[#c21f3a]"
+                      }`}
+                    />
+                  </div>
+                </div>
+
+                {/* Top Lip Mask (z-30): covers up to the slit opening so the paper feeds cleanly FROM INSIDE the dark slit */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-[1px] top-[1px] z-30 h-[38px] rounded-t-[1.3rem] bg-gradient-to-b from-[#fbf7f7] via-[#f2ebeb] to-[#ebe2e2]"
+                >
+                  {/* Dark inner shadow lip right at the slit opening */}
+                  <div className="absolute inset-x-5 bottom-[-4px] h-[5px] rounded-t-full bg-gradient-to-b from-[#030101] to-transparent opacity-90" />
+                </div>
+
+                {/* Brand emblem + LED sit on z-40 once so there is never double-rendered text */}
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-40 flex items-center justify-between px-6 pt-3">
                   <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#5e2330]/75">
                     AmoreFrame Print
                   </span>
@@ -269,82 +318,53 @@ export function PrintDispenseModal({
                   </span>
                 </div>
 
-                {/* Recessed dark dispensing slit */}
-                <div className="relative h-[16px] w-full overflow-hidden rounded-full bg-gradient-to-b from-[#040102] via-[#0d0406] to-[#261115] shadow-[inset_0_4px_7px_rgba(0,0,0,0.98),0_1px_0_rgba(255,255,255,0.75)]">
-                  {/* Light sweep inside slot while printing */}
-                  {!printComplete && (
-                    <motion.div
-                      initial={{ x: "-100%" }}
-                      animate={{ x: "100%" }}
-                      transition={{
-                        duration: 0.9,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                      className="h-full w-1/3 bg-gradient-to-r from-transparent via-amoura-red-soft/55 to-transparent"
-                    />
-                  )}
-                </div>
+                {/* Photostrip Feed Slot Container (z-20): top edge starts EXACTLY inside the dark slit */}
+                <div className="relative z-20 -mt-[42px] flex min-h-0 w-full flex-1 justify-center overflow-hidden pb-3 pt-0">
+                  {/* Soft shadow cast directly from slit onto emerging paper */}
+                  <div className="pointer-events-none absolute left-1/2 top-0 z-30 h-6 w-[200px] -translate-x-1/2 bg-gradient-to-b from-black/75 via-black/30 to-transparent" />
 
-                {/* Tiny progress bar embedded on lower bevel */}
-                <div className="mt-2 h-[3px] w-full overflow-hidden rounded-full bg-black/10">
                   <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: 1 }}
-                    transition={{ duration: 2.25, ease: [0.22, 1, 0.36, 1] }}
-                    className={`h-full origin-left rounded-full transition-colors duration-300 ${
-                      printComplete ? "bg-emerald-500" : "bg-[#c21f3a]"
-                    }`}
-                  />
+                    initial={{ y: "-102%", rotate: -1 }}
+                    animate={{
+                      y: "0%",
+                      rotate: 0,
+                    }}
+                    transition={{
+                      y: {
+                        duration: 2.1,
+                        ease: [0.16, 1, 0.3, 1],
+                      },
+                      rotate: {
+                        duration: 0.5,
+                        delay: 1.85,
+                        ease: "easeOut",
+                      },
+                    }}
+                    className="relative flex h-full max-h-full origin-top items-start justify-center"
+                  >
+                    <motion.div
+                      animate={
+                        printComplete
+                          ? { y: [0, 4, 0], scale: [1, 1.015, 1] }
+                          : undefined
+                      }
+                      transition={{ duration: 0.5, ease: "easeOut" }}
+                      className="h-full max-h-full overflow-hidden rounded-b-sm shadow-[0_24px_48px_rgba(0,0,0,0.75)] ring-1 ring-white/15"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={imageDataUrl}
+                        alt={`${templateName} printed photostrip`}
+                        className="block h-full max-h-full w-auto aspect-[1/3] select-none object-contain"
+                        draggable={false}
+                      />
+                    </motion.div>
+                  </motion.div>
                 </div>
               </motion.div>
-
-              {/* Clip Mask positioned cleanly at the exact slit exit */}
-              <div className="relative z-20 -mt-[14px] flex w-full justify-center overflow-hidden pb-6 pt-0">
-                {/* Realistic lip shadow cast on emerging paper */}
-                <div className="pointer-events-none absolute left-1/2 top-0 z-30 h-7 w-[204px] -translate-x-1/2 bg-gradient-to-b from-black/70 via-black/25 to-transparent" />
-
-                <motion.div
-                  initial={{ y: "-102%", rotate: -1.4 }}
-                  animate={{
-                    y: "0%",
-                    rotate: 0,
-                  }}
-                  transition={{
-                    y: {
-                      duration: 2.1,
-                      ease: [0.16, 1, 0.3, 1],
-                    },
-                    rotate: {
-                      duration: 0.55,
-                      delay: 1.85,
-                      ease: "easeOut",
-                    },
-                  }}
-                  className="relative w-[178px] origin-top sm:w-[196px]"
-                >
-                  <motion.div
-                    animate={
-                      printComplete
-                        ? { y: [0, 5, 0], scale: [1, 1.015, 1] }
-                        : undefined
-                    }
-                    transition={{ duration: 0.5, ease: "easeOut" }}
-                    className="overflow-hidden rounded-b-sm shadow-[0_28px_56px_rgba(0,0,0,0.75)] ring-1 ring-white/15"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={imageDataUrl}
-                      alt={`${templateName} printed photostrip`}
-                      className="block aspect-[1/3] w-full select-none object-cover"
-                      draggable={false}
-                    />
-                  </motion.div>
-                </motion.div>
-              </div>
             </div>
 
-            {/* Action Buttons (enabled clearly once printing completes) */}
+            {/* Action Buttons (always pinned cleanly inside viewport) */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{
@@ -352,7 +372,7 @@ export function PrintDispenseModal({
                 y: printComplete ? 0 : 6,
               }}
               transition={{ duration: 0.35 }}
-              className="w-full space-y-2.5"
+              className="w-full shrink-0 space-y-2"
             >
               <div className="grid grid-cols-2 gap-2.5">
                 <button
