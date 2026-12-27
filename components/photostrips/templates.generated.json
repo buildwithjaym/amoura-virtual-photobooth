@@ -3,7 +3,7 @@
     "id": "theater-show-1",
     "designId": "theater-show",
     "name": "Theater Show",
-    "subtitle": "Vintage cinema ticket (2\u00d76 in)",
+    "subtitle": "Vintage cinema ticket (2×6 in)",
     "shotCount": 1,
     "imageSrc": "/photostrips/theater-show-1.jpg",
     "width": 600,
@@ -23,7 +23,7 @@
     "id": "theater-show-2",
     "designId": "theater-show",
     "name": "Theater Show",
-    "subtitle": "Vintage cinema ticket (2\u00d76 in)",
+    "subtitle": "Vintage cinema ticket (2×6 in)",
     "shotCount": 2,
     "imageSrc": "/photostrips/theater-show-2.jpg",
     "width": 600,
@@ -50,7 +50,7 @@
     "id": "theater-show-3",
     "designId": "theater-show",
     "name": "Theater Show",
-    "subtitle": "Vintage cinema ticket (2\u00d76 in)",
+    "subtitle": "Vintage cinema ticket (2×6 in)",
     "shotCount": 3,
     "imageSrc": "/photostrips/theater-show-3.jpg",
     "width": 600,
@@ -84,7 +84,7 @@
     "id": "theater-show-4",
     "designId": "theater-show",
     "name": "Theater Show",
-    "subtitle": "Vintage cinema ticket (2\u00d76 in)",
+    "subtitle": "Vintage cinema ticket (2×6 in)",
     "shotCount": 4,
     "imageSrc": "/photostrips/theater-show-4.jpg",
     "width": 600,
@@ -125,7 +125,7 @@
     "id": "crimson-lace-1",
     "designId": "crimson-lace",
     "name": "Crimson Lace",
-    "subtitle": "Velvet & ornate white lace (2\u00d76 in)",
+    "subtitle": "Velvet & ornate white lace (2×6 in)",
     "shotCount": 1,
     "imageSrc": "/photostrips/crimson-lace-1.jpg",
     "width": 600,
@@ -145,7 +145,7 @@
     "id": "crimson-lace-2",
     "designId": "crimson-lace",
     "name": "Crimson Lace",
-    "subtitle": "Velvet & ornate white lace (2\u00d76 in)",
+    "subtitle": "Velvet & ornate white lace (2×6 in)",
     "shotCount": 2,
     "imageSrc": "/photostrips/crimson-lace-2.jpg",
     "width": 600,
@@ -172,7 +172,7 @@
     "id": "crimson-lace-3",
     "designId": "crimson-lace",
     "name": "Crimson Lace",
-    "subtitle": "Velvet & ornate white lace (2\u00d76 in)",
+    "subtitle": "Velvet & ornate white lace (2×6 in)",
     "shotCount": 3,
     "imageSrc": "/photostrips/crimson-lace-3.jpg",
     "width": 600,
@@ -206,7 +206,7 @@
     "id": "crimson-lace-4",
     "designId": "crimson-lace",
     "name": "Crimson Lace",
-    "subtitle": "Velvet & ornate white lace (2\u00d76 in)",
+    "subtitle": "Velvet & ornate white lace (2×6 in)",
     "shotCount": 4,
     "imageSrc": "/photostrips/crimson-lace-4.jpg",
     "width": 600,
@@ -247,7 +247,7 @@
     "id": "spotify-player-1",
     "designId": "spotify-player",
     "name": "Now Playing",
-    "subtitle": "Dark frosted music player (2\u00d76 in)",
+    "subtitle": "Dark frosted music player (2×6 in)",
     "shotCount": 1,
     "imageSrc": "/photostrips/spotify-player-1.jpg",
     "width": 600,
@@ -267,7 +267,7 @@
     "id": "spotify-player-2",
     "designId": "spotify-player",
     "name": "Now Playing",
-    "subtitle": "Dark frosted music player (2\u00d76 in)",
+    "subtitle": "Dark frosted music player (2×6 in)",
     "shotCount": 2,
     "imageSrc": "/photostrips/spotify-player-2.jpg",
     "width": 600,
@@ -294,7 +294,7 @@
     "id": "spotify-player-3",
     "designId": "spotify-player",
     "name": "Now Playing",
-    "subtitle": "Dark frosted music player (2\u00d76 in)",
+    "subtitle": "Dark frosted music player (2×6 in)",
     "shotCount": 3,
     "imageSrc": "/photostrips/spotify-player-3.jpg",
     "width": 600,
@@ -328,7 +328,7 @@
     "id": "spotify-player-4",
     "designId": "spotify-player",
     "name": "Now Playing",
-    "subtitle": "Dark frosted music player (2\u00d76 in)",
+    "subtitle": "Dark frosted music player (2×6 in)",
     "shotCount": 4,
     "imageSrc": "/photostrips/spotify-player-4.jpg",
     "width": 600,
@@ -369,7 +369,7 @@
     "id": "pearl-love-1",
     "designId": "pearl-love",
     "name": "Pearl & Ribbon",
-    "subtitle": "Pearl-beaded burgundy strip (2\u00d76 in)",
+    "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
     "shotCount": 1,
     "imageSrc": "/photostrips/pearl-love-1.jpg",
     "width": 600,
@@ -389,7 +389,7 @@
     "id": "pearl-love-2",
     "designId": "pearl-love",
     "name": "Pearl & Ribbon",
-    "subtitle": "Pearl-beaded burgundy strip (2\u00d76 in)",
+    "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
     "shotCount": 2,
     "imageSrc": "/photostrips/pearl-love-2.jpg",
     "width": 600,
@@ -416,7 +416,7 @@
     "id": "pearl-love-3",
     "designId": "pearl-love",
     "name": "Pearl & Ribbon",
-    "subtitle": "Pearl-beaded burgundy strip (2\u00d76 in)",
+    "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
     "shotCount": 3,
     "imageSrc": "/photostrips/pearl-love-3.jpg",
     "width": 600,
@@ -450,7 +450,7 @@
     "id": "pearl-love-4",
     "designId": "pearl-love",
     "name": "Pearl & Ribbon",
-    "subtitle": "Pearl-beaded burgundy strip (2\u00d76 in)",
+    "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
     "shotCount": 4,
     "imageSrc": "/photostrips/pearl-love-4.jpg",
     "width": 600,
@@ -978,7 +978,7 @@
   {
     "id": "hny-aqua-splash-1",
     "designId": "hny-aqua-splash",
-    "name": "HAPPY NEW YEAR \u00b7 Aqua Splash",
+    "name": "HAPPY NEW YEAR · Aqua Splash",
     "subtitle": "2027 Color of the Year + stickers",
     "shotCount": 1,
     "imageSrc": "/photostrips/hny-aqua-splash-1.jpg",
@@ -998,7 +998,7 @@
   {
     "id": "hny-aqua-splash-2",
     "designId": "hny-aqua-splash",
-    "name": "HAPPY NEW YEAR \u00b7 Aqua Splash",
+    "name": "HAPPY NEW YEAR · Aqua Splash",
     "subtitle": "2027 Color of the Year + stickers",
     "shotCount": 2,
     "imageSrc": "/photostrips/hny-aqua-splash-2.jpg",
@@ -1025,7 +1025,7 @@
   {
     "id": "hny-aqua-splash-3",
     "designId": "hny-aqua-splash",
-    "name": "HAPPY NEW YEAR \u00b7 Aqua Splash",
+    "name": "HAPPY NEW YEAR · Aqua Splash",
     "subtitle": "2027 Color of the Year + stickers",
     "shotCount": 3,
     "imageSrc": "/photostrips/hny-aqua-splash-3.jpg",
@@ -1059,7 +1059,7 @@
   {
     "id": "hny-aqua-splash-4",
     "designId": "hny-aqua-splash",
-    "name": "HAPPY NEW YEAR \u00b7 Aqua Splash",
+    "name": "HAPPY NEW YEAR · Aqua Splash",
     "subtitle": "2027 Color of the Year + stickers",
     "shotCount": 4,
     "imageSrc": "/photostrips/hny-aqua-splash-4.jpg",
@@ -1100,7 +1100,7 @@
   {
     "id": "hny-deep-ocean-1",
     "designId": "hny-deep-ocean",
-    "name": "HAPPY NEW YEAR \u00b7 Deep Ocean",
+    "name": "HAPPY NEW YEAR · Deep Ocean",
     "subtitle": "2027 Deep Ocean + sparkle stickers",
     "shotCount": 1,
     "imageSrc": "/photostrips/hny-deep-ocean-1.jpg",
@@ -1120,7 +1120,7 @@
   {
     "id": "hny-deep-ocean-2",
     "designId": "hny-deep-ocean",
-    "name": "HAPPY NEW YEAR \u00b7 Deep Ocean",
+    "name": "HAPPY NEW YEAR · Deep Ocean",
     "subtitle": "2027 Deep Ocean + sparkle stickers",
     "shotCount": 2,
     "imageSrc": "/photostrips/hny-deep-ocean-2.jpg",
@@ -1147,7 +1147,7 @@
   {
     "id": "hny-deep-ocean-3",
     "designId": "hny-deep-ocean",
-    "name": "HAPPY NEW YEAR \u00b7 Deep Ocean",
+    "name": "HAPPY NEW YEAR · Deep Ocean",
     "subtitle": "2027 Deep Ocean + sparkle stickers",
     "shotCount": 3,
     "imageSrc": "/photostrips/hny-deep-ocean-3.jpg",
@@ -1181,7 +1181,7 @@
   {
     "id": "hny-deep-ocean-4",
     "designId": "hny-deep-ocean",
-    "name": "HAPPY NEW YEAR \u00b7 Deep Ocean",
+    "name": "HAPPY NEW YEAR · Deep Ocean",
     "subtitle": "2027 Deep Ocean + sparkle stickers",
     "shotCount": 4,
     "imageSrc": "/photostrips/hny-deep-ocean-4.jpg",
@@ -1222,7 +1222,7 @@
   {
     "id": "hny-warm-sand-1",
     "designId": "hny-warm-sand",
-    "name": "HAPPY NEW YEAR \u00b7 Warm Sand",
+    "name": "HAPPY NEW YEAR · Warm Sand",
     "subtitle": "2027 Warm Sand + Pantone badge",
     "shotCount": 1,
     "imageSrc": "/photostrips/hny-warm-sand-1.jpg",
@@ -1242,7 +1242,7 @@
   {
     "id": "hny-warm-sand-2",
     "designId": "hny-warm-sand",
-    "name": "HAPPY NEW YEAR \u00b7 Warm Sand",
+    "name": "HAPPY NEW YEAR · Warm Sand",
     "subtitle": "2027 Warm Sand + Pantone badge",
     "shotCount": 2,
     "imageSrc": "/photostrips/hny-warm-sand-2.jpg",
@@ -1269,7 +1269,7 @@
   {
     "id": "hny-warm-sand-3",
     "designId": "hny-warm-sand",
-    "name": "HAPPY NEW YEAR \u00b7 Warm Sand",
+    "name": "HAPPY NEW YEAR · Warm Sand",
     "subtitle": "2027 Warm Sand + Pantone badge",
     "shotCount": 3,
     "imageSrc": "/photostrips/hny-warm-sand-3.jpg",
@@ -1303,7 +1303,7 @@
   {
     "id": "hny-warm-sand-4",
     "designId": "hny-warm-sand",
-    "name": "HAPPY NEW YEAR \u00b7 Warm Sand",
+    "name": "HAPPY NEW YEAR · Warm Sand",
     "subtitle": "2027 Warm Sand + Pantone badge",
     "shotCount": 4,
     "imageSrc": "/photostrips/hny-warm-sand-4.jpg",
@@ -2194,5 +2194,965 @@
       }
     ],
     "popular": false
+  },
+  {
+    "id": "sky-lovely-day-1",
+    "designId": "sky-lovely-day",
+    "name": "Lovely Day",
+    "subtitle": "Sky clouds, balloons & bunny",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/sky-lovely-day-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "sky-lovely-day-2",
+    "designId": "sky-lovely-day",
+    "name": "Lovely Day",
+    "subtitle": "Sky clouds, balloons & bunny",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/sky-lovely-day-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "sky-lovely-day-3",
+    "designId": "sky-lovely-day",
+    "name": "Lovely Day",
+    "subtitle": "Sky clouds, balloons & bunny",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/sky-lovely-day-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "sky-lovely-day-4",
+    "designId": "sky-lovely-day",
+    "name": "Lovely Day",
+    "subtitle": "Sky clouds, balloons & bunny",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/sky-lovely-day-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "cloud-sweet-moment-1",
+    "designId": "cloud-sweet-moment",
+    "name": "Sweet Moment",
+    "subtitle": "Baby-blue gingham & ribbons",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/cloud-sweet-moment-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "cloud-sweet-moment-2",
+    "designId": "cloud-sweet-moment",
+    "name": "Sweet Moment",
+    "subtitle": "Baby-blue gingham & ribbons",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/cloud-sweet-moment-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "cloud-sweet-moment-3",
+    "designId": "cloud-sweet-moment",
+    "name": "Sweet Moment",
+    "subtitle": "Baby-blue gingham & ribbons",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/cloud-sweet-moment-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "cloud-sweet-moment-4",
+    "designId": "cloud-sweet-moment",
+    "name": "Sweet Moment",
+    "subtitle": "Baby-blue gingham & ribbons",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/cloud-sweet-moment-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pink-coquette-bow-1",
+    "designId": "pink-coquette-bow",
+    "name": "Coquette Bow",
+    "subtitle": "Blush pink bows & pearls",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/pink-coquette-bow-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pink-coquette-bow-2",
+    "designId": "pink-coquette-bow",
+    "name": "Coquette Bow",
+    "subtitle": "Blush pink bows & pearls",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/pink-coquette-bow-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pink-coquette-bow-3",
+    "designId": "pink-coquette-bow",
+    "name": "Coquette Bow",
+    "subtitle": "Blush pink bows & pearls",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/pink-coquette-bow-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pink-coquette-bow-4",
+    "designId": "pink-coquette-bow",
+    "name": "Coquette Bow",
+    "subtitle": "Blush pink bows & pearls",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/pink-coquette-bow-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "strawberry-milk-1",
+    "designId": "strawberry-milk",
+    "name": "Strawberry Milk",
+    "subtitle": "Pink polka dots & berries",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/strawberry-milk-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "strawberry-milk-2",
+    "designId": "strawberry-milk",
+    "name": "Strawberry Milk",
+    "subtitle": "Pink polka dots & berries",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/strawberry-milk-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "strawberry-milk-3",
+    "designId": "strawberry-milk",
+    "name": "Strawberry Milk",
+    "subtitle": "Pink polka dots & berries",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/strawberry-milk-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "strawberry-milk-4",
+    "designId": "strawberry-milk",
+    "name": "Strawberry Milk",
+    "subtitle": "Pink polka dots & berries",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/strawberry-milk-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "candy-hearts-1",
+    "designId": "candy-hearts",
+    "name": "Candy Hearts",
+    "subtitle": "Sweetheart pastel candy",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/candy-hearts-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ]
+  },
+  {
+    "id": "candy-hearts-2",
+    "designId": "candy-hearts",
+    "name": "Candy Hearts",
+    "subtitle": "Sweetheart pastel candy",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/candy-hearts-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ]
+  },
+  {
+    "id": "candy-hearts-3",
+    "designId": "candy-hearts",
+    "name": "Candy Hearts",
+    "subtitle": "Sweetheart pastel candy",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/candy-hearts-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ]
+  },
+  {
+    "id": "candy-hearts-4",
+    "designId": "candy-hearts",
+    "name": "Candy Hearts",
+    "subtitle": "Sweetheart pastel candy",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/candy-hearts-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ]
+  },
+  {
+    "id": "love-letter-mail-1",
+    "designId": "love-letter-mail",
+    "name": "Love Letter",
+    "subtitle": "Airmail envelope & stamp",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/love-letter-mail-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ]
+  },
+  {
+    "id": "love-letter-mail-2",
+    "designId": "love-letter-mail",
+    "name": "Love Letter",
+    "subtitle": "Airmail envelope & stamp",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/love-letter-mail-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ]
+  },
+  {
+    "id": "love-letter-mail-3",
+    "designId": "love-letter-mail",
+    "name": "Love Letter",
+    "subtitle": "Airmail envelope & stamp",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/love-letter-mail-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ]
+  },
+  {
+    "id": "love-letter-mail-4",
+    "designId": "love-letter-mail",
+    "name": "Love Letter",
+    "subtitle": "Airmail envelope & stamp",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/love-letter-mail-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ]
+  },
+  {
+    "id": "sakura-date-1",
+    "designId": "sakura-date",
+    "name": "Sakura Date",
+    "subtitle": "Pink blossoms & bunny",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/sakura-date-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ]
+  },
+  {
+    "id": "sakura-date-2",
+    "designId": "sakura-date",
+    "name": "Sakura Date",
+    "subtitle": "Pink blossoms & bunny",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/sakura-date-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ]
+  },
+  {
+    "id": "sakura-date-3",
+    "designId": "sakura-date",
+    "name": "Sakura Date",
+    "subtitle": "Pink blossoms & bunny",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/sakura-date-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ]
+  },
+  {
+    "id": "sakura-date-4",
+    "designId": "sakura-date",
+    "name": "Sakura Date",
+    "subtitle": "Pink blossoms & bunny",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/sakura-date-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ]
+  },
+  {
+    "id": "dreamy-bear-hug-1",
+    "designId": "dreamy-bear-hug",
+    "name": "Bear Hug",
+    "subtitle": "Peach plaid & cute bears",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/dreamy-bear-hug-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 515,
+        "width": 484,
+        "height": 780,
+        "radius": 24
+      }
+    ]
+  },
+  {
+    "id": "dreamy-bear-hug-2",
+    "designId": "dreamy-bear-hug",
+    "name": "Bear Hug",
+    "subtitle": "Peach plaid & cute bears",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/dreamy-bear-hug-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 366,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      },
+      {
+        "x": 58,
+        "y": 924,
+        "width": 484,
+        "height": 520,
+        "radius": 22
+      }
+    ]
+  },
+  {
+    "id": "dreamy-bear-hug-3",
+    "designId": "dreamy-bear-hug",
+    "name": "Bear Hug",
+    "subtitle": "Peach plaid & cute bears",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/dreamy-bear-hug-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 323,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 721,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      },
+      {
+        "x": 58,
+        "y": 1119,
+        "width": 484,
+        "height": 368,
+        "radius": 20
+      }
+    ]
+  },
+  {
+    "id": "dreamy-bear-hug-4",
+    "designId": "dreamy-bear-hug",
+    "name": "Bear Hug",
+    "subtitle": "Peach plaid & cute bears",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/dreamy-bear-hug-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 312,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 614,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 916,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      },
+      {
+        "x": 58,
+        "y": 1218,
+        "width": 484,
+        "height": 280,
+        "radius": 18
+      }
+    ]
   }
 ]
