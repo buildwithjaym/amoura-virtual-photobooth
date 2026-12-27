@@ -11,6 +11,7 @@ import {
 } from "react"
 import {
   ArrowLeft,
+  ArrowLeftRight,
   Camera,
   Check,
   Heart,
@@ -1352,71 +1353,93 @@ export default function DualCaptureClient({ roomCode }: Props) {
   }
 
   return (
-    <main className="amoura-page min-h-screen overflow-hidden px-3 py-3 sm:px-4">
-      <section className="mx-auto flex min-h-[calc(100vh-1.5rem)] max-w-7xl flex-col gap-3">
-        <header className="flex shrink-0 items-center justify-between gap-2 rounded-[1.25rem] border border-amoura-red-soft/20 bg-black/45 px-3 py-3 backdrop-blur-xl sm:px-4">
+    <main className="amoura-page min-h-[100dvh] overflow-x-hidden px-2.5 py-2.5 sm:px-4 sm:py-3">
+      <section className="mx-auto flex h-[calc(100dvh-1.25rem)] max-w-7xl flex-col gap-2.5 sm:h-[calc(100dvh-1.5rem)] sm:gap-3">
+        <header className="grid shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-1.5 rounded-2xl border border-amoura-red-soft/20 bg-black/55 px-2.5 py-2 backdrop-blur-xl sm:gap-2 sm:rounded-[1.25rem] sm:px-4 sm:py-2.5">
           <button
+            type="button"
             onClick={leaveCapture}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-amoura-muted transition hover:text-amoura-cream sm:text-sm"
+            aria-label="Leave capture"
+            className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] text-xs font-semibold text-amoura-muted transition hover:border-amoura-red-soft/40 hover:text-amoura-cream sm:h-10 sm:w-auto sm:px-3.5 sm:text-sm"
           >
-            <ArrowLeft className="h-4 w-4" />
-            Leave
+            <ArrowLeft className="h-4 w-4 shrink-0" />
+            <span className="hidden sm:inline">Leave</span>
           </button>
 
-          <div className="text-center">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-amoura-red-soft sm:text-xs">
+          <div className="min-w-0 px-1 text-center">
+            <p className="truncate text-[10px] font-semibold uppercase tracking-[0.18em] text-amoura-red-soft sm:text-xs">
               Dual Capture
             </p>
-            <p className="text-[10px] text-amoura-muted sm:text-xs">
+            <p className="truncate font-mono text-[11px] font-semibold text-amoura-cream sm:text-xs">
               {room.room_code}
             </p>
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <button
               type="button"
               onClick={() => setPoseGuideActive((v) => !v)}
-              className={`inline-flex items-center gap-1 rounded-full border px-3 py-2 text-[10px] font-semibold transition sm:text-xs ${
+              aria-label={poseGuideActive ? "Turn off pose guide" : "Turn on pose guide"}
+              title={poseGuideActive ? "Pose On" : "Pose Guide"}
+              className={`inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border text-xs font-semibold transition sm:w-auto sm:px-3 ${
                 poseGuideActive
-                  ? "border-amoura-red-soft bg-amoura-red/25 text-amoura-cream"
-                  : "border-amoura-red-soft/20 bg-black/30 text-amoura-cream hover:border-amoura-red-soft/45"
+                  ? "border-amoura-red-soft bg-amoura-red/25 text-amoura-cream shadow-[0_0_16px_rgba(194,31,58,0.3)]"
+                  : "border-amoura-red-soft/20 bg-black/35 text-amoura-cream hover:border-amoura-red-soft/45"
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5 text-amoura-red-soft" />
-              {poseGuideActive ? "Pose On" : "Pose Guide"}
+              <Sparkles className="h-4 w-4 shrink-0 text-amoura-red-soft sm:h-3.5 sm:w-3.5" />
+              <span className="hidden lg:inline">
+                {poseGuideActive ? "Pose On" : "Pose Guide"}
+              </span>
             </button>
 
             <button
+              type="button"
               onClick={toggleSwapView}
-              className="rounded-full border border-amoura-red-soft/20 bg-black/30 px-3 py-2 text-[10px] font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45 sm:text-xs"
+              aria-label="Swap left and right camera views"
+              title="Swap views"
+              className="inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border border-amoura-red-soft/20 bg-black/35 text-xs font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45 sm:w-auto sm:px-3"
             >
-              Swap
+              <ArrowLeftRight className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
+              <span className="hidden lg:inline">Swap</span>
             </button>
 
             <button
+              type="button"
               onClick={enableSound}
-              className="inline-flex items-center gap-1.5 rounded-full border border-amoura-red-soft/20 bg-black/30 px-3 py-2 text-[10px] font-semibold text-amoura-cream transition hover:border-amoura-red-soft/45 sm:text-xs"
+              aria-label={soundEnabled ? "Sound enabled" : "Enable sound"}
+              title={soundEnabled ? "Sound On" : "Enable Sound"}
+              className={`inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border text-xs font-semibold transition sm:w-auto sm:px-3 ${
+                soundEnabled
+                  ? "border-emerald-400/35 bg-emerald-500/15 text-emerald-200"
+                  : "border-amoura-red-soft/20 bg-black/35 text-amoura-cream hover:border-amoura-red-soft/45"
+              }`}
             >
               {soundEnabled ? (
-                <Volume2 className="h-3.5 w-3.5" />
+                <Volume2 className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
               ) : (
-                <VolumeX className="h-3.5 w-3.5" />
+                <VolumeX className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
               )}
-              {soundEnabled ? "Sound On" : "Enable Sound"}
+              <span className="hidden lg:inline">
+                {soundEnabled ? "Sound On" : "Sound"}
+              </span>
             </button>
 
             <button
+              type="button"
               onClick={reconnectCamera}
-              className="rounded-full border border-amoura-red-soft/20 bg-black/30 p-2 text-amoura-cream transition hover:border-amoura-red-soft/45"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-amoura-red-soft/20 bg-black/35 text-amoura-cream transition hover:border-amoura-red-soft/45"
               aria-label="Reconnect camera"
+              title="Reconnect camera"
             >
-              <RefreshCcw className="h-3.5 w-3.5" />
+              <RefreshCcw className="h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" />
             </button>
 
-            <div className="hidden items-center gap-2 rounded-full border border-amoura-red-soft/15 bg-black/30 px-3 py-2 text-xs text-amoura-muted sm:flex">
+            <div className="hidden items-center gap-2 rounded-full border border-amoura-red-soft/15 bg-black/35 px-3 py-2 text-xs text-amoura-muted md:flex">
               <span
-                className={`h-2 w-2 rounded-full ${liveConnected ? "bg-emerald-400" : "bg-zinc-400"
-                  }`}
+                className={`h-2 w-2 rounded-full ${
+                  liveConnected ? "animate-pulse bg-emerald-400" : "bg-zinc-400"
+                }`}
               />
               {liveConnected ? "Live" : "Syncing"}
             </div>
