@@ -21,6 +21,7 @@ import {
   SINGLE_PHOTOS_STORAGE_KEY,
   type ShotCount,
 } from "@/lib/booth/filters"
+import { playCountdownBeep, playShutterSound } from "@/lib/booth/sound"
 
 type CameraPermission = "checking" | "granted" | "prompt" | "denied" | "unsupported"
 
@@ -234,22 +235,34 @@ export default function SingleBoothClient() {
 
     const runId = ++captureRunRef.current
     setIsCapturing(true)
-    setCaptureMessage("Get ready...")
 
-    await runCountdown(runId)
-    if (captureRunRef.current !== runId) return
+    let capturedCount = photos.length
 
-    const captured = capturePhoto()
+    while (capturedCount < shotCount) {
+      if (captureRunRef.current !== runId) return
 
-    if (captured) {
-      const nextCount = photos.length + 1
-      if (nextCount >= shotCount) {
-        setCaptureMessage("All photos captured! Continue to Strip Studio.")
-      } else {
-        setCaptureMessage(`Photo ${nextCount}/${shotCount} saved!`)
+      setCaptureMessage(`Shot ${capturedCount + 1} of ${shotCount} — Get ready!`)
+      await runCountdown(runId)
+      if (captureRunRef.current !== runId) return
+
+      const captured = capturePhoto()
+      if (!captured) {
+        setCaptureMessage("Could not capture photo. Try again.")
+        break
       }
-    } else {
-      setCaptureMessage("Could not capture photo. Try again.")
+
+      playShutterSound()
+      capturedCount += 1
+
+      if (capturedCount >= shotCount) {
+        setCaptureMessage("All photos captured! Continue to Strip Studio.")
+        break
+      }
+
+      setCaptureMessage(`Nice! Next shot (${capturedCount + 1}/${shotCount}) in a moment...`)
+      await new Promise<void>((resolve) => {
+        window.setTimeout(resolve, 950)
+      })
     }
 
     setCountdown(null)
@@ -258,13 +271,14 @@ export default function SingleBoothClient() {
       if (captureRunRef.current === runId) {
         setIsCapturing(false)
       }
-    }, 600)
+    }, 450)
   }
 
   function runCountdown(runId: number) {
     return new Promise<void>((resolve) => {
       let value = 3
       setCountdown(value)
+      playCountdownBeep(false)
 
       const interval = window.setInterval(() => {
         if (captureRunRef.current !== runId) {
@@ -283,7 +297,8 @@ export default function SingleBoothClient() {
         }
 
         setCountdown(value)
-      }, 800)
+        playCountdownBeep(value === 1)
+      }, 950)
     })
   }
 

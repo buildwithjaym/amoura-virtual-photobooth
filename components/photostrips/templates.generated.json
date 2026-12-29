@@ -1,25 +1,5 @@
 [
   {
-    "id": "theater-show-1",
-    "designId": "theater-show",
-    "name": "Theater Show",
-    "subtitle": "Vintage cinema ticket (2×6 in)",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/theater-show-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 546,
-        "width": 484,
-        "height": 760,
-        "radius": 0
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "theater-show-2",
     "designId": "theater-show",
     "name": "Theater Show",
@@ -122,26 +102,6 @@
     "popular": true
   },
   {
-    "id": "crimson-lace-1",
-    "designId": "crimson-lace",
-    "name": "Crimson Lace",
-    "subtitle": "Velvet & ornate white lace (2×6 in)",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/crimson-lace-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 84,
-        "y": 416,
-        "width": 432,
-        "height": 760,
-        "radius": 24
-      }
-    ],
-    "popular": false
-  },
-  {
     "id": "crimson-lace-2",
     "designId": "crimson-lace",
     "name": "Crimson Lace",
@@ -238,26 +198,6 @@
         "y": 1174,
         "width": 432,
         "height": 306,
-        "radius": 24
-      }
-    ],
-    "popular": false
-  },
-  {
-    "id": "spotify-player-1",
-    "designId": "spotify-player",
-    "name": "Now Playing",
-    "subtitle": "Dark frosted music player (2×6 in)",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/spotify-player-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 56,
-        "y": 348,
-        "width": 488,
-        "height": 760,
         "radius": 24
       }
     ],
@@ -366,26 +306,6 @@
     "popular": false
   },
   {
-    "id": "pearl-love-1",
-    "designId": "pearl-love",
-    "name": "Pearl & Ribbon",
-    "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/pearl-love-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 82,
-        "y": 375,
-        "width": 436,
-        "height": 760,
-        "radius": 12
-      }
-    ],
-    "popular": false
-  },
-  {
     "id": "pearl-love-2",
     "designId": "pearl-love",
     "name": "Pearl & Ribbon",
@@ -483,26 +403,6 @@
         "width": 436,
         "height": 298,
         "radius": 12
-      }
-    ],
-    "popular": false
-  },
-  {
-    "id": "film-35mm-1",
-    "designId": "film-35mm",
-    "name": "35mm Film",
-    "subtitle": "Black film strip with white sprockets",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/film-35mm-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 90,
-        "y": 508,
-        "width": 420,
-        "height": 760,
-        "radius": 2
       }
     ],
     "popular": false
@@ -610,26 +510,6 @@
     "popular": false
   },
   {
-    "id": "photo-receipt-1",
-    "designId": "photo-receipt",
-    "name": "Photo Receipt",
-    "subtitle": "Thermal receipt with barcode",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/photo-receipt-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 56,
-        "y": 428,
-        "width": 488,
-        "height": 760,
-        "radius": 4
-      }
-    ],
-    "popular": false
-  },
-  {
     "id": "photo-receipt-2",
     "designId": "photo-receipt",
     "name": "Photo Receipt",
@@ -727,26 +607,6 @@
         "width": 488,
         "height": 314,
         "radius": 4
-      }
-    ],
-    "popular": false
-  },
-  {
-    "id": "spotify-cream-1",
-    "designId": "spotify-cream",
-    "name": "Now Playing Cream",
-    "subtitle": "Minimalist cream music player",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/spotify-cream-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 56,
-        "y": 375,
-        "width": 488,
-        "height": 760,
-        "radius": 22
       }
     ],
     "popular": false
@@ -854,26 +714,6 @@
     "popular": false
   },
   {
-    "id": "merry-christmas-1",
-    "designId": "merry-christmas",
-    "name": "Merry Christmas",
-    "subtitle": "Festive pine & gold ornaments",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/merry-christmas-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 68,
-        "y": 393,
-        "width": 464,
-        "height": 760,
-        "radius": 8
-      }
-    ],
-    "popular": false
-  },
-  {
     "id": "merry-christmas-2",
     "designId": "merry-christmas",
     "name": "Merry Christmas",
@@ -976,26 +816,6 @@
     "popular": false
   },
   {
-    "id": "hny-aqua-splash-1",
-    "designId": "hny-aqua-splash",
-    "name": "HAPPY NEW YEAR · Aqua Splash",
-    "subtitle": "2027 Color of the Year + stickers",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/hny-aqua-splash-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 62,
-        "y": 406,
-        "width": 476,
-        "height": 760,
-        "radius": 20
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "hny-aqua-splash-2",
     "designId": "hny-aqua-splash",
     "name": "HAPPY NEW YEAR · Aqua Splash",
@@ -1092,26 +912,6 @@
         "y": 1136,
         "width": 476,
         "height": 312,
-        "radius": 20
-      }
-    ],
-    "popular": true
-  },
-  {
-    "id": "hny-deep-ocean-1",
-    "designId": "hny-deep-ocean",
-    "name": "HAPPY NEW YEAR · Deep Ocean",
-    "subtitle": "2027 Deep Ocean + sparkle stickers",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/hny-deep-ocean-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 62,
-        "y": 433,
-        "width": 476,
-        "height": 760,
         "radius": 20
       }
     ],
@@ -1220,26 +1020,6 @@
     "popular": true
   },
   {
-    "id": "hny-warm-sand-1",
-    "designId": "hny-warm-sand",
-    "name": "HAPPY NEW YEAR · Warm Sand",
-    "subtitle": "2027 Warm Sand + Pantone badge",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/hny-warm-sand-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 62,
-        "y": 439,
-        "width": 476,
-        "height": 760,
-        "radius": 18
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "hny-warm-sand-2",
     "designId": "hny-warm-sand",
     "name": "HAPPY NEW YEAR · Warm Sand",
@@ -1342,26 +1122,6 @@
     "popular": true
   },
   {
-    "id": "hny-silver-ribbon-1",
-    "designId": "hny-silver-ribbon",
-    "name": "NYE Silver Ribbon",
-    "subtitle": "Cream & aqua silk ribbon 2027",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/hny-silver-ribbon-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 76,
-        "y": 499,
-        "width": 448,
-        "height": 760,
-        "radius": 22
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "hny-silver-ribbon-2",
     "designId": "hny-silver-ribbon",
     "name": "NYE Silver Ribbon",
@@ -1458,26 +1218,6 @@
         "y": 1231,
         "width": 448,
         "height": 313,
-        "radius": 22
-      }
-    ],
-    "popular": true
-  },
-  {
-    "id": "hny-midnight-clock-1",
-    "designId": "hny-midnight-clock",
-    "name": "NYE Midnight Clock",
-    "subtitle": "Deep ocean Roman clock 2027",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/hny-midnight-clock-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 68,
-        "y": 502,
-        "width": 464,
-        "height": 760,
         "radius": 22
       }
     ],
@@ -1586,26 +1326,6 @@
     "popular": true
   },
   {
-    "id": "hny-disco-glam-1",
-    "designId": "hny-disco-glam",
-    "name": "NYE Disco Glam",
-    "subtitle": "Aqua sparkle & disco ball 2027",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/hny-disco-glam-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 499,
-        "width": 484,
-        "height": 760,
-        "radius": 12
-      }
-    ],
-    "popular": false
-  },
-  {
     "id": "hny-disco-glam-2",
     "designId": "hny-disco-glam",
     "name": "NYE Disco Glam",
@@ -1703,26 +1423,6 @@
         "width": 484,
         "height": 314,
         "radius": 12
-      }
-    ],
-    "popular": false
-  },
-  {
-    "id": "cloud-pastel-1",
-    "designId": "cloud-pastel",
-    "name": "Sweet Cloud Pastel",
-    "subtitle": "Dreamy sky blue & gingham",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/cloud-pastel-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 62,
-        "y": 422,
-        "width": 476,
-        "height": 760,
-        "radius": 20
       }
     ],
     "popular": false
@@ -1830,26 +1530,6 @@
     "popular": false
   },
   {
-    "id": "ruby-stamp-1",
-    "designId": "ruby-stamp",
-    "name": "Ruby Stamp Clip",
-    "subtitle": "Glitter ruby postage frame",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/ruby-stamp-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 74,
-        "y": 560,
-        "width": 452,
-        "height": 760,
-        "radius": 4
-      }
-    ],
-    "popular": false
-  },
-  {
     "id": "ruby-stamp-2",
     "designId": "ruby-stamp",
     "name": "Ruby Stamp Clip",
@@ -1947,26 +1627,6 @@
         "width": 452,
         "height": 330,
         "radius": 4
-      }
-    ],
-    "popular": false
-  },
-  {
-    "id": "blue-locker-1",
-    "designId": "blue-locker",
-    "name": "Blue Locker",
-    "subtitle": "Cobalt polaroid & silver clips",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/blue-locker-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 74,
-        "y": 443,
-        "width": 452,
-        "height": 760,
-        "radius": 2
       }
     ],
     "popular": false
@@ -2074,26 +1734,6 @@
     "popular": false
   },
   {
-    "id": "every-moment-1",
-    "designId": "every-moment",
-    "name": "Every Moment",
-    "subtitle": "Cobalt-to-ice editorial strip",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/every-moment-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 604,
-        "width": 484,
-        "height": 760,
-        "radius": 36
-      }
-    ],
-    "popular": false
-  },
-  {
     "id": "every-moment-2",
     "designId": "every-moment",
     "name": "Every Moment",
@@ -2196,26 +1836,6 @@
     "popular": false
   },
   {
-    "id": "sky-lovely-day-1",
-    "designId": "sky-lovely-day",
-    "name": "Lovely Day",
-    "subtitle": "Sky clouds, balloons & bunny",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/sky-lovely-day-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "sky-lovely-day-2",
     "designId": "sky-lovely-day",
     "name": "Lovely Day",
@@ -2313,26 +1933,6 @@
         "width": 484,
         "height": 280,
         "radius": 18
-      }
-    ],
-    "popular": true
-  },
-  {
-    "id": "cloud-sweet-moment-1",
-    "designId": "cloud-sweet-moment",
-    "name": "Sweet Moment",
-    "subtitle": "Baby-blue gingham & ribbons",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/cloud-sweet-moment-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
       }
     ],
     "popular": true
@@ -2440,26 +2040,6 @@
     "popular": true
   },
   {
-    "id": "pink-coquette-bow-1",
-    "designId": "pink-coquette-bow",
-    "name": "Coquette Bow",
-    "subtitle": "Blush pink bows & pearls",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/pink-coquette-bow-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "pink-coquette-bow-2",
     "designId": "pink-coquette-bow",
     "name": "Coquette Bow",
@@ -2557,26 +2137,6 @@
         "width": 484,
         "height": 280,
         "radius": 18
-      }
-    ],
-    "popular": true
-  },
-  {
-    "id": "strawberry-milk-1",
-    "designId": "strawberry-milk",
-    "name": "Strawberry Milk",
-    "subtitle": "Pink polka dots & berries",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/strawberry-milk-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
       }
     ],
     "popular": true
@@ -2684,25 +2244,6 @@
     "popular": true
   },
   {
-    "id": "candy-hearts-1",
-    "designId": "candy-hearts",
-    "name": "Candy Hearts",
-    "subtitle": "Sweetheart pastel candy",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/candy-hearts-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
-      }
-    ]
-  },
-  {
     "id": "candy-hearts-2",
     "designId": "candy-hearts",
     "name": "Candy Hearts",
@@ -2798,25 +2339,6 @@
         "width": 484,
         "height": 280,
         "radius": 18
-      }
-    ]
-  },
-  {
-    "id": "love-letter-mail-1",
-    "designId": "love-letter-mail",
-    "name": "Love Letter",
-    "subtitle": "Airmail envelope & stamp",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/love-letter-mail-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
       }
     ]
   },
@@ -2920,25 +2442,6 @@
     ]
   },
   {
-    "id": "sakura-date-1",
-    "designId": "sakura-date",
-    "name": "Sakura Date",
-    "subtitle": "Pink blossoms & bunny",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/sakura-date-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
-      }
-    ]
-  },
-  {
     "id": "sakura-date-2",
     "designId": "sakura-date",
     "name": "Sakura Date",
@@ -3034,25 +2537,6 @@
         "width": 484,
         "height": 280,
         "radius": 18
-      }
-    ]
-  },
-  {
-    "id": "dreamy-bear-hug-1",
-    "designId": "dreamy-bear-hug",
-    "name": "Bear Hug",
-    "subtitle": "Peach plaid & cute bears",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/dreamy-bear-hug-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 58,
-        "y": 515,
-        "width": 484,
-        "height": 780,
-        "radius": 24
       }
     ]
   },
@@ -3274,26 +2758,6 @@
     "popular": true
   },
   {
-    "id": "spider-classic-1",
-    "designId": "spider-classic",
-    "name": "Red Web Noir",
-    "subtitle": "Black & red spiderweb comic",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/spider-classic-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 52,
-        "y": 425,
-        "width": 496,
-        "height": 840,
-        "radius": 8
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "spider-classic-2",
     "designId": "spider-classic",
     "name": "Red Web Noir",
@@ -3396,26 +2860,6 @@
     "popular": true
   },
   {
-    "id": "spider-ghost-1",
-    "designId": "spider-ghost",
-    "name": "Ghost Web Pink",
-    "subtitle": "White, pink & cyan web strip",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/spider-ghost-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 52,
-        "y": 425,
-        "width": 496,
-        "height": 840,
-        "radius": 8
-      }
-    ],
-    "popular": true
-  },
-  {
     "id": "spider-ghost-2",
     "designId": "spider-ghost",
     "name": "Ghost Web Pink",
@@ -3513,26 +2957,6 @@
         "width": 496,
         "height": 336,
         "radius": 6
-      }
-    ],
-    "popular": true
-  },
-  {
-    "id": "spider-comic-1",
-    "designId": "spider-comic",
-    "name": "Retro Comic",
-    "subtitle": "Vintage cream comic panel",
-    "shotCount": 1,
-    "imageSrc": "/photostrips/spider-comic-1.jpg",
-    "width": 600,
-    "height": 1800,
-    "slots": [
-      {
-        "x": 52,
-        "y": 425,
-        "width": 496,
-        "height": 840,
-        "radius": 8
       }
     ],
     "popular": true
