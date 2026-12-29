@@ -3786,5 +3786,737 @@
       }
     ],
     "popular": true
+  },
+  {
+    "id": "pbb-collab-blue-1",
+    "designId": "pbb-collab-blue",
+    "name": "Housemate Blue",
+    "subtitle": "Royal blue & woven fiesta badge",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/pbb-collab-blue-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 150,
+        "width": 476,
+        "height": 484,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-collab-blue-2",
+    "designId": "pbb-collab-blue",
+    "name": "Housemate Blue",
+    "subtitle": "Royal blue & woven fiesta badge",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/pbb-collab-blue-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-collab-blue-3",
+    "designId": "pbb-collab-blue",
+    "name": "Housemate Blue",
+    "subtitle": "Royal blue & woven fiesta badge",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/pbb-collab-blue-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-collab-blue-4",
+    "designId": "pbb-collab-blue",
+    "name": "Housemate Blue",
+    "subtitle": "Royal blue & woven fiesta badge",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/pbb-collab-blue-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-sun-yellow-1",
+    "designId": "pbb-sun-yellow",
+    "name": "Golden House",
+    "subtitle": "Sun yellow, blue weave & burst",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/pbb-sun-yellow-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 150,
+        "width": 476,
+        "height": 484,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-sun-yellow-2",
+    "designId": "pbb-sun-yellow",
+    "name": "Golden House",
+    "subtitle": "Sun yellow, blue weave & burst",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/pbb-sun-yellow-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-sun-yellow-3",
+    "designId": "pbb-sun-yellow",
+    "name": "Golden House",
+    "subtitle": "Sun yellow, blue weave & burst",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/pbb-sun-yellow-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-sun-yellow-4",
+    "designId": "pbb-sun-yellow",
+    "name": "Golden House",
+    "subtitle": "Sun yellow, blue weave & burst",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/pbb-sun-yellow-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-crimson-red-1",
+    "designId": "pbb-crimson-red",
+    "name": "Big Night Red",
+    "subtitle": "Crimson stage & gold stars",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/pbb-crimson-red-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 150,
+        "width": 476,
+        "height": 484,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-crimson-red-2",
+    "designId": "pbb-crimson-red",
+    "name": "Big Night Red",
+    "subtitle": "Crimson stage & gold stars",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/pbb-crimson-red-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-crimson-red-3",
+    "designId": "pbb-crimson-red",
+    "name": "Big Night Red",
+    "subtitle": "Crimson stage & gold stars",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/pbb-crimson-red-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "pbb-crimson-red-4",
+    "designId": "pbb-crimson-red",
+    "name": "Big Night Red",
+    "subtitle": "Crimson stage & gold stars",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/pbb-crimson-red-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-champagne-gold-1",
+    "designId": "ny-champagne-gold",
+    "name": "Champagne 2027",
+    "subtitle": "Obsidian & champagne gold",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-champagne-gold-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 150,
+        "width": 476,
+        "height": 484,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-champagne-gold-2",
+    "designId": "ny-champagne-gold",
+    "name": "Champagne 2027",
+    "subtitle": "Obsidian & champagne gold",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-champagne-gold-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-champagne-gold-3",
+    "designId": "ny-champagne-gold",
+    "name": "Champagne 2027",
+    "subtitle": "Obsidian & champagne gold",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-champagne-gold-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-champagne-gold-4",
+    "designId": "ny-champagne-gold",
+    "name": "Champagne 2027",
+    "subtitle": "Obsidian & champagne gold",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-champagne-gold-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-fireworks-sky-1",
+    "designId": "ny-fireworks-sky",
+    "name": "Midnight Fireworks",
+    "subtitle": "Twilight sky & rose bursts",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-fireworks-sky-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 150,
+        "width": 476,
+        "height": 484,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-fireworks-sky-2",
+    "designId": "ny-fireworks-sky",
+    "name": "Midnight Fireworks",
+    "subtitle": "Twilight sky & rose bursts",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-fireworks-sky-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-fireworks-sky-3",
+    "designId": "ny-fireworks-sky",
+    "name": "Midnight Fireworks",
+    "subtitle": "Twilight sky & rose bursts",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-fireworks-sky-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-fireworks-sky-4",
+    "designId": "ny-fireworks-sky",
+    "name": "Midnight Fireworks",
+    "subtitle": "Twilight sky & rose bursts",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-fireworks-sky-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-rose-sparkle-1",
+    "designId": "ny-rose-sparkle",
+    "name": "Rosé Toast 2027",
+    "subtitle": "Crimson noir & sparkling rose",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-rose-sparkle-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 150,
+        "width": 476,
+        "height": 484,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-rose-sparkle-2",
+    "designId": "ny-rose-sparkle",
+    "name": "Rosé Toast 2027",
+    "subtitle": "Crimson noir & sparkling rose",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-rose-sparkle-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-rose-sparkle-3",
+    "designId": "ny-rose-sparkle",
+    "name": "Rosé Toast 2027",
+    "subtitle": "Crimson noir & sparkling rose",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-rose-sparkle-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 16
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-rose-sparkle-4",
+    "designId": "ny-rose-sparkle",
+    "name": "Rosé Toast 2027",
+    "subtitle": "Crimson noir & sparkling rose",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-rose-sparkle-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 14
+      }
+    ],
+    "popular": true
   }
 ]

@@ -15,11 +15,14 @@ import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverla
 import { PrintDispenseModal } from "@/components/booth/PrintDispenseModal"
 import {
   drawJpgTemplateStrip,
+  getTemplateCategory,
   getTemplatesForShotCount,
   JpgStripPreview,
   STRIP_2X6_HEIGHT,
   STRIP_2X6_WIDTH,
+  TEMPLATE_CATEGORIES,
   type DualShotPair,
+  type TemplateCategory,
 } from "@/components/photostrips"
 import { BOOTH_FILTERS } from "@/lib/booth/filters"
 
@@ -48,7 +51,8 @@ const STEP_TITLES: Record<WizardStep, string> = {
 
 export default function DualResultClient() {
   const [data, setData] = useState<DualResultData | null>(null)
-  const [selectedDesignId, setSelectedDesignId] = useState("theater-show")
+  const [selectedDesignId, setSelectedDesignId] = useState("ny-champagne-gold")
+  const [selectedCategory, setSelectedCategory] = useState<TemplateCategory>("all")
   const [selectedFilterId, setSelectedFilterId] = useState("original")
   const [isDeveloping, setIsDeveloping] = useState(true)
   const [isDownloading, setIsDownloading] = useState(false)
@@ -92,6 +96,16 @@ export default function DualResultClient() {
   const availableTemplates = useMemo(
     () => getTemplatesForShotCount(pairs.length || 3),
     [pairs.length]
+  )
+
+  const filteredTemplates = useMemo(
+    () =>
+      selectedCategory === "all"
+        ? availableTemplates
+        : availableTemplates.filter(
+            (t) => getTemplateCategory(t) === selectedCategory
+          ),
+    [availableTemplates, selectedCategory]
   )
 
   const selectedTemplate = useMemo(
@@ -270,8 +284,29 @@ export default function DualResultClient() {
 
               <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
                 {WIZARD_STEPS[wizardStepIndex].id === "design" && (
-                  <div className="grid grid-cols-2 gap-3 pb-2 pt-1 sm:grid-cols-3">
-                    {availableTemplates.map((template) => {
+                  <div className="space-y-3 pb-2 pt-1">
+                    <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                      {TEMPLATE_CATEGORIES.map((category) => {
+                        const active = selectedCategory === category.id
+                        return (
+                          <button
+                            key={category.id}
+                            type="button"
+                            onClick={() => setSelectedCategory(category.id)}
+                            className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                              active
+                                ? "bg-amoura-red text-white shadow-[0_0_16px_rgba(194,31,58,0.4)]"
+                                : "border border-white/10 bg-white/[0.04] text-amoura-muted hover:border-amoura-red-soft/40 hover:text-amoura-cream"
+                            }`}
+                          >
+                            {category.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {filteredTemplates.map((template) => {
                       const active = template.designId === selectedTemplate.designId
                       return (
                         <button
@@ -316,6 +351,7 @@ export default function DualResultClient() {
                         </button>
                       )
                     })}
+                    </div>
                   </div>
                 )}
 

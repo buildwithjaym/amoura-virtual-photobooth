@@ -45,6 +45,7 @@ export default function SingleBoothClient() {
   const [isCapturing, setIsCapturing] = useState(false)
   const [captureMessage, setCaptureMessage] = useState("")
   const [showFlash, setShowFlash] = useState(false)
+  const [isOpeningStudio, setIsOpeningStudio] = useState(false)
 
   const selectedFilter = useMemo(
     () => BOOTH_FILTERS.find((f) => f.id === selectedFilterId) ?? BOOTH_FILTERS[0],
@@ -363,8 +364,9 @@ export default function SingleBoothClient() {
   }
 
   function continueToPreview() {
-    if (photos.length !== shotCount) return
+    if (photos.length !== shotCount || isOpeningStudio) return
 
+    setIsOpeningStudio(true)
     try {
       sessionStorage.setItem(SINGLE_PHOTOS_STORAGE_KEY, JSON.stringify(photos))
       sessionStorage.setItem(
@@ -377,6 +379,7 @@ export default function SingleBoothClient() {
       window.location.href = "/booth/result"
     } catch (error) {
       console.error("Could not save photos for preview:", error)
+      setIsOpeningStudio(false)
 
       alert(
         "Your photos are too large to prepare the preview. Please retake the photos and try again."
@@ -706,9 +709,17 @@ export default function SingleBoothClient() {
                       <button
                         type="button"
                         onClick={continueToPreview}
-                        className="amoura-btn-primary inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold"
+                        disabled={isOpeningStudio}
+                        className="amoura-btn-primary inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-80"
                       >
-                        Open Strip Studio
+                        {isOpeningStudio ? (
+                          <>
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                            Opening Strip Studio...
+                          </>
+                        ) : (
+                          "Open Strip Studio"
+                        )}
                       </button>
                     )}
 
@@ -813,9 +824,17 @@ export default function SingleBoothClient() {
                 <button
                   type="button"
                   onClick={continueToPreview}
-                  className="amoura-btn-primary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold"
+                  disabled={isOpeningStudio}
+                  className="amoura-btn-primary inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold disabled:opacity-80"
                 >
-                  Continue to Strip Studio
+                  {isOpeningStudio ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      Continuing to Strip...
+                    </>
+                  ) : (
+                    "Continue to Strip Studio"
+                  )}
                 </button>
               )}
 

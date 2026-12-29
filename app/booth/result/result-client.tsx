@@ -16,10 +16,13 @@ import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverla
 import { PrintDispenseModal } from "@/components/booth/PrintDispenseModal"
 import {
   drawJpgTemplateStrip,
+  getTemplateCategory,
   getTemplatesForShotCount,
   JpgStripPreview,
   STRIP_2X6_HEIGHT,
   STRIP_2X6_WIDTH,
+  TEMPLATE_CATEGORIES,
+  type TemplateCategory,
 } from "@/components/photostrips"
 import {
   BOOTH_FILTERS,
@@ -32,7 +35,8 @@ const ORIGINAL_FILTER = BOOTH_FILTERS[0]
 
 export default function ResultClient() {
   const [photos, setPhotos] = useState<string[]>([])
-  const [selectedDesignId, setSelectedDesignId] = useState("theater-show")
+  const [selectedDesignId, setSelectedDesignId] = useState("ny-champagne-gold")
+  const [selectedCategory, setSelectedCategory] = useState<TemplateCategory>("all")
   const [loading, setLoading] = useState(true)
   const [isDeveloping, setIsDeveloping] = useState(true)
   const [isDownloading, setIsDownloading] = useState(false)
@@ -44,6 +48,16 @@ export default function ResultClient() {
   const availableTemplates = useMemo(
     () => getTemplatesForShotCount(photos.length || 3),
     [photos.length]
+  )
+
+  const filteredTemplates = useMemo(
+    () =>
+      selectedCategory === "all"
+        ? availableTemplates
+        : availableTemplates.filter(
+            (t) => getTemplateCategory(t) === selectedCategory
+          ),
+    [availableTemplates, selectedCategory]
   )
 
   const selectedTemplate = useMemo(
@@ -219,7 +233,7 @@ export default function ResultClient() {
 
             {/* Right: Simple Preview-First Strip Picker (No extra filter step in Solo Mode) */}
             <aside className="flex min-w-0 flex-col rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/50 p-4 backdrop-blur-2xl sm:p-5 lg:h-[calc(100dvh-9.5rem)] lg:min-h-[520px] lg:max-h-[760px]">
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+              <div className="flex items-center justify-between gap-2 pb-2.5">
                 <div>
                   <h1 className="amoura-serif text-2xl leading-none text-amoura-cream sm:text-3xl">
                     Pick your frame
@@ -229,13 +243,34 @@ export default function ResultClient() {
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-xs font-semibold text-amoura-muted">
-                  {availableTemplates.length} styles
+                  {filteredTemplates.length} styles
                 </span>
+              </div>
+
+              {/* Horizontal category filter pills */}
+              <div className="flex gap-2 overflow-x-auto border-b border-white/10 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {TEMPLATE_CATEGORIES.map((category) => {
+                  const active = selectedCategory === category.id
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(category.id)}
+                      className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                        active
+                          ? "bg-amoura-red text-white shadow-[0_0_16px_rgba(194,31,58,0.4)]"
+                          : "border border-white/10 bg-white/[0.04] text-amoura-muted hover:border-amoura-red-soft/40 hover:text-amoura-cream"
+                      }`}
+                    >
+                      {category.label}
+                    </button>
+                  )
+                })}
               </div>
 
               <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
                 <div className="grid grid-cols-2 gap-3 pb-2 pt-1 sm:grid-cols-3">
-                  {availableTemplates.map((template) => {
+                  {filteredTemplates.map((template) => {
                     const active = template.designId === selectedTemplate.designId
                     return (
                       <button
