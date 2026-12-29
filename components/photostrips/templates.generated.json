@@ -4518,5 +4518,981 @@
       }
     ],
     "popular": true
+  },
+  {
+    "id": "ny-aqua-balloons-1",
+    "designId": "ny-aqua-balloons",
+    "name": "Aqua Balloons 2027",
+    "subtitle": "Floating aqua & silver balloons",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-balloons-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-balloons-2",
+    "designId": "ny-aqua-balloons",
+    "name": "Aqua Balloons 2027",
+    "subtitle": "Floating aqua & silver balloons",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-balloons-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-balloons-3",
+    "designId": "ny-aqua-balloons",
+    "name": "Aqua Balloons 2027",
+    "subtitle": "Floating aqua & silver balloons",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-balloons-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-balloons-4",
+    "designId": "ny-aqua-balloons",
+    "name": "Aqua Balloons 2027",
+    "subtitle": "Floating aqua & silver balloons",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-balloons-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-disco-1",
+    "designId": "ny-aqua-disco",
+    "name": "Aqua Disco 2027",
+    "subtitle": "Mirror disco balls & ice shimmer",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-disco-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-disco-2",
+    "designId": "ny-aqua-disco",
+    "name": "Aqua Disco 2027",
+    "subtitle": "Mirror disco balls & ice shimmer",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-disco-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-disco-3",
+    "designId": "ny-aqua-disco",
+    "name": "Aqua Disco 2027",
+    "subtitle": "Mirror disco balls & ice shimmer",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-disco-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-disco-4",
+    "designId": "ny-aqua-disco",
+    "name": "Aqua Disco 2027",
+    "subtitle": "Mirror disco balls & ice shimmer",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-disco-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-clock-1",
+    "designId": "ny-aqua-clock",
+    "name": "Aqua Countdown",
+    "subtitle": "Teal clock dial & fireworks",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-clock-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-clock-2",
+    "designId": "ny-aqua-clock",
+    "name": "Aqua Countdown",
+    "subtitle": "Teal clock dial & fireworks",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-clock-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-clock-3",
+    "designId": "ny-aqua-clock",
+    "name": "Aqua Countdown",
+    "subtitle": "Teal clock dial & fireworks",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-clock-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-clock-4",
+    "designId": "ny-aqua-clock",
+    "name": "Aqua Countdown",
+    "subtitle": "Teal clock dial & fireworks",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-clock-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bunny-1",
+    "designId": "ny-aqua-bunny",
+    "name": "Aqua Party Bunny",
+    "subtitle": "Cute bunny mascot & balloons",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-bunny-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bunny-2",
+    "designId": "ny-aqua-bunny",
+    "name": "Aqua Party Bunny",
+    "subtitle": "Cute bunny mascot & balloons",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-bunny-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bunny-3",
+    "designId": "ny-aqua-bunny",
+    "name": "Aqua Party Bunny",
+    "subtitle": "Cute bunny mascot & balloons",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-bunny-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bunny-4",
+    "designId": "ny-aqua-bunny",
+    "name": "Aqua Party Bunny",
+    "subtitle": "Cute bunny mascot & balloons",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-bunny-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-toast-1",
+    "designId": "ny-aqua-toast",
+    "name": "Aqua Champagne",
+    "subtitle": "Teal velvet & clinking flutes",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-toast-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-toast-2",
+    "designId": "ny-aqua-toast",
+    "name": "Aqua Champagne",
+    "subtitle": "Teal velvet & clinking flutes",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-toast-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-toast-3",
+    "designId": "ny-aqua-toast",
+    "name": "Aqua Champagne",
+    "subtitle": "Teal velvet & clinking flutes",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-toast-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-toast-4",
+    "designId": "ny-aqua-toast",
+    "name": "Aqua Champagne",
+    "subtitle": "Teal velvet & clinking flutes",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-toast-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bow-1",
+    "designId": "ny-aqua-bow",
+    "name": "Aqua Ribbon Bow",
+    "subtitle": "Coquette cyan bows & pearls",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-bow-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bow-2",
+    "designId": "ny-aqua-bow",
+    "name": "Aqua Ribbon Bow",
+    "subtitle": "Coquette cyan bows & pearls",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-bow-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bow-3",
+    "designId": "ny-aqua-bow",
+    "name": "Aqua Ribbon Bow",
+    "subtitle": "Coquette cyan bows & pearls",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-bow-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-bow-4",
+    "designId": "ny-aqua-bow",
+    "name": "Aqua Ribbon Bow",
+    "subtitle": "Coquette cyan bows & pearls",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-bow-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-confetti-1",
+    "designId": "ny-aqua-confetti",
+    "name": "Aqua Confetti",
+    "subtitle": "Playful cyan confetti & balloons",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-confetti-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-confetti-2",
+    "designId": "ny-aqua-confetti",
+    "name": "Aqua Confetti",
+    "subtitle": "Playful cyan confetti & balloons",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-confetti-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-confetti-3",
+    "designId": "ny-aqua-confetti",
+    "name": "Aqua Confetti",
+    "subtitle": "Playful cyan confetti & balloons",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-confetti-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-confetti-4",
+    "designId": "ny-aqua-confetti",
+    "name": "Aqua Confetti",
+    "subtitle": "Playful cyan confetti & balloons",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-confetti-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-together-1",
+    "designId": "ny-aqua-together",
+    "name": "Our 2027 Aqua",
+    "subtitle": "Pearl ice & aqua fireworks",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-aqua-together-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 62,
+        "y": 152,
+        "width": 476,
+        "height": 478,
+        "radius": 24
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-together-2",
+    "designId": "ny-aqua-together",
+    "name": "Our 2027 Aqua",
+    "subtitle": "Pearl ice & aqua fireworks",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-aqua-together-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 62,
+        "y": 168,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 628,
+        "width": 476,
+        "height": 420,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-together-3",
+    "designId": "ny-aqua-together",
+    "name": "Our 2027 Aqua",
+    "subtitle": "Pearl ice & aqua fireworks",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-aqua-together-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 212,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 664,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      },
+      {
+        "x": 62,
+        "y": 1116,
+        "width": 476,
+        "height": 408,
+        "radius": 20
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-aqua-together-4",
+    "designId": "ny-aqua-together",
+    "name": "Our 2027 Aqua",
+    "subtitle": "Pearl ice & aqua fireworks",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-aqua-together-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 62,
+        "y": 176,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 538,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 900,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      },
+      {
+        "x": 62,
+        "y": 1262,
+        "width": 476,
+        "height": 330,
+        "radius": 18
+      }
+    ],
+    "popular": true
   }
 ]

@@ -98,6 +98,15 @@ export default function DualResultClient() {
     [pairs.length]
   )
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = { all: availableTemplates.length }
+    for (const template of availableTemplates) {
+      const cat = getTemplateCategory(template)
+      counts[cat] = (counts[cat] ?? 0) + 1
+    }
+    return counts
+  }, [availableTemplates])
+
   const filteredTemplates = useMemo(
     () =>
       selectedCategory === "all"
@@ -288,18 +297,29 @@ export default function DualResultClient() {
                     <div className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                       {TEMPLATE_CATEGORIES.map((category) => {
                         const active = selectedCategory === category.id
+                        const count = categoryCounts[category.id] ?? 0
+                        if (category.id !== "all" && count === 0) return null
                         return (
                           <button
                             key={category.id}
                             type="button"
                             onClick={() => setSelectedCategory(category.id)}
-                            className={`min-h-[36px] shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                            className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                               active
                                 ? "bg-amoura-red text-white shadow-[0_0_16px_rgba(194,31,58,0.4)]"
                                 : "border border-white/10 bg-white/[0.04] text-amoura-muted hover:border-amoura-red-soft/40 hover:text-amoura-cream"
                             }`}
                           >
-                            {category.label}
+                            <span>{category.label}</span>
+                            <span
+                              className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
+                                active
+                                  ? "bg-white/25 text-white"
+                                  : "bg-white/10 text-amoura-cream/80"
+                              }`}
+                            >
+                              {count}
+                            </span>
                           </button>
                         )
                       })}
