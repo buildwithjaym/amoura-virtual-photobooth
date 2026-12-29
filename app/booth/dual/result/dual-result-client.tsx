@@ -127,8 +127,8 @@ export default function DualResultClient() {
       setJustDownloaded(false)
 
       const canvas = document.createElement("canvas")
-      canvas.width = STRIP_2X6_WIDTH
-      canvas.height = STRIP_2X6_HEIGHT
+      canvas.width = selectedTemplate.width || STRIP_2X6_WIDTH
+      canvas.height = selectedTemplate.height || STRIP_2X6_HEIGHT
 
       const ctx = canvas.getContext("2d")
       if (!ctx) return
@@ -279,7 +279,6 @@ export default function DualResultClient() {
                           type="button"
                           onClick={() => {
                             setSelectedDesignId(template.designId)
-                            setWizardStepIndex(1)
                           }}
                           className={`group relative flex flex-col items-center rounded-2xl border p-2.5 text-left transition active:scale-[0.98] ${
                             active
@@ -441,6 +440,7 @@ export default function DualResultClient() {
         filename={printFilename}
         templateName={selectedTemplate.name}
         modeLabel={`${data.hostName} & ${data.partnerName} · AmoreFrame Dual Strip`}
+        aspectRatio={`${selectedTemplate.width} / ${selectedTemplate.height}`}
         onPrintComplete={() => {
           if (!printDataUrl) return
           const link = document.createElement("a")

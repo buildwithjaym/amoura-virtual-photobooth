@@ -17,6 +17,7 @@ interface PrintDispenseModalProps {
   filename: string
   templateName: string
   modeLabel?: string
+  aspectRatio?: string
   onPrintComplete?: () => void
   onClose: () => void
   onRetake: () => void
@@ -45,6 +46,7 @@ export function PrintDispenseModal({
   filename,
   templateName,
   modeLabel = "AmoreFrame Photostrip",
+  aspectRatio = "1 / 3",
   onPrintComplete,
   onClose,
   onRetake,
@@ -355,7 +357,8 @@ export function PrintDispenseModal({
                       <img
                         src={imageDataUrl}
                         alt={`${templateName} printed photostrip`}
-                        className="block h-full max-h-full w-auto aspect-[1/3] select-none object-contain"
+                        className="block h-full max-h-full w-auto select-none object-contain"
+                        style={{ aspectRatio }}
                         draggable={false}
                       />
                     </motion.div>

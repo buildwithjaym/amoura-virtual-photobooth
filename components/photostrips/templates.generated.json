@@ -3154,5 +3154,1213 @@
         "radius": 18
       }
     ]
+  },
+  {
+    "id": "card-fire-1",
+    "designId": "card-fire",
+    "name": "Fire Card",
+    "subtitle": "Collectible flame card (1 shot)",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/card-fire-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 46,
+        "y": 98,
+        "width": 508,
+        "height": 334,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "card-water-1",
+    "designId": "card-water",
+    "name": "Water Card",
+    "subtitle": "Collectible aqua card (1 shot)",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/card-water-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 46,
+        "y": 98,
+        "width": 508,
+        "height": 334,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "card-grass-1",
+    "designId": "card-grass",
+    "name": "Grass Card",
+    "subtitle": "Collectible bloom card (1 shot)",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/card-grass-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 46,
+        "y": 98,
+        "width": 508,
+        "height": 334,
+        "radius": 10
+      }
+    ]
+  },
+  {
+    "id": "card-lightning-1",
+    "designId": "card-lightning",
+    "name": "Lightning Card",
+    "subtitle": "Collectible volt card (1 shot)",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/card-lightning-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 46,
+        "y": 98,
+        "width": 508,
+        "height": 334,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "card-psychic-1",
+    "designId": "card-psychic",
+    "name": "Psychic Card",
+    "subtitle": "Collectible dream card (1 shot)",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/card-psychic-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 46,
+        "y": 98,
+        "width": 508,
+        "height": 334,
+        "radius": 10
+      }
+    ]
+  },
+  {
+    "id": "card-fighting-1",
+    "designId": "card-fighting",
+    "name": "Fighting Card",
+    "subtitle": "Collectible gold card (1 shot)",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/card-fighting-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 46,
+        "y": 98,
+        "width": 508,
+        "height": 334,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-classic-1",
+    "designId": "spider-classic",
+    "name": "Red Web Noir",
+    "subtitle": "Black & red spiderweb comic",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/spider-classic-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 425,
+        "width": 496,
+        "height": 840,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-classic-2",
+    "designId": "spider-classic",
+    "name": "Red Web Noir",
+    "subtitle": "Black & red spiderweb comic",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/spider-classic-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 284,
+        "width": 496,
+        "height": 540,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 866,
+        "width": 496,
+        "height": 540,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-classic-3",
+    "designId": "spider-classic",
+    "name": "Red Web Noir",
+    "subtitle": "Black & red spiderweb comic",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/spider-classic-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 193,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 639,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 1085,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-classic-4",
+    "designId": "spider-classic",
+    "name": "Red Web Noir",
+    "subtitle": "Black & red spiderweb comic",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/spider-classic-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 137,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 497,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 857,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 1217,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-ghost-1",
+    "designId": "spider-ghost",
+    "name": "Ghost Web Pink",
+    "subtitle": "White, pink & cyan web strip",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/spider-ghost-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 425,
+        "width": 496,
+        "height": 840,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-ghost-2",
+    "designId": "spider-ghost",
+    "name": "Ghost Web Pink",
+    "subtitle": "White, pink & cyan web strip",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/spider-ghost-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 284,
+        "width": 496,
+        "height": 540,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 866,
+        "width": 496,
+        "height": 540,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-ghost-3",
+    "designId": "spider-ghost",
+    "name": "Ghost Web Pink",
+    "subtitle": "White, pink & cyan web strip",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/spider-ghost-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 193,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 639,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 1085,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-ghost-4",
+    "designId": "spider-ghost",
+    "name": "Ghost Web Pink",
+    "subtitle": "White, pink & cyan web strip",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/spider-ghost-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 137,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 497,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 857,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 1217,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-comic-1",
+    "designId": "spider-comic",
+    "name": "Retro Comic",
+    "subtitle": "Vintage cream comic panel",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/spider-comic-1.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 425,
+        "width": 496,
+        "height": 840,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-comic-2",
+    "designId": "spider-comic",
+    "name": "Retro Comic",
+    "subtitle": "Vintage cream comic panel",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/spider-comic-2.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 284,
+        "width": 496,
+        "height": 540,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 866,
+        "width": 496,
+        "height": 540,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-comic-3",
+    "designId": "spider-comic",
+    "name": "Retro Comic",
+    "subtitle": "Vintage cream comic panel",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/spider-comic-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 193,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 639,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 1085,
+        "width": 496,
+        "height": 412,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "spider-comic-4",
+    "designId": "spider-comic",
+    "name": "Retro Comic",
+    "subtitle": "Vintage cream comic panel",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/spider-comic-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 52,
+        "y": 137,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 497,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 857,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      },
+      {
+        "x": 52,
+        "y": 1217,
+        "width": 496,
+        "height": 336,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-crimson-1",
+    "designId": "wizard-crimson",
+    "name": "Crimson House",
+    "subtitle": "Burgundy velvet & antique gold",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/wizard-crimson-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 66,
+        "y": 152,
+        "width": 468,
+        "height": 484,
+        "radius": 12
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-crimson-2",
+    "designId": "wizard-crimson",
+    "name": "Crimson House",
+    "subtitle": "Burgundy velvet & antique gold",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/wizard-crimson-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 66,
+        "y": 168,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 632,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-crimson-3",
+    "designId": "wizard-crimson",
+    "name": "Crimson House",
+    "subtitle": "Burgundy velvet & antique gold",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/wizard-crimson-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 210,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 662,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 1114,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-crimson-4",
+    "designId": "wizard-crimson",
+    "name": "Crimson House",
+    "subtitle": "Burgundy velvet & antique gold",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/wizard-crimson-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 176,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 538,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 900,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 1262,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-emerald-1",
+    "designId": "wizard-emerald",
+    "name": "Emerald House",
+    "subtitle": "Deep forest green & silver-gold",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/wizard-emerald-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 66,
+        "y": 152,
+        "width": 468,
+        "height": 484,
+        "radius": 12
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-emerald-2",
+    "designId": "wizard-emerald",
+    "name": "Emerald House",
+    "subtitle": "Deep forest green & silver-gold",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/wizard-emerald-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 66,
+        "y": 168,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 632,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-emerald-3",
+    "designId": "wizard-emerald",
+    "name": "Emerald House",
+    "subtitle": "Deep forest green & silver-gold",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/wizard-emerald-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 210,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 662,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 1114,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-emerald-4",
+    "designId": "wizard-emerald",
+    "name": "Emerald House",
+    "subtitle": "Deep forest green & silver-gold",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/wizard-emerald-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 176,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 538,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 900,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 1262,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-amber-1",
+    "designId": "wizard-amber",
+    "name": "Amber House",
+    "subtitle": "Warm espresso & golden crest",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/wizard-amber-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 66,
+        "y": 152,
+        "width": 468,
+        "height": 484,
+        "radius": 12
+      }
+    ]
+  },
+  {
+    "id": "wizard-amber-2",
+    "designId": "wizard-amber",
+    "name": "Amber House",
+    "subtitle": "Warm espresso & golden crest",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/wizard-amber-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 66,
+        "y": 168,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 632,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      }
+    ]
+  },
+  {
+    "id": "wizard-amber-3",
+    "designId": "wizard-amber",
+    "name": "Amber House",
+    "subtitle": "Warm espresso & golden crest",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/wizard-amber-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 210,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 662,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 1114,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      }
+    ]
+  },
+  {
+    "id": "wizard-amber-4",
+    "designId": "wizard-amber",
+    "name": "Amber House",
+    "subtitle": "Warm espresso & golden crest",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/wizard-amber-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 176,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 538,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 900,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 1262,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      }
+    ]
+  },
+  {
+    "id": "wizard-sapphire-1",
+    "designId": "wizard-sapphire",
+    "name": "Sapphire House",
+    "subtitle": "Midnight navy & celestial gold",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/wizard-sapphire-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 66,
+        "y": 152,
+        "width": 468,
+        "height": 484,
+        "radius": 12
+      }
+    ]
+  },
+  {
+    "id": "wizard-sapphire-2",
+    "designId": "wizard-sapphire",
+    "name": "Sapphire House",
+    "subtitle": "Midnight navy & celestial gold",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/wizard-sapphire-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 66,
+        "y": 168,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 632,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      }
+    ]
+  },
+  {
+    "id": "wizard-sapphire-3",
+    "designId": "wizard-sapphire",
+    "name": "Sapphire House",
+    "subtitle": "Midnight navy & celestial gold",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/wizard-sapphire-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 210,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 662,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 1114,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      }
+    ]
+  },
+  {
+    "id": "wizard-sapphire-4",
+    "designId": "wizard-sapphire",
+    "name": "Sapphire House",
+    "subtitle": "Midnight navy & celestial gold",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/wizard-sapphire-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 176,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 538,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 900,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 1262,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      }
+    ]
+  },
+  {
+    "id": "wizard-parchment-1",
+    "designId": "wizard-parchment",
+    "name": "Spellbook Gold",
+    "subtitle": "Aged parchment & four banners",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/wizard-parchment-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 66,
+        "y": 152,
+        "width": 468,
+        "height": 484,
+        "radius": 12
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-parchment-2",
+    "designId": "wizard-parchment",
+    "name": "Spellbook Gold",
+    "subtitle": "Aged parchment & four banners",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/wizard-parchment-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 66,
+        "y": 168,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 632,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-parchment-3",
+    "designId": "wizard-parchment",
+    "name": "Spellbook Gold",
+    "subtitle": "Aged parchment & four banners",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/wizard-parchment-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 210,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 662,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 1114,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-parchment-4",
+    "designId": "wizard-parchment",
+    "name": "Spellbook Gold",
+    "subtitle": "Aged parchment & four banners",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/wizard-parchment-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 176,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 538,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 900,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 1262,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-midnight-1",
+    "designId": "wizard-midnight",
+    "name": "Platform 9¾",
+    "subtitle": "Obsidian ticket & golden seal",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/wizard-midnight-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 66,
+        "y": 152,
+        "width": 468,
+        "height": 484,
+        "radius": 12
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-midnight-2",
+    "designId": "wizard-midnight",
+    "name": "Platform 9¾",
+    "subtitle": "Obsidian ticket & golden seal",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/wizard-midnight-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 66,
+        "y": 168,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 632,
+        "width": 468,
+        "height": 420,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-midnight-3",
+    "designId": "wizard-midnight",
+    "name": "Platform 9¾",
+    "subtitle": "Obsidian ticket & golden seal",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/wizard-midnight-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 210,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 662,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      },
+      {
+        "x": 66,
+        "y": 1114,
+        "width": 468,
+        "height": 410,
+        "radius": 10
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "wizard-midnight-4",
+    "designId": "wizard-midnight",
+    "name": "Platform 9¾",
+    "subtitle": "Obsidian ticket & golden seal",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/wizard-midnight-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 66,
+        "y": 176,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 538,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 900,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      },
+      {
+        "x": 66,
+        "y": 1262,
+        "width": 468,
+        "height": 330,
+        "radius": 8
+      }
+    ],
+    "popular": true
   }
 ]
