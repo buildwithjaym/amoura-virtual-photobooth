@@ -5494,5 +5494,371 @@
       }
     ],
     "popular": true
+  },
+  {
+    "id": "ny-sapphire-glitter-1",
+    "designId": "ny-sapphire-glitter",
+    "name": "Sapphire Glitter 2027",
+    "subtitle": "Royal blue bokeh & white sparkles",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-sapphire-glitter-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 54,
+        "y": 146,
+        "width": 492,
+        "height": 484,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-sapphire-glitter-2",
+    "designId": "ny-sapphire-glitter",
+    "name": "Sapphire Glitter 2027",
+    "subtitle": "Royal blue bokeh & white sparkles",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-sapphire-glitter-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 54,
+        "y": 168,
+        "width": 492,
+        "height": 420,
+        "radius": 6
+      },
+      {
+        "x": 54,
+        "y": 626,
+        "width": 492,
+        "height": 420,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-sapphire-glitter-3",
+    "designId": "ny-sapphire-glitter",
+    "name": "Sapphire Glitter 2027",
+    "subtitle": "Royal blue bokeh & white sparkles",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-sapphire-glitter-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 54,
+        "y": 212,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 660,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 1108,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-sapphire-glitter-4",
+    "designId": "ny-sapphire-glitter",
+    "name": "Sapphire Glitter 2027",
+    "subtitle": "Royal blue bokeh & white sparkles",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-sapphire-glitter-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 54,
+        "y": 176,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 534,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 892,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 1250,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-crimson-luxe-1",
+    "designId": "ny-crimson-luxe",
+    "name": "Crimson Luxe 2027",
+    "subtitle": "Velvet red, gold snowflakes & orbs",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-crimson-luxe-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 54,
+        "y": 146,
+        "width": 492,
+        "height": 484,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-crimson-luxe-2",
+    "designId": "ny-crimson-luxe",
+    "name": "Crimson Luxe 2027",
+    "subtitle": "Velvet red, gold snowflakes & orbs",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-crimson-luxe-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 54,
+        "y": 168,
+        "width": 492,
+        "height": 420,
+        "radius": 6
+      },
+      {
+        "x": 54,
+        "y": 626,
+        "width": 492,
+        "height": 420,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-crimson-luxe-3",
+    "designId": "ny-crimson-luxe",
+    "name": "Crimson Luxe 2027",
+    "subtitle": "Velvet red, gold snowflakes & orbs",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-crimson-luxe-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 54,
+        "y": 212,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 660,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 1108,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-crimson-luxe-4",
+    "designId": "ny-crimson-luxe",
+    "name": "Crimson Luxe 2027",
+    "subtitle": "Velvet red, gold snowflakes & orbs",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-crimson-luxe-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 54,
+        "y": 176,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 534,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 892,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 1250,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-emerald-gala-1",
+    "designId": "ny-emerald-gala",
+    "name": "Emerald Gala 2027",
+    "subtitle": "Deep emerald & champagne glitter",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-emerald-gala-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 54,
+        "y": 146,
+        "width": 492,
+        "height": 484,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-emerald-gala-2",
+    "designId": "ny-emerald-gala",
+    "name": "Emerald Gala 2027",
+    "subtitle": "Deep emerald & champagne glitter",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-emerald-gala-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 54,
+        "y": 168,
+        "width": 492,
+        "height": 420,
+        "radius": 6
+      },
+      {
+        "x": 54,
+        "y": 626,
+        "width": 492,
+        "height": 420,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-emerald-gala-3",
+    "designId": "ny-emerald-gala",
+    "name": "Emerald Gala 2027",
+    "subtitle": "Deep emerald & champagne glitter",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-emerald-gala-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 54,
+        "y": 212,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 660,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 1108,
+        "width": 492,
+        "height": 406,
+        "radius": 4
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-emerald-gala-4",
+    "designId": "ny-emerald-gala",
+    "name": "Emerald Gala 2027",
+    "subtitle": "Deep emerald & champagne glitter",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-emerald-gala-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 54,
+        "y": 176,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 534,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 892,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      },
+      {
+        "x": 54,
+        "y": 1250,
+        "width": 492,
+        "height": 328,
+        "radius": 4
+      }
+    ],
+    "popular": true
   }
 ]

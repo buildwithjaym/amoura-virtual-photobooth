@@ -12,6 +12,7 @@ import {
   Sparkles,
 } from "lucide-react"
 import { BoothStepper } from "@/components/booth/BoothStepper"
+import { CategoryTabsBar } from "@/components/booth/CategoryTabsBar"
 import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverlay"
 import { PrintDispenseModal } from "@/components/booth/PrintDispenseModal"
 import {
@@ -256,37 +257,14 @@ export default function ResultClient() {
                 </span>
               </div>
 
-              {/* Horizontal category filter pills with exact counts */}
-              <div className="flex gap-2 overflow-x-auto border-b border-white/10 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {TEMPLATE_CATEGORIES.map((category) => {
-                  const active = selectedCategory === category.id
-                  const count = categoryCounts[category.id] ?? 0
-                  if (category.id !== "all" && count === 0) return null
-                  return (
-                    <button
-                      key={category.id}
-                      type="button"
-                      onClick={() => setSelectedCategory(category.id)}
-                      className={`inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                        active
-                          ? "bg-amoura-red text-white shadow-[0_0_16px_rgba(194,31,58,0.4)]"
-                          : "border border-white/10 bg-white/[0.04] text-amoura-muted hover:border-amoura-red-soft/40 hover:text-amoura-cream"
-                      }`}
-                    >
-                      <span>{category.label}</span>
-                      <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold leading-none ${
-                          active
-                            ? "bg-white/25 text-white"
-                            : "bg-white/10 text-amoura-cream/80"
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
+              {/* Horizontal scrollable category filter pills with arrow controls */}
+              <CategoryTabsBar
+                categories={TEMPLATE_CATEGORIES}
+                selectedCategory={selectedCategory}
+                counts={categoryCounts}
+                onSelect={setSelectedCategory}
+                className="border-b border-white/10 pb-3"
+              />
 
               <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
                 <div className="grid grid-cols-2 gap-3 pb-2 pt-1 sm:grid-cols-3">
