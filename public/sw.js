@@ -1,9 +1,11 @@
-const SHELL_CACHE = "amoreframe-shell-v2"
-const ASSET_CACHE = "amoreframe-assets-v2"
+const SHELL_CACHE = "amoreframe-shell-v3"
+const ASSET_CACHE = "amoreframe-assets-v3"
 const CURRENT_CACHES = [SHELL_CACHE, ASSET_CACHE]
 
 const CORE_ASSETS = [
   "/",
+  "/booth/single",
+  "/booth/result",
   "/offline",
   "/manifest.json",
   "/favicon.ico",
@@ -11,6 +13,9 @@ const CORE_ASSETS = [
   "/icons/icon-512.png",
   "/icons/apple-icon.png",
   "/images/amoreframe-og.png",
+  "/images/amoreframe-hero.png",
+  "/images/dual-partner-left.jpg",
+  "/images/dual-partner-right.jpg",
 ]
 
 self.addEventListener("install", (event) => {
@@ -76,7 +81,7 @@ self.addEventListener("fetch", (event) => {
 
   if (isBypassPath(requestUrl.pathname)) return
 
-  // Cache-first for static assets & 2x6 photostrip templates
+  // Cache-first for static assets & photostrip templates
   if (isCacheFirstAsset(requestUrl.pathname)) {
     event.respondWith(
       caches.open(ASSET_CACHE).then(async (cache) => {

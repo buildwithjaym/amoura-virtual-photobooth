@@ -64,6 +64,8 @@ export default function SingleBoothClient() {
   useEffect(() => {
     if (stepIndex === 1) {
       checkCameraPermission()
+      // Warm cache for /booth/result so continuing works even if connection drops
+      void fetch("/booth/result", { cache: "default" }).catch(() => {})
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepIndex])
