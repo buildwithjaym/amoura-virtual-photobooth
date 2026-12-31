@@ -41,11 +41,10 @@ export function AuthShell({
         >
           <div className="flex items-start gap-3 rounded-2xl bg-[#140609]/95 p-3.5 text-amoura-cream shadow-[0_18px_48px_rgba(0,0,0,0.65)] ring-1 ring-amoura-red-soft/25 backdrop-blur-xl">
             <div
-              className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
-                toast.type === "success"
-                  ? "bg-amoura-red/20 text-amoura-red-soft"
-                  : "bg-red-500/20 text-red-300"
-              }`}
+              className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${toast.type === "success"
+                ? "bg-amoura-red/20 text-amoura-red-soft"
+                : "bg-red-500/20 text-red-300"
+                }`}
             >
               <CheckCircle2 className="h-4 w-4" />
             </div>
@@ -81,24 +80,26 @@ export function AuthShell({
         {/* Left Cinema Visual Panel (Desktop only) */}
         <aside className="relative hidden h-full overflow-hidden bg-[#090405] lg:block">
           <div className="absolute inset-0 grid grid-cols-2">
-            <div className="relative h-full w-full">
+            <div className="relative h-full w-full overflow-hidden">
               <Image
                 src="/images/dual-partner-left.jpg"
                 alt="Couple making half-heart gesture"
                 fill
                 priority
                 sizes="28vw"
-                className="object-cover object-center opacity-85"
+                className="object-cover object-[90%_50%] opacity-85"
+                style={{ transform: "scale(1.12) translateX(6%)" }}
               />
             </div>
-            <div className="relative h-full w-full">
+            <div className="relative h-full w-full overflow-hidden">
               <Image
                 src="/images/dual-partner-right.jpg"
                 alt="Partner making matching half-heart gesture"
                 fill
                 priority
                 sizes="28vw"
-                className="-scale-x-100 object-cover object-center opacity-85"
+                className="object-cover object-[12%_52%] opacity-85"
+                style={{ transform: "scale(1.14) translate(-6%, -1.5%)" }}
               />
             </div>
           </div>
@@ -110,21 +111,17 @@ export function AuthShell({
           {/* Top brand anchor */}
           <Link
             href="/"
-            className="absolute left-9 top-8 z-10 inline-flex items-center gap-3 transition hover:opacity-90"
+            aria-label="AmoreFrame home"
+            className="absolute left-9 top-8 z-10 inline-flex items-center transition hover:opacity-90"
           >
-            <div className="relative h-10 w-10 overflow-hidden rounded-full ring-1 ring-amoura-red-soft/40">
-              <Image
-                src="/images/amoura_logo.png"
-                alt="AmoreFrame logo"
-                fill
-                sizes="40px"
-                priority
-                className="object-cover"
-              />
-            </div>
-            <span className="amoura-serif text-3xl leading-none text-amoura-cream">
-              AmoreFrame
-            </span>
+            <Image
+              src="/images/amoreframe-wordmark.png"
+              alt="AmoreFrame"
+              width={1544}
+              height={258}
+              priority
+              className="h-8 w-auto drop-shadow-[0_4px_18px_rgba(0,0,0,0.65)]"
+            />
           </Link>
 
           {/* Bottom cinema caption */}
@@ -155,9 +152,16 @@ export function AuthShell({
               Home
             </Link>
 
-            <span className="amoura-serif text-2xl leading-none text-amoura-red-soft lg:hidden">
-              AmoreFrame
-            </span>
+            <Link href="/" aria-label="AmoreFrame home" className="lg:hidden">
+              <Image
+                src="/images/amoreframe-wordmark.png"
+                alt="AmoreFrame"
+                width={1544}
+                height={258}
+                priority
+                className="h-6 w-auto"
+              />
+            </Link>
           </div>
 
           {/* Center Form Block */}
@@ -167,16 +171,16 @@ export function AuthShell({
             transition={{ duration: 0.32, ease: "easeOut" }}
             className="w-full max-w-[380px] sm:max-w-[400px]"
           >
-            {/* Compact logo on mobile & desktop */}
+            {/* Compact icon emblem on mobile & desktop */}
             <div className="mb-5 flex justify-center lg:mb-6 lg:justify-start">
-              <div className="relative h-14 w-14 overflow-hidden rounded-full bg-black/60 shadow-[0_0_32px_rgba(194,31,58,0.28)] ring-1 ring-amoura-red-soft/35">
+              <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-[#110508] p-2.5 shadow-[0_0_32px_rgba(194,31,58,0.28)] ring-1 ring-amoura-red-soft/35">
                 <Image
-                  src="/images/amoura_logo.png"
-                  alt="AmoreFrame"
-                  fill
-                  sizes="56px"
+                  src="/images/amoreframe-icon.png"
+                  alt="AmoreFrame icon"
+                  width={738}
+                  height={733}
                   priority
-                  className="object-cover"
+                  className="h-full w-full object-contain"
                 />
               </div>
             </div>
