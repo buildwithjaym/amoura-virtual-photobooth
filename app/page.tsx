@@ -44,7 +44,7 @@ const NAV_ITEMS = [
 const COMPARISON_ROWS = [
   {
     before: "Blurry video call screenshots with messy menus",
-    after: "Clean 2×6 high-resolution strip ready to print",
+    after: "58 strip & card designs (185 layouts) ready to print",
   },
   {
     before: "Two separate selfies that never match",
@@ -56,7 +56,7 @@ const COMPARISON_ROWS = [
   },
   {
     before: "Forgotten in your camera roll",
-    after: "Printed out with a real slot animation, ready to share",
+    after: "Auto-sequence shutter sound, printer animation, and instant share",
   },
 ]
 
@@ -97,12 +97,12 @@ const DUAL_STEPS = [
 ]
 
 const MOMENTS = [
+  "New Year 2027",
   "Date nights",
   "Long distance",
-  "Anniversaries",
+  "Housemate vibes",
+  "Collectible cards",
   "Best friends",
-  "Birthdays",
-  "Solo portraits",
 ]
 
 const FAQS = [
@@ -204,19 +204,19 @@ export default function HomePage() {
                 <span className="rounded bg-amoura-red/20 px-2 py-0.5 text-[10px] font-bold text-amoura-pink">
                   2027
                 </span>
-                <span className="text-amoura-cream/90">HD 2×6 Print</span>
+                <span className="text-amoura-cream/90">58 Designs</span>
                 <span aria-hidden="true" className="text-amoura-red-soft/60">
                   •
                 </span>
-                <span>1 to 4 Shots</span>
+                <span>185 Layouts</span>
                 <span aria-hidden="true" className="text-amoura-red-soft/60">
                   •
                 </span>
-                <span>Single &amp; Dual</span>
+                <span>12 Live Filters</span>
                 <span aria-hidden="true" className="text-amoura-red-soft/60">
                   •
                 </span>
-                <span>Free in Browser</span>
+                <span>Offline Ready</span>
               </div>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -553,11 +553,10 @@ const LiveFilterSection = memo(() => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setSelectedId(filter.id)}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${FOCUS_RING} ${
-                    active
-                      ? "bg-amoura-red text-white shadow-[0_0_24px_rgba(194,31,58,0.45)]"
-                      : "bg-white/[0.06] text-amoura-muted hover:bg-white/[0.1] hover:text-amoura-cream"
-                  }`}
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition sm:text-sm ${FOCUS_RING} ${active
+                    ? "bg-amoura-red text-white shadow-[0_0_24px_rgba(194,31,58,0.45)]"
+                    : "bg-white/[0.06] text-amoura-muted hover:bg-white/[0.1] hover:text-amoura-cream"
+                    }`}
                 >
                   <span
                     className="h-3.5 w-3.5 shrink-0 rounded-full ring-1 ring-white/30"
@@ -646,24 +645,16 @@ const Header = memo(
           <Link
             href="/"
             aria-label="AmoreFrame home"
-            className={`group flex min-w-0 items-center gap-2.5 ${FOCUS_RING}`}
+            className={`group flex shrink-0 items-center ${FOCUS_RING}`}
           >
-            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-black/40 ring-1 ring-amoura-red-soft/30 sm:h-11 sm:w-11">
-              <Image
-                src="/images/amoura_logo.png"
-                alt=""
-                fill
-                sizes="44px"
-                priority
-                className="object-cover"
-              />
-            </div>
-
-            <div className="min-w-0">
-              <p className="amoura-serif truncate text-2xl leading-none text-amoura-red-soft transition-colors group-hover:text-amoura-pink sm:text-3xl">
-                {BRAND_NAME}
-              </p>
-            </div>
+            <Image
+              src="/images/amoreframe-wordmark.png"
+              alt="AmoreFrame"
+              width={1544}
+              height={258}
+              priority
+              className="h-7 w-auto transition-opacity group-hover:opacity-90 sm:h-8"
+            />
           </Link>
 
           <div className="hidden items-center gap-7 text-sm font-medium text-amoura-muted lg:flex">
@@ -839,7 +830,7 @@ const DualModePreview = memo(() => {
           </span>
         </div>
 
-        {/* Seamless couple split-screen (half-hearts meet at center) */}
+        {/* Seamless couple split-screen (fingertips & thumbs meet at exact center seam) */}
         <div className="relative grid grid-cols-2 overflow-hidden">
           <div className="relative aspect-[4/5] overflow-hidden bg-[#140508]">
             <Image
@@ -847,7 +838,8 @@ const DualModePreview = memo(() => {
               alt="Smiling partner making a left half-heart on video"
               fill
               sizes="(min-width: 1024px) 320px, 46vw"
-              className="object-cover object-center"
+              className="object-cover object-[88%_50%]"
+              style={{ transform: "scale(1.13) translateX(6.5%)" }}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
             <span className="absolute bottom-2.5 left-2.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-amoura-cream backdrop-blur-sm">
@@ -861,7 +853,8 @@ const DualModePreview = memo(() => {
               alt="Smiling partner making a right half-heart on video"
               fill
               sizes="(min-width: 1024px) 320px, 46vw"
-              className="-scale-x-100 object-cover object-center"
+              className="object-cover object-[12%_52%]"
+              style={{ transform: "scale(1.15) translate(-6.5%, -1.5%)" }}
             />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/15" />
             <span className="absolute bottom-2.5 right-2.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-amoura-cream backdrop-blur-sm">
@@ -918,9 +911,8 @@ const FaqItem = memo(
         >
           <span>{question}</span>
           <Plus
-            className={`h-5 w-5 shrink-0 text-amoura-red-soft transition-transform duration-150 ${
-              open ? "rotate-45" : ""
-            }`}
+            className={`h-5 w-5 shrink-0 text-amoura-red-soft transition-transform duration-150 ${open ? "rotate-45" : ""
+              }`}
             aria-hidden="true"
           />
         </button>
@@ -1019,20 +1011,15 @@ const Footer = memo(() => (
       <Link
         href="/"
         aria-label="AmoreFrame home"
-        className={`inline-flex items-center gap-3 ${FOCUS_RING}`}
+        className={`inline-flex shrink-0 items-center ${FOCUS_RING}`}
       >
-        <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full bg-black/40 ring-1 ring-amoura-red-soft/30">
-          <Image
-            src="/images/amoura_logo.png"
-            alt=""
-            fill
-            sizes="36px"
-            className="object-cover"
-          />
-        </div>
-        <span className="amoura-serif text-2xl text-amoura-red-soft">
-          {BRAND_NAME}
-        </span>
+        <Image
+          src="/images/amoreframe-wordmark.png"
+          alt="AmoreFrame"
+          width={1544}
+          height={258}
+          className="h-7 w-auto transition-opacity hover:opacity-90"
+        />
       </Link>
 
       <div className="flex flex-wrap items-center gap-5 text-sm text-amoura-muted">
