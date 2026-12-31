@@ -5860,5 +5860,981 @@
       }
     ],
     "popular": true
+  },
+  {
+    "id": "ny-anime-shrine-1",
+    "designId": "ny-anime-shrine",
+    "name": "Anime Shrine 2027",
+    "subtitle": "Torii gate, blue moon & snow",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-anime-shrine-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-shrine-2",
+    "designId": "ny-anime-shrine",
+    "name": "Anime Shrine 2027",
+    "subtitle": "Torii gate, blue moon & snow",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-anime-shrine-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-shrine-3",
+    "designId": "ny-anime-shrine",
+    "name": "Anime Shrine 2027",
+    "subtitle": "Torii gate, blue moon & snow",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-anime-shrine-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-shrine-4",
+    "designId": "ny-anime-shrine",
+    "name": "Anime Shrine 2027",
+    "subtitle": "Torii gate, blue moon & snow",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-anime-shrine-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-eclipse-1",
+    "designId": "ny-doomsday-eclipse",
+    "name": "Doomsday Eclipse",
+    "subtitle": "Zero Hour corona & HUD grid",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-eclipse-2",
+    "designId": "ny-doomsday-eclipse",
+    "name": "Doomsday Eclipse",
+    "subtitle": "Zero Hour corona & HUD grid",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-eclipse-3",
+    "designId": "ny-doomsday-eclipse",
+    "name": "Doomsday Eclipse",
+    "subtitle": "Zero Hour corona & HUD grid",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-eclipse-4",
+    "designId": "ny-doomsday-eclipse",
+    "name": "Doomsday Eclipse",
+    "subtitle": "Zero Hour corona & HUD grid",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-cyber-1",
+    "designId": "ny-anime-cyber",
+    "name": "Neo Tokyo 2027",
+    "subtitle": "Electric blue anime cyber HUD",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-anime-cyber-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-cyber-2",
+    "designId": "ny-anime-cyber",
+    "name": "Neo Tokyo 2027",
+    "subtitle": "Electric blue anime cyber HUD",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-anime-cyber-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-cyber-3",
+    "designId": "ny-anime-cyber",
+    "name": "Neo Tokyo 2027",
+    "subtitle": "Electric blue anime cyber HUD",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-anime-cyber-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-cyber-4",
+    "designId": "ny-anime-cyber",
+    "name": "Neo Tokyo 2027",
+    "subtitle": "Electric blue anime cyber HUD",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-anime-cyber-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-ice-cathedral-1",
+    "designId": "ny-ice-cathedral",
+    "name": "Ice Cathedral",
+    "subtitle": "White-blue glass & rose clock",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-ice-cathedral-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-ice-cathedral-2",
+    "designId": "ny-ice-cathedral",
+    "name": "Ice Cathedral",
+    "subtitle": "White-blue glass & rose clock",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-ice-cathedral-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-ice-cathedral-3",
+    "designId": "ny-ice-cathedral",
+    "name": "Ice Cathedral",
+    "subtitle": "White-blue glass & rose clock",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-ice-cathedral-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-ice-cathedral-4",
+    "designId": "ny-ice-cathedral",
+    "name": "Ice Cathedral",
+    "subtitle": "White-blue glass & rose clock",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-ice-cathedral-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-comet-1",
+    "designId": "ny-anime-comet",
+    "name": "Starlight Comet",
+    "subtitle": "Anime meteor sky & skyline",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-anime-comet-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-comet-2",
+    "designId": "ny-anime-comet",
+    "name": "Starlight Comet",
+    "subtitle": "Anime meteor sky & skyline",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-anime-comet-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-comet-3",
+    "designId": "ny-anime-comet",
+    "name": "Starlight Comet",
+    "subtitle": "Anime meteor sky & skyline",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-anime-comet-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-comet-4",
+    "designId": "ny-anime-comet",
+    "name": "Starlight Comet",
+    "subtitle": "Anime meteor sky & skyline",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-anime-comet-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-glacier-mag-1",
+    "designId": "ny-glacier-mag",
+    "name": "Glacier Magazine",
+    "subtitle": "White & cobalt editorial print",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-glacier-mag-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-glacier-mag-2",
+    "designId": "ny-glacier-mag",
+    "name": "Glacier Magazine",
+    "subtitle": "White & cobalt editorial print",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-glacier-mag-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-glacier-mag-3",
+    "designId": "ny-glacier-mag",
+    "name": "Glacier Magazine",
+    "subtitle": "White & cobalt editorial print",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-glacier-mag-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-glacier-mag-4",
+    "designId": "ny-glacier-mag",
+    "name": "Glacier Magazine",
+    "subtitle": "White & cobalt editorial print",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-glacier-mag-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-blueprint-1",
+    "designId": "ny-doomsday-blueprint",
+    "name": "Blueprint 2027",
+    "subtitle": "Cyanotype drafting & compass",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-blueprint-2",
+    "designId": "ny-doomsday-blueprint",
+    "name": "Blueprint 2027",
+    "subtitle": "Cyanotype drafting & compass",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-blueprint-3",
+    "designId": "ny-doomsday-blueprint",
+    "name": "Blueprint 2027",
+    "subtitle": "Cyanotype drafting & compass",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-doomsday-blueprint-4",
+    "designId": "ny-doomsday-blueprint",
+    "name": "Blueprint 2027",
+    "subtitle": "Cyanotype drafting & compass",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-snow-1",
+    "designId": "ny-anime-snow",
+    "name": "Yuki Snow 2027",
+    "subtitle": "White-blue wave & crystal flakes",
+    "shotCount": 1,
+    "imageSrc": "/photostrips/ny-anime-snow-1.jpg",
+    "width": 600,
+    "height": 840,
+    "slots": [
+      {
+        "x": 58,
+        "y": 148,
+        "width": 484,
+        "height": 476,
+        "radius": 8
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-snow-2",
+    "designId": "ny-anime-snow",
+    "name": "Yuki Snow 2027",
+    "subtitle": "White-blue wave & crystal flakes",
+    "shotCount": 2,
+    "imageSrc": "/photostrips/ny-anime-snow-2.jpg",
+    "width": 600,
+    "height": 1260,
+    "slots": [
+      {
+        "x": 58,
+        "y": 168,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 624,
+        "width": 484,
+        "height": 416,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-snow-3",
+    "designId": "ny-anime-snow",
+    "name": "Yuki Snow 2027",
+    "subtitle": "White-blue wave & crystal flakes",
+    "shotCount": 3,
+    "imageSrc": "/photostrips/ny-anime-snow-3.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 212,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 660,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1108,
+        "width": 484,
+        "height": 404,
+        "radius": 6
+      }
+    ],
+    "popular": true
+  },
+  {
+    "id": "ny-anime-snow-4",
+    "designId": "ny-anime-snow",
+    "name": "Yuki Snow 2027",
+    "subtitle": "White-blue wave & crystal flakes",
+    "shotCount": 4,
+    "imageSrc": "/photostrips/ny-anime-snow-4.jpg",
+    "width": 600,
+    "height": 1800,
+    "slots": [
+      {
+        "x": 58,
+        "y": 176,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 534,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 892,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      },
+      {
+        "x": 58,
+        "y": 1250,
+        "width": 484,
+        "height": 326,
+        "radius": 6
+      }
+    ],
+    "popular": true
   }
 ]

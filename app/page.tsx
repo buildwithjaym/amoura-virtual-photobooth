@@ -44,7 +44,7 @@ const NAV_ITEMS = [
 const COMPARISON_ROWS = [
   {
     before: "Blurry video call screenshots with messy menus",
-    after: "58 strip & card designs (185 layouts) ready to print",
+    after: "66 strip & card designs (217 layouts) ready to print",
   },
   {
     before: "Two separate selfies that never match",
@@ -204,11 +204,11 @@ export default function HomePage() {
                 <span className="rounded bg-amoura-red/20 px-2 py-0.5 text-[10px] font-bold text-amoura-pink">
                   2027
                 </span>
-                <span className="text-amoura-cream/90">58 Designs</span>
+                <span className="text-amoura-cream/90">66 Designs</span>
                 <span aria-hidden="true" className="text-amoura-red-soft/60">
                   •
                 </span>
-                <span>185 Layouts</span>
+                <span>217 Layouts</span>
                 <span aria-hidden="true" className="text-amoura-red-soft/60">
                   •
                 </span>
