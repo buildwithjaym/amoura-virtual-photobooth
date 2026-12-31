@@ -15,7 +15,7 @@ const CORE_ASSETS = [
   "/images/amoreframe-og.png",
   "/images/amoreframe-hero.png",
   "/images/dual-partner-left.jpg",
-  "/images/dual-partner-right.jpg",
+  "/images/dual-partner-rights.jpg",
 ]
 
 self.addEventListener("install", (event) => {
