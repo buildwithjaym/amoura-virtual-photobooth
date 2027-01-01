@@ -1,5 +1,6 @@
 "use client"
 
+import { memo } from "react"
 import type { FilterOption } from "@/lib/booth/filters"
 import type { JpgStripTemplate } from "./templates"
 
@@ -12,7 +13,7 @@ export type StripMediaInput =
   | { mode: "single"; photos: string[] }
   | { mode: "dual"; pairs: DualShotPair[] }
 
-export function JpgStripPreview({
+export const JpgStripPreview = memo(function JpgStripPreview({
   template,
   media,
   filter,
@@ -23,10 +24,13 @@ export function JpgStripPreview({
   filter: FilterOption
   fit?: "stage" | "thumb"
 }) {
-  const containerClass =
-    fit === "thumb"
-      ? "relative w-full overflow-hidden rounded-lg shadow-lg"
-      : "relative h-full max-h-full w-auto max-w-full overflow-hidden rounded-xl shadow-2xl"
+  const isThumb = fit === "thumb"
+  const containerClass = isThumb
+    ? "relative w-full overflow-hidden rounded-lg shadow-md"
+    : "relative h-full max-h-full w-auto max-w-full overflow-hidden rounded-xl shadow-2xl"
+
+  const filterStyle =
+    filter.cssFilter === "none" ? undefined : filter.cssFilter
 
   return (
     <div
@@ -36,6 +40,8 @@ export function JpgStripPreview({
       <img
         src={template.imageSrc}
         alt={template.name}
+        loading={isThumb ? "lazy" : "eager"}
+        decoding="async"
         className="block h-full w-full object-cover"
       />
 
@@ -59,11 +65,17 @@ export function JpgStripPreview({
               <img
                 src={photo}
                 alt={`Shot ${index + 1}`}
+                loading={isThumb ? "lazy" : "eager"}
+                decoding="async"
                 className="block h-full w-full object-cover"
-                style={{
-                  filter: filter.cssFilter,
-                  transition: "filter 250ms ease",
-                }}
+                style={
+                  isThumb
+                    ? { filter: filterStyle }
+                    : {
+                        filter: filterStyle,
+                        transition: "filter 220ms ease",
+                      }
+                }
               />
             </div>
           )
@@ -81,26 +93,58 @@ export function JpgStripPreview({
             <img
               src={pair.host}
               alt={`Host shot ${index + 1}`}
+              loading={isThumb ? "lazy" : "eager"}
+              decoding="async"
               className="block h-full w-full object-cover"
-              style={{
-                filter: filter.cssFilter,
-                transition: "filter 250ms ease",
-              }}
+              style={
+                isThumb
+                  ? { filter: filterStyle }
+                  : {
+                      filter: filterStyle,
+                      transition: "filter 220ms ease",
+                    }
+              }
             />
             <img
               src={pair.partner}
               alt={`Partner shot ${index + 1}`}
+              loading={isThumb ? "lazy" : "eager"}
+              decoding="async"
               className="block h-full w-full object-cover"
-              style={{
-                filter: filter.cssFilter,
-                transition: "filter 250ms ease",
-              }}
+              style={
+                isThumb
+                  ? { filter: filterStyle }
+                  : {
+                      filter: filterStyle,
+                      transition: "filter 220ms ease",
+                    }
+              }
             />
           </div>
         )
       })}
     </div>
   )
+})
+
+const templateImageCache = new Map<string, Promise<HTMLImageElement>>()
+
+function loadCachedTemplateImage(src: string): Promise<HTMLImageElement> {
+  const existing = templateImageCache.get(src)
+  if (existing) return existing
+
+  const promise = loadImage(src).catch((err) => {
+    templateImageCache.delete(src)
+    throw err
+  })
+
+  if (templateImageCache.size > 24) {
+    const oldestKey = templateImageCache.keys().next().value
+    if (oldestKey) templateImageCache.delete(oldestKey)
+  }
+
+  templateImageCache.set(src, promise)
+  return promise
 }
 
 export async function drawJpgTemplateStrip({
@@ -114,7 +158,29 @@ export async function drawJpgTemplateStrip({
   media: StripMediaInput
   filter: FilterOption
 }) {
-  const bgTemplate = await loadImage(template.imageSrc)
+  const bgPromise = loadCachedTemplateImage(template.imageSrc)
+
+  const uniqueSources = new Set<string>()
+  if (media.mode === "single") {
+    for (const src of media.photos) {
+      if (src) uniqueSources.add(src)
+    }
+  } else {
+    for (const pair of media.pairs) {
+      if (pair.host) uniqueSources.add(pair.host)
+      if (pair.partner) uniqueSources.add(pair.partner)
+    }
+  }
+
+  const loadedMap = new Map<string, HTMLImageElement>()
+  const [bgTemplate] = await Promise.all([
+    bgPromise,
+    ...Array.from(uniqueSources).map(async (src) => {
+      const img = await loadImage(src)
+      loadedMap.set(src, img)
+    }),
+  ])
+
   ctx.drawImage(bgTemplate, 0, 0, template.width, template.height)
 
   for (let i = 0; i < template.slots.length; i += 1) {
@@ -128,8 +194,8 @@ export async function drawJpgTemplateStrip({
 
     if (media.mode === "single") {
       const photoSrc = media.photos[i % media.photos.length]
-      if (photoSrc) {
-        const img = await loadImage(photoSrc)
+      const img = photoSrc ? loadedMap.get(photoSrc) : undefined
+      if (img) {
         drawImageCover(
           ctx,
           img,
@@ -144,28 +210,30 @@ export async function drawJpgTemplateStrip({
       const pair = media.pairs[i % media.pairs.length]
       if (pair) {
         const halfW = slot.width / 2
-        const [hostImg, partnerImg] = await Promise.all([
-          loadImage(pair.host),
-          loadImage(pair.partner),
-        ])
-        drawImageCover(
-          ctx,
-          hostImg,
-          slot.x,
-          slot.y,
-          halfW,
-          slot.height,
-          filter.canvasFilter
-        )
-        drawImageCover(
-          ctx,
-          partnerImg,
-          slot.x + halfW,
-          slot.y,
-          halfW,
-          slot.height,
-          filter.canvasFilter
-        )
+        const hostImg = loadedMap.get(pair.host)
+        const partnerImg = loadedMap.get(pair.partner)
+        if (hostImg) {
+          drawImageCover(
+            ctx,
+            hostImg,
+            slot.x,
+            slot.y,
+            halfW,
+            slot.height,
+            filter.canvasFilter
+          )
+        }
+        if (partnerImg) {
+          drawImageCover(
+            ctx,
+            partnerImg,
+            slot.x + halfW,
+            slot.y,
+            halfW,
+            slot.height,
+            filter.canvasFilter
+          )
+        }
       }
     }
 
