@@ -411,8 +411,22 @@ export default function SingleBoothClient() {
           stepIndex === 1 ? "h-full lg:min-h-[100dvh]" : "min-h-[100dvh]"
         }`}
       >
-        <div className="pointer-events-none absolute right-[-18%] top-[-12%] h-[420px] w-[420px] rounded-full bg-amoura-red/25 blur-[130px]" />
-        <div className="pointer-events-none absolute left-[-18%] bottom-[-12%] h-[320px] w-[320px] rounded-full bg-amoura-red-deep/20 blur-[120px]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[-18%] top-[-12%] h-[460px] w-[460px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(194,31,58,0.26) 0%, rgba(194,31,58,0.06) 46%, transparent 72%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[-12%] left-[-18%] h-[360px] w-[360px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(112,16,31,0.26) 0%, rgba(112,16,31,0.05) 48%, transparent 72%)",
+          }}
+        />
 
         <div
           className={`relative mx-auto flex w-full max-w-7xl flex-col gap-2.5 sm:gap-3 ${
@@ -635,7 +649,7 @@ export default function SingleBoothClient() {
               {/* Right: Desktop iPhone-style Side Dock + Captured Strip */}
               <aside className="hidden min-w-0 flex-col gap-3 lg:flex lg:h-[calc(100dvh-10.5rem)]">
                 {/* Desktop iOS Glassmorphic Side Controls */}
-                <div className="flex flex-1 flex-col justify-between gap-3 overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/55 p-4 backdrop-blur-2xl">
+                <div className="flex flex-1 flex-col justify-between gap-3 overflow-hidden rounded-[1.75rem] border border-amoura-red-soft/20 bg-black/70 p-4 backdrop-blur-md">
                   <div className="flex items-center justify-between px-1">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-amoura-pink">
                       <Sparkles className="h-3.5 w-3.5 text-amoura-red-soft" />
@@ -779,7 +793,7 @@ export default function SingleBoothClient() {
       {/* Fixed mobile iPhone-style thumb dock — zero vertical scroll */}
       {stepIndex === 1 && (
         <div
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-amoura-red-soft/20 bg-black/90 px-3 pt-2 backdrop-blur-2xl lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-amoura-red-soft/20 bg-black/92 px-3 pt-2 backdrop-blur-md lg:hidden"
           style={{ paddingBottom: "max(env(safe-area-inset-bottom), 0.65rem)" }}
         >
           <div className="mx-auto flex w-full max-w-7xl flex-col gap-2">
