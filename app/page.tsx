@@ -945,8 +945,20 @@ const BackgroundGlow = memo(() => (
     className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     aria-hidden="true"
   >
-    <div className="absolute right-[-16%] top-[8%] h-[580px] w-[580px] rounded-full bg-amoura-red/28 blur-[130px]" />
-    <div className="absolute left-[-16%] top-[32%] h-[360px] w-[360px] rounded-full bg-amoura-red-deep/24 blur-[110px]" />
+    <div
+      className="absolute right-[-16%] top-[8%] h-[580px] w-[580px] rounded-full"
+      style={{
+        background:
+          "radial-gradient(circle, rgba(194,31,58,0.28) 0%, rgba(194,31,58,0.08) 45%, transparent 72%)",
+      }}
+    />
+    <div
+      className="absolute left-[-16%] top-[32%] h-[380px] w-[380px] rounded-full"
+      style={{
+        background:
+          "radial-gradient(circle, rgba(112,16,31,0.3) 0%, rgba(112,16,31,0.08) 48%, transparent 72%)",
+      }}
+    />
   </div>
 ))
 
