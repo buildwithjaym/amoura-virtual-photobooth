@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   ArrowLeft,
@@ -9,12 +9,12 @@ import {
   Download,
   Loader2,
   RefreshCcw,
-  Sparkles,
 } from "lucide-react"
 import { BoothStepper } from "@/components/booth/BoothStepper"
 import { CategoryTabsBar } from "@/components/booth/CategoryTabsBar"
 import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverlay"
 import { PrintDispenseModal } from "@/components/booth/PrintDispenseModal"
+import { StripTemplateGrid } from "@/components/booth/StripTemplateGrid"
 import {
   drawJpgTemplateStrip,
   getTemplateCategory,
@@ -23,6 +23,7 @@ import {
   STRIP_2X6_HEIGHT,
   STRIP_2X6_WIDTH,
   TEMPLATE_CATEGORIES,
+  type StripMediaInput,
   type TemplateCategory,
 } from "@/components/photostrips"
 import {
@@ -33,12 +34,26 @@ import {
 const STORAGE_KEY = SINGLE_PHOTOS_STORAGE_KEY
 const MAX_PHOTOS = 4
 const ORIGINAL_FILTER = BOOTH_FILTERS[0]
+const subscribeStorage = () => () => {}
 
 export default function ResultClient() {
-  const [photos, setPhotos] = useState<string[]>([])
+  const rawPhotos = useSyncExternalStore(
+    subscribeStorage,
+    () => sessionStorage.getItem(STORAGE_KEY),
+    () => undefined
+  )
+  const photos = useMemo<string[]>(() => {
+    if (!rawPhotos) return []
+    try {
+      const parsed = JSON.parse(rawPhotos)
+      return Array.isArray(parsed) ? parsed.slice(0, MAX_PHOTOS) : []
+    } catch {
+      return []
+    }
+  }, [rawPhotos])
+  const loading = rawPhotos === undefined
   const [selectedDesignId, setSelectedDesignId] = useState("ny-champagne-gold")
   const [selectedCategory, setSelectedCategory] = useState<TemplateCategory>("all")
-  const [loading, setLoading] = useState(true)
   const [isDeveloping, setIsDeveloping] = useState(true)
   const [isDownloading, setIsDownloading] = useState(false)
   const [justDownloaded, setJustDownloaded] = useState(false)
@@ -77,36 +92,27 @@ export default function ResultClient() {
     [availableTemplates, selectedDesignId]
   )
 
-  useEffect(() => {
-    const raw = sessionStorage.getItem(STORAGE_KEY)
+  const stripMedia = useMemo<StripMediaInput>(
+    () => ({ mode: "single", photos }),
+    [photos]
+  )
 
-    if (!raw) {
-      window.location.href = "/booth/single"
-      return
-    }
-
-    try {
-      const parsed = JSON.parse(raw)
-
-      if (!Array.isArray(parsed) || parsed.length === 0) {
-        window.location.href = "/booth/single"
-        return
-      }
-
-      setPhotos(parsed.slice(0, MAX_PHOTOS))
-    } catch {
-      window.location.href = "/booth/single"
-      return
-    } finally {
-      setLoading(false)
-    }
+  const handleSelectDesign = useCallback((designId: string) => {
+    setSelectedDesignId(designId)
   }, [])
+
+  useEffect(() => {
+    if (rawPhotos === undefined) return
+    if (photos.length === 0) {
+      window.location.href = "/booth/single"
+    }
+  }, [rawPhotos, photos.length])
 
   useEffect(() => {
     if (loading || photos.length === 0) return
     const timer = window.setTimeout(() => {
       setIsDeveloping(false)
-    }, 650)
+    }, 400)
     return () => window.clearTimeout(timer)
   }, [loading, photos.length])
 
@@ -232,7 +238,7 @@ export default function ResultClient() {
                       <JpgStripPreview
                         fit="stage"
                         template={selectedTemplate}
-                        media={{ mode: "single", photos }}
+                        media={stripMedia}
                         filter={ORIGINAL_FILTER}
                       />
                     </motion.div>
@@ -242,7 +248,7 @@ export default function ResultClient() {
             </section>
 
             {/* Right: Simple Preview-First Strip Picker (No extra filter step in Solo Mode) */}
-            <aside className="flex min-w-0 flex-col rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/50 p-4 backdrop-blur-2xl sm:p-5 lg:h-[calc(100dvh-9.5rem)] lg:min-h-[520px] lg:max-h-[760px]">
+            <aside className="flex min-w-0 flex-col rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/70 p-4 backdrop-blur-md sm:p-5 lg:h-[calc(100dvh-9.5rem)] lg:min-h-[520px] lg:max-h-[760px]">
               <div className="flex items-center justify-between gap-2 pb-2.5">
                 <div>
                   <h1 className="amoura-serif text-2xl leading-none text-amoura-cream sm:text-3xl">
@@ -267,51 +273,16 @@ export default function ResultClient() {
               />
 
               <div className="mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
-                <div className="grid grid-cols-2 gap-3 pb-2 pt-1 sm:grid-cols-3">
-                  {filteredTemplates.map((template) => {
-                    const active = template.designId === selectedTemplate.designId
-                    return (
-                      <button
-                        key={template.id}
-                        type="button"
-                        onClick={() => setSelectedDesignId(template.designId)}
-                        className={`group relative flex flex-col items-center rounded-2xl border p-2.5 text-left transition active:scale-[0.98] ${
-                          active
-                            ? "border-amoura-red-soft bg-amoura-red/18 shadow-[0_0_24px_rgba(194,31,58,0.32)]"
-                            : "border-white/10 bg-white/[0.03] hover:border-amoura-red-soft/45"
-                        }`}
-                      >
-                        {template.popular && (
-                          <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amoura-red to-amoura-red-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(255,95,122,0.45)]">
-                            <Sparkles className="h-2.5 w-2.5" />
-                            Popular
-                          </span>
-                        )}
-
-                        <div className="relative w-full max-w-[112px] overflow-hidden rounded-lg shadow-lg">
-                          <JpgStripPreview
-                            fit="thumb"
-                            template={template}
-                            media={{ mode: "single", photos }}
-                            filter={ORIGINAL_FILTER}
-                          />
-                          {active && (
-                            <span className="absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-amoura-red text-white shadow ring-2 ring-white/80">
-                              <Check className="h-3.5 w-3.5" />
-                            </span>
-                          )}
-                        </div>
-
-                        <p className="mt-2.5 text-center text-xs font-semibold text-amoura-cream sm:text-sm">
-                          {template.name}
-                        </p>
-                        <p className="text-center text-[11px] text-amoura-muted">
-                          {template.subtitle}
-                        </p>
-                      </button>
-                    )
-                  })}
-                </div>
+                <StripTemplateGrid
+                  templates={filteredTemplates}
+                  selectedDesignId={selectedTemplate.designId}
+                  categoryKey={`${photos.length}-${selectedCategory}`}
+                  media={stripMedia}
+                  filter={ORIGINAL_FILTER}
+                  onSelect={handleSelectDesign}
+                  maxThumbWidthClass="max-w-[112px]"
+                  checkPosition="bottom-right"
+                />
               </div>
 
               {/* Bottom Action Bar */}
@@ -345,17 +316,7 @@ export default function ResultClient() {
                     </>
                   ) : (
                     <>
-                      <motion.span
-                        animate={{ y: [0, 2, 0] }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                        className="inline-flex"
-                      >
-                        <Download className="h-4 w-4" />
-                      </motion.span>
+                      <Download className="h-4 w-4" />
                       Download Photostrip
                     </>
                   )}
