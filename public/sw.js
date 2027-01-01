@@ -1,5 +1,5 @@
-const SHELL_CACHE = "amoreframe-shell-v3"
-const ASSET_CACHE = "amoreframe-assets-v3"
+const SHELL_CACHE = "amoreframe-shell-v4"
+const ASSET_CACHE = "amoreframe-assets-v4"
 const CURRENT_CACHES = [SHELL_CACHE, ASSET_CACHE]
 
 const CORE_ASSETS = [
@@ -15,7 +15,7 @@ const CORE_ASSETS = [
   "/images/amoreframe-og.png",
   "/images/amoreframe-hero.png",
   "/images/dual-partner-left.jpg",
-  "/images/dual-partner-rights.jpg",
+  "/images/dual-partner-right.jpg",
 ]
 
 self.addEventListener("install", (event) => {
