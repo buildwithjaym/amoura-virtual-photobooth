@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import {
   ArrowLeft,
@@ -9,11 +9,11 @@ import {
   Download,
   Loader2,
   RefreshCcw,
-  Sparkles,
 } from "lucide-react"
 import { CategoryTabsBar } from "@/components/booth/CategoryTabsBar"
 import { PhotoProcessingOverlay } from "@/components/booth/PhotoProcessingOverlay"
 import { PrintDispenseModal } from "@/components/booth/PrintDispenseModal"
+import { StripTemplateGrid } from "@/components/booth/StripTemplateGrid"
 import {
   drawJpgTemplateStrip,
   getTemplateCategory,
@@ -23,6 +23,7 @@ import {
   STRIP_2X6_WIDTH,
   TEMPLATE_CATEGORIES,
   type DualShotPair,
+  type StripMediaInput,
   type TemplateCategory,
 } from "@/components/photostrips"
 import { BOOTH_FILTERS } from "@/lib/booth/filters"
@@ -39,6 +40,7 @@ type DualResultData = {
 type WizardStep = "design" | "save"
 
 const DUAL_RESULT_KEY = "amoreframe_dual_photos"
+const subscribeStorage = () => () => {}
 
 const WIZARD_STEPS: { id: WizardStep; label: string }[] = [
   { id: "design", label: "Choose Strip" },
@@ -51,7 +53,23 @@ const STEP_TITLES: Record<WizardStep, string> = {
 }
 
 export default function DualResultClient() {
-  const [data, setData] = useState<DualResultData | null>(null)
+  const rawData = useSyncExternalStore(
+    subscribeStorage,
+    () => sessionStorage.getItem(DUAL_RESULT_KEY),
+    () => undefined
+  )
+  const data = useMemo<DualResultData | null>(() => {
+    if (!rawData) return null
+    try {
+      const parsed = JSON.parse(rawData) as DualResultData
+      if (!parsed.hostPhotos?.length || !parsed.partnerPhotos?.length) {
+        return null
+      }
+      return parsed
+    } catch {
+      return null
+    }
+  }, [rawData])
   const [selectedDesignId, setSelectedDesignId] = useState("ny-champagne-gold")
   const [selectedCategory, setSelectedCategory] = useState<TemplateCategory>("all")
   const [selectedFilterId, setSelectedFilterId] = useState("original")
@@ -64,26 +82,11 @@ export default function DualResultClient() {
   const [wizardStepIndex, setWizardStepIndex] = useState(0)
 
   useEffect(() => {
-    const raw = sessionStorage.getItem(DUAL_RESULT_KEY)
-
-    if (!raw) {
-      window.location.href = "/booth/dual"
-      return
-    }
-
-    try {
-      const parsed = JSON.parse(raw) as DualResultData
-
-      if (!parsed.hostPhotos?.length || !parsed.partnerPhotos?.length) {
-        window.location.href = "/booth/dual"
-        return
-      }
-
-      setData(parsed)
-    } catch {
+    if (rawData === undefined) return
+    if (!data) {
       window.location.href = "/booth/dual"
     }
-  }, [])
+  }, [rawData, data])
 
   const pairs = useMemo<DualShotPair[]>(() => {
     if (!data) return []
@@ -130,11 +133,20 @@ export default function DualResultClient() {
     [selectedFilterId]
   )
 
+  const stripMedia = useMemo<StripMediaInput>(
+    () => ({ mode: "dual", pairs }),
+    [pairs]
+  )
+
+  const handleSelectDesign = useCallback((designId: string) => {
+    setSelectedDesignId(designId)
+  }, [])
+
   useEffect(() => {
     if (!data || pairs.length === 0) return
     const timer = window.setTimeout(() => {
       setIsDeveloping(false)
-    }, 850)
+    }, 450)
     return () => window.clearTimeout(timer)
   }, [data, pairs.length])
 
@@ -252,7 +264,7 @@ export default function DualResultClient() {
                       <JpgStripPreview
                         fit="stage"
                         template={selectedTemplate}
-                        media={{ mode: "dual", pairs }}
+                        media={stripMedia}
                         filter={selectedFilter}
                       />
                     </motion.div>
@@ -262,7 +274,7 @@ export default function DualResultClient() {
             </section>
 
             {/* Right: 2-Step Inline Studio */}
-            <aside className="flex min-w-0 flex-col rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/50 p-4 backdrop-blur-2xl sm:p-5 lg:h-[calc(100dvh-8.5rem)] lg:min-h-[520px] lg:max-h-[760px]">
+            <aside className="flex min-w-0 flex-col rounded-[1.6rem] border border-amoura-red-soft/20 bg-black/70 p-4 backdrop-blur-md sm:p-5 lg:h-[calc(100dvh-8.5rem)] lg:min-h-[520px] lg:max-h-[760px]">
               <div className="grid grid-cols-2 gap-2 pb-2">
                 {WIZARD_STEPS.map((wizardStep, index) => {
                   const active = index === wizardStepIndex
@@ -303,53 +315,16 @@ export default function DualResultClient() {
                       className="pb-1"
                     />
 
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                      {filteredTemplates.map((template) => {
-                      const active = template.designId === selectedTemplate.designId
-                      return (
-                        <button
-                          key={template.id}
-                          type="button"
-                          onClick={() => {
-                            setSelectedDesignId(template.designId)
-                          }}
-                          className={`group relative flex flex-col items-center rounded-2xl border p-2.5 text-left transition active:scale-[0.98] ${
-                            active
-                              ? "border-amoura-red-soft bg-amoura-red/15 shadow-[0_0_24px_rgba(194,31,58,0.28)]"
-                              : "border-white/10 bg-white/[0.03] hover:border-amoura-red-soft/45"
-                          }`}
-                        >
-                          {template.popular && (
-                            <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-amoura-red to-amoura-red-soft px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-[0_0_12px_rgba(255,95,122,0.45)]">
-                              <Sparkles className="h-2.5 w-2.5" />
-                              Popular
-                            </span>
-                          )}
-
-                          <div className="relative w-full max-w-[108px] overflow-hidden rounded-lg shadow-lg">
-                            <JpgStripPreview
-                              fit="thumb"
-                              template={template}
-                              media={{ mode: "dual", pairs }}
-                              filter={selectedFilter}
-                            />
-                            {active && (
-                              <span className="absolute right-1.5 top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-amoura-red text-white shadow">
-                                <Check className="h-3 w-3" />
-                              </span>
-                            )}
-                          </div>
-
-                          <p className="mt-2.5 text-center text-xs font-semibold text-amoura-cream sm:text-sm">
-                            {template.name}
-                          </p>
-                          <p className="text-center text-[11px] text-amoura-muted">
-                            {template.subtitle}
-                          </p>
-                        </button>
-                      )
-                    })}
-                    </div>
+                    <StripTemplateGrid
+                      templates={filteredTemplates}
+                      selectedDesignId={selectedTemplate.designId}
+                      categoryKey={`${pairs.length}-${selectedCategory}`}
+                      media={stripMedia}
+                      filter={selectedFilter}
+                      onSelect={handleSelectDesign}
+                      maxThumbWidthClass="max-w-[108px]"
+                      checkPosition="top-right"
+                    />
                   </div>
                 )}
 
@@ -446,17 +421,7 @@ export default function DualResultClient() {
                       </>
                     ) : (
                       <>
-                        <motion.span
-                          animate={{ y: [0, 2, 0] }}
-                          transition={{
-                            duration: 1.5,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                          }}
-                          className="inline-flex"
-                        >
-                          <Download className="h-4 w-4" />
-                        </motion.span>
+                        <Download className="h-4 w-4" />
                         Download Photostrip
                       </>
                     )}
