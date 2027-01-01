@@ -33,6 +33,31 @@ export default function PWARegister() {
   useEffect(() => {
     if (typeof window === "undefined" || !("serviceWorker" in navigator)) return
 
+    // In local development, unregister stale service workers and clear old
+    // caches so Turbopack/HMR never serves mismatched SSR vs client chunks.
+    if (process.env.NODE_ENV !== "production") {
+      navigator.serviceWorker
+        .getRegistrations()
+        .then((registrations) =>
+          Promise.all(registrations.map((reg) => reg.unregister()))
+        )
+        .catch(() => {})
+
+      if ("caches" in window) {
+        caches
+          .keys()
+          .then((keys) =>
+            Promise.all(
+              keys
+                .filter((key) => key.startsWith("amoreframe-"))
+                .map((key) => caches.delete(key))
+            )
+          )
+          .catch(() => {})
+      }
+      return
+    }
+
     const register = () => {
       navigator.serviceWorker
         .register("/sw.js", { updateViaCache: "none" })
