@@ -321,9 +321,14 @@ export function PrintDispenseModal({
                 </div>
 
                 {/* Photostrip Feed Slot Container (z-20): top edge starts EXACTLY inside the dark slit */}
-                <div className="relative z-20 -mt-[42px] flex min-h-0 w-full flex-1 justify-center overflow-hidden pb-3 pt-0">
-                  {/* Soft shadow cast directly from slit onto emerging paper */}
-                  <div className="pointer-events-none absolute left-1/2 top-0 z-30 h-6 w-[200px] -translate-x-1/2 bg-gradient-to-b from-black/75 via-black/30 to-transparent" />
+                <div className="relative z-20 -mt-[42px] flex min-h-0 w-full flex-1 justify-center overflow-hidden pb-4 pt-0">
+                  {/* Soft shadow cast directly from slit onto emerging paper (fades once strip detaches) */}
+                  <div
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute left-1/2 top-0 z-30 h-6 w-[200px] -translate-x-1/2 bg-gradient-to-b from-black/75 via-black/30 to-transparent transition-opacity duration-500 ${
+                      printComplete ? "opacity-25" : "opacity-100"
+                    }`}
+                  />
 
                   <motion.div
                     initial={{ y: "-102%", rotate: -1 }}
@@ -342,16 +347,32 @@ export function PrintDispenseModal({
                         ease: "easeOut",
                       },
                     }}
-                    className="relative flex h-full max-h-full origin-top items-start justify-center"
+                    className="relative flex h-[calc(100%-3.5rem)] max-h-full origin-top items-start justify-center"
                   >
                     <motion.div
                       animate={
                         printComplete
-                          ? { y: [0, 4, 0], scale: [1, 1.015, 1] }
-                          : undefined
+                          ? {
+                              y: [0, 56, 46, 52],
+                              rotate: [0, 2.4, -1.1, -0.5],
+                              scale: [1, 1.02, 0.995, 1],
+                            }
+                          : { y: 0, rotate: 0, scale: 1 }
                       }
-                      transition={{ duration: 0.5, ease: "easeOut" }}
-                      className="h-full max-h-full overflow-hidden rounded-b-sm shadow-[0_24px_48px_rgba(0,0,0,0.75)] ring-1 ring-white/15"
+                      transition={
+                        printComplete
+                          ? {
+                              duration: 0.72,
+                              times: [0, 0.52, 0.78, 1],
+                              ease: [0.32, 0, 0.24, 1],
+                            }
+                          : { duration: 0.2 }
+                      }
+                      className={`h-full max-h-full overflow-hidden ring-1 ring-white/15 transition-[border-radius,box-shadow] duration-300 ${
+                        printComplete
+                          ? "rounded-sm shadow-[0_32px_60px_rgba(0,0,0,0.82),0_0_24px_rgba(16,185,129,0.16)]"
+                          : "rounded-b-sm shadow-[0_24px_48px_rgba(0,0,0,0.75)]"
+                      }`}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
