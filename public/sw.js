@@ -1,5 +1,5 @@
-const SHELL_CACHE = "amoreframe-shell-v4"
-const ASSET_CACHE = "amoreframe-assets-v4"
+const SHELL_CACHE = "amoreframe-shell-v5"
+const ASSET_CACHE = "amoreframe-assets-v5"
 const CURRENT_CACHES = [SHELL_CACHE, ASSET_CACHE]
 
 const CORE_ASSETS = [
@@ -57,14 +57,20 @@ function isBypassPath(pathname) {
     pathname.startsWith("/admin") ||
     pathname.startsWith("/dashboard") ||
     pathname.startsWith("/login") ||
-    pathname.startsWith("/create-account")
+    pathname.startsWith("/create-account") ||
+    pathname.startsWith("/_next/webpack-hmr")
   )
+}
+
+function isLocalHost() {
+  const host = self.location.hostname
+  return host === "localhost" || host === "127.0.0.1" || host === "[::1]"
 }
 
 function isCacheFirstAsset(pathname) {
   return (
     pathname.startsWith("/photostrips/") ||
-    pathname.startsWith("/_next/static/") ||
+    (!isLocalHost() && pathname.startsWith("/_next/static/")) ||
     pathname.startsWith("/icons/") ||
     pathname.startsWith("/images/")
   )
@@ -78,6 +84,9 @@ self.addEventListener("fetch", (event) => {
 
   // Only handle same-origin requests so Supabase/analytics stay live
   if (requestUrl.origin !== self.location.origin) return
+
+  // Never cache local dev server assets to avoid stale hydration chunks
+  if (isLocalHost() && requestUrl.pathname.startsWith("/_next/")) return
 
   if (isBypassPath(requestUrl.pathname)) return
 
