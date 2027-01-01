@@ -179,7 +179,7 @@ export function PrintDispenseModal({
           role="dialog"
           aria-modal="true"
           aria-label="Photostrip dispensing preview"
-          className="fixed inset-0 z-[90] flex h-[100dvh] flex-col items-center justify-center overflow-hidden px-4 py-3 backdrop-blur-xl sm:py-4"
+          className="fixed inset-0 z-[90] flex h-[100dvh] flex-col items-center justify-center overflow-hidden px-4 py-3 backdrop-blur-sm sm:py-4"
           style={{
             background:
               "radial-gradient(circle at 50% 16%, rgba(194,31,58,0.48), rgba(22,4,8,0.97) 58%, rgba(4,1,2,0.995) 100%)",
