@@ -57,10 +57,15 @@ export function PrintDispenseModal({
   const [copiedLink, setCopiedLink] = useState(false)
   const didDownloadRef = useRef(false)
   const onPrintCompleteRef = useRef(onPrintComplete)
+  const onCloseRef = useRef(onClose)
 
   useEffect(() => {
     onPrintCompleteRef.current = onPrintComplete
   }, [onPrintComplete])
+
+  useEffect(() => {
+    onCloseRef.current = onClose
+  }, [onClose])
 
   useEffect(() => {
     if (!open || !imageDataUrl) {
@@ -69,18 +74,18 @@ export function PrintDispenseModal({
     }
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose()
+      if (event.key === "Escape") onCloseRef.current()
     }
     window.addEventListener("keydown", onKeyDown)
 
-    // Wait until the entire feed animation finishes before downloading
+    // Trigger the download quickly (300ms) so saving feels instant while the strip animates
     const timer = window.setTimeout(() => {
       setPrintComplete(true)
       if (!didDownloadRef.current) {
         didDownloadRef.current = true
         onPrintCompleteRef.current?.()
       }
-    }, 2350)
+    }, 300)
 
     return () => {
       window.clearTimeout(timer)
@@ -90,7 +95,7 @@ export function PrintDispenseModal({
       setShareFeedback(null)
       setCopiedLink(false)
     }
-  }, [open, imageDataUrl, onClose])
+  }, [open, imageDataUrl])
 
   const shareText = useMemo(
     () => `Check out my ${templateName} photostrip from AmoreFrame!`,
@@ -240,15 +245,15 @@ export function PrintDispenseModal({
                 initial={{ opacity: 0, y: -12, scale: 0.96 }}
                 animate={{
                   opacity: 1,
-                  y: printComplete ? 0 : [0, -0.5, 0.5, 0],
+                  y: printComplete ? [0, -3, 0] : [0, -0.5, 0.5, 0],
                   scale: 1,
                 }}
                 transition={{
-                  opacity: { duration: 0.25 },
-                  scale: { duration: 0.3 },
+                  opacity: { duration: 0.16 },
+                  scale: { duration: 0.18 },
                   y: printComplete
-                    ? { duration: 0.2 }
-                    : { duration: 0.22, repeat: 9, ease: "easeInOut" },
+                    ? { duration: 0.26, times: [0, 0.35, 1], ease: "easeOut" }
+                    : { duration: 0.14, repeat: 2, ease: "easeInOut" },
                 }}
                 className="relative flex max-h-full w-full flex-col items-center"
               >
@@ -269,11 +274,11 @@ export function PrintDispenseModal({
                       <motion.div
                         initial={{ x: "-100%" }}
                         animate={{ x: "100%" }}
-                        transition={{
-                          duration: 0.9,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
+                      transition={{
+                        duration: 0.35,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
                         className="h-full w-1/3 bg-gradient-to-r from-transparent via-amoura-red-soft/55 to-transparent"
                       />
                     )}
@@ -284,7 +289,7 @@ export function PrintDispenseModal({
                     <motion.div
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
-                      transition={{ duration: 2.25, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                       className={`h-full origin-left rounded-full transition-colors duration-300 ${
                         printComplete ? "bg-emerald-500" : "bg-[#c21f3a]"
                       }`}
@@ -321,13 +326,29 @@ export function PrintDispenseModal({
                 </div>
 
                 {/* Photostrip Feed Slot Container (z-20): top edge starts EXACTLY inside the dark slit */}
-                <div className="relative z-20 -mt-[42px] flex min-h-0 w-full flex-1 justify-center overflow-hidden pb-4 pt-0">
-                  {/* Soft shadow cast directly from slit onto emerging paper (fades once strip detaches) */}
-                  <div
+                <div
+                  className="relative z-20 -mt-[42px] flex min-h-0 w-full flex-1 justify-center overflow-hidden pb-4 pt-0"
+                  style={{ perspective: "900px" }}
+                >
+                  {/* Soft tray shadow underneath the landed strip */}
+                  <motion.div
                     aria-hidden="true"
-                    className={`pointer-events-none absolute left-1/2 top-0 z-30 h-6 w-[200px] -translate-x-1/2 bg-gradient-to-b from-black/75 via-black/30 to-transparent transition-opacity duration-500 ${
-                      printComplete ? "opacity-25" : "opacity-100"
-                    }`}
+                    initial={{ opacity: 0, scaleX: 0.6 }}
+                    animate={
+                      printComplete
+                        ? { opacity: [0, 0.6, 0.45, 0.52], scaleX: [0.6, 1.08, 0.94, 1] }
+                        : { opacity: 0, scaleX: 0.6 }
+                    }
+                    transition={{
+                      duration: 0.85,
+                      times: [0, 0.5, 0.78, 1],
+                      ease: "easeOut",
+                    }}
+                    className="pointer-events-none absolute bottom-1.5 left-1/2 h-3.5 w-[170px] -translate-x-1/2 rounded-full"
+                    style={{
+                      background:
+                        "radial-gradient(ellipse at center, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 55%, transparent 80%)",
+                    }}
                   />
 
                   <motion.div
@@ -338,39 +359,48 @@ export function PrintDispenseModal({
                     }}
                     transition={{
                       y: {
-                        duration: 2.1,
-                        ease: [0.16, 1, 0.3, 1],
+                        duration: 0.38,
+                        ease: [0.2, 0.95, 0.3, 1],
                       },
                       rotate: {
-                        duration: 0.5,
-                        delay: 1.85,
+                        duration: 0.22,
+                        delay: 0.16,
                         ease: "easeOut",
                       },
                     }}
-                    className="relative flex h-[calc(100%-3.5rem)] max-h-full origin-top items-start justify-center"
+                    className="relative flex h-[calc(100%-4.35rem)] max-h-full origin-top items-start justify-center"
                   >
                     <motion.div
                       animate={
                         printComplete
                           ? {
-                              y: [0, 56, 46, 52],
-                              rotate: [0, 2.4, -1.1, -0.5],
-                              scale: [1, 1.02, 0.995, 1],
+                              y: [0, -2, 66, 54, 60],
+                              x: [0, 1, -4, 1.5, 0],
+                              rotate: [0, -0.8, 3.6, -1.6, -0.7],
+                              rotateX: [0, 6, -9, 4, 0],
+                              scale: [1, 1.01, 1.025, 0.992, 1],
                             }
-                          : { y: 0, rotate: 0, scale: 1 }
+                          : { y: 0, x: 0, rotate: 0, rotateX: 0, scale: 1 }
                       }
                       transition={
                         printComplete
                           ? {
-                              duration: 0.72,
-                              times: [0, 0.52, 0.78, 1],
-                              ease: [0.32, 0, 0.24, 1],
+                              duration: 0.62,
+                              delay: 0.1,
+                              times: [0, 0.12, 0.52, 0.78, 1],
+                              ease: [
+                                "easeOut",
+                                [0.55, 0.05, 0.85, 0.35],
+                                "easeOut",
+                                "easeInOut",
+                              ],
                             }
-                          : { duration: 0.2 }
+                          : { duration: 0.15 }
                       }
-                      className={`h-full max-h-full overflow-hidden ring-1 ring-white/15 transition-[border-radius,box-shadow] duration-300 ${
+                      style={{ transformStyle: "preserve-3d" }}
+                      className={`relative h-full max-h-full overflow-hidden ring-1 ring-white/15 transition-[border-radius,box-shadow] duration-300 ${
                         printComplete
-                          ? "rounded-sm shadow-[0_32px_60px_rgba(0,0,0,0.82),0_0_24px_rgba(16,185,129,0.16)]"
+                          ? "rounded-sm shadow-[0_34px_64px_rgba(0,0,0,0.85),0_0_26px_rgba(16,185,129,0.18)]"
                           : "rounded-b-sm shadow-[0_24px_48px_rgba(0,0,0,0.75)]"
                       }`}
                     >
@@ -382,6 +412,29 @@ export function PrintDispenseModal({
                         style={{ aspectRatio }}
                         draggable={false}
                       />
+
+                      {/* Soft slit shadow clipped strictly to the photostrip edges */}
+                      <div
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-x-0 top-0 h-7 bg-gradient-to-b from-black/55 via-black/18 to-transparent transition-opacity duration-400 ${
+                          printComplete ? "opacity-0" : "opacity-100"
+                        }`}
+                      />
+
+                      {/* Subtle glossy light sheen sweep as the strip lands */}
+                      {printComplete && (
+                        <motion.div
+                          aria-hidden="true"
+                          initial={{ x: "-130%", opacity: 0 }}
+                          animate={{ x: "160%", opacity: [0, 0.45, 0] }}
+                          transition={{
+                            duration: 0.5,
+                            delay: 0.3,
+                            ease: "easeOut",
+                          }}
+                          className="pointer-events-none absolute inset-y-0 left-0 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+                        />
+                      )}
                     </motion.div>
                   </motion.div>
                 </div>
