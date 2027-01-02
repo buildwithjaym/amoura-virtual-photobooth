@@ -128,23 +128,34 @@ export const JpgStripPreview = memo(function JpgStripPreview({
 })
 
 const templateImageCache = new Map<string, Promise<HTMLImageElement>>()
+const MAX_TEMPLATE_CACHE = 48
 
 function loadCachedTemplateImage(src: string): Promise<HTMLImageElement> {
   const existing = templateImageCache.get(src)
-  if (existing) return existing
+  if (existing) {
+    // Refresh insertion order for lightweight LRU behavior
+    templateImageCache.delete(src)
+    templateImageCache.set(src, existing)
+    return existing
+  }
 
   const promise = loadImage(src).catch((err) => {
     templateImageCache.delete(src)
     throw err
   })
 
-  if (templateImageCache.size > 24) {
+  if (templateImageCache.size >= MAX_TEMPLATE_CACHE) {
     const oldestKey = templateImageCache.keys().next().value
     if (oldestKey) templateImageCache.delete(oldestKey)
   }
 
   templateImageCache.set(src, promise)
   return promise
+}
+
+export function preloadTemplateImage(src: string) {
+  if (typeof window === "undefined" || !src) return
+  void loadCachedTemplateImage(src).catch(() => {})
 }
 
 export async function drawJpgTemplateStrip({
