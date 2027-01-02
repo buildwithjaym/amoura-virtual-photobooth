@@ -1,6 +1,7 @@
 export {
   drawJpgTemplateStrip,
   JpgStripPreview,
+  preloadTemplateImage,
   type DualShotPair,
   type StripMediaInput,
 } from "./JpgStripRenderer"
