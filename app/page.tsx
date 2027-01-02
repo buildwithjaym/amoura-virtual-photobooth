@@ -109,19 +109,27 @@ const MOMENTS = [
 const FAQS = [
   {
     q: "What is AmoreFrame?",
-    a: "AmoreFrame is a virtual photobooth built for couples, best friends, and solo moments. Choose a mood, pose on a live countdown, and save a crisp 2×6 photostrip.",
+    a: "AmoreFrame is a free romantic virtual photobooth built for couples, best friends, and solo moments. Choose 1 to 4 shots, preview 12 live filters, and save a crisp 2×6 photostrip or collectible card from 66 designs (217 layouts).",
+  },
+  {
+    q: "Who created AmoreFrame?",
+    a: "AmoreFrame was founded and developed by Jaymar Maruji (jaymmaruji.online) to give couples and friends a fast, private, and joyful photobooth right in the browser.",
   },
   {
     q: "How does Dual Mode work?",
-    a: "Open a room and send the link to your partner. Once both cameras are ready, you share one live countdown and pose side by side from different places.",
+    a: "Open a private 15-minute room and send the link to your partner. Once both cameras are ready, you share one live countdown and pose side by side from different places.",
   },
   {
     q: "How many photos can I take?",
-    a: "Choose 1, 2, 3, or 4 shots per session. Every strip layout automatically adjusts to match the exact number of photos you picked.",
+    a: "Choose 1, 2, 3, or 4 shots per session. Every strip and card layout automatically adjusts to match the exact number of photos you picked.",
+  },
+  {
+    q: "Are my photos saved on a server?",
+    a: "No. AmoreFrame is privacy-first. Your final photos are processed and downloaded right on your device without being stored on our servers.",
   },
   {
     q: "Do I need to download an app?",
-    a: "No app required. AmoreFrame runs right in your browser on mobile or desktop and can be added to your home screen for quick access.",
+    a: "No app store download is required. AmoreFrame runs right in your browser on mobile or desktop and can be installed as an offline-ready PWA straight to your home screen.",
   },
 ]
 
@@ -1055,7 +1063,7 @@ const Footer = memo(() => (
       </div>
 
       <p className="text-xs text-amoura-muted/85">
-        © 2026 {BRAND_NAME}. Developed by{" "}
+        © 2027 {BRAND_NAME}. Founded &amp; developed by{" "}
         <a
           href={DEVELOPER_URL}
           target="_blank"

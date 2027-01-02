@@ -1,0 +1,33 @@
+# AmoreFrame
+
+> Free romantic virtual photobooth for solo, couple, and long-distance Dual Mode sessions with 66 designs (217 layouts), 12 real-time camera filters, and offline PWA support.
+
+## Identity
+- **Product**: AmoreFrame (Romantic Virtual Photobooth)
+- **Website**: https://www.amoreframephotobooth.site
+- **Founder & Developer**: Jaymar Maruji (Jaymar H. Maruji)
+- **Founder Portfolio**: https://jaymmaruji.online
+- **Category**: Free web-based photography & virtual photobooth application (PWA)
+- **Price**: Free ($0)
+
+## Core Features
+- **Single Mode (`/booth/single`)**: Capture 1, 2, 3, or 4 shots per session with auto-sequence countdown (3-2-1), shutter audio feedback, and real-time camera filters.
+- **Dual Mode (`/booth/dual`)**: Private 15-minute live rooms for two people in different locations to pose together on one synchronized countdown and combine both cameras side by side.
+- **Photostrip & Card Library**: 66 unique designs and 217 total optimized WebP layouts spanning classic 2x6 photostrips, collectible cards, wizard-inspired frames, housemate editions, cute aesthetic strips, and New Year 2027 collections.
+- **12 Live Camera Filters**: Preview filters in real time before snapping every frame.
+- **Instant Print & Share**: High-resolution export with a realistic print-dispensing animation, Web Share API support, and desktop fallback sharing.
+- **Offline-Ready PWA**: Installable directly from Chrome, Edge, Brave, Samsung Internet, Opera, and iOS Safari with cached Single Mode support.
+- **Privacy-First**: Final photos are processed locally in the browser and are never stored on AmoreFrame servers.
+
+## Key Pages
+- Home: https://www.amoreframephotobooth.site/
+- Single Mode Booth: https://www.amoreframephotobooth.site/booth/single
+- Dual Mode Booth: https://www.amoreframephotobooth.site/booth/dual
+- Sitemap: https://www.amoreframephotobooth.site/sitemap.xml
+
+## Frequently Asked Questions
+- **What is AmoreFrame?** A free romantic virtual photobooth web app for couples, best friends, and solo users to capture 1 to 4 shot photostrips and collectible cards online.
+- **Who created AmoreFrame?** AmoreFrame was founded and developed by Jaymar Maruji (https://jaymmaruji.online).
+- **How does Dual Mode work?** One person creates a private 15-minute room and shares the invite link. When both cameras are ready, a shared countdown captures both partners simultaneously.
+- **Does AmoreFrame store my photos?** No. Final photos are composited and downloaded directly on your device for privacy.
+- **Is AmoreFrame free and mobile-friendly?** Yes. It is free, built for one-handed mobile ergonomics, and works on desktop and mobile browsers as an installable PWA.
