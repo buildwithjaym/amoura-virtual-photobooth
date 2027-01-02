@@ -171,7 +171,7 @@ export default function ResultClient() {
 
   return (
     <main className="amoura-page min-h-[100dvh] overflow-x-hidden">
-      <section className="relative px-3 py-3 sm:px-6 sm:py-4 lg:px-8">
+      <section className="relative px-3 pb-32 pt-3 sm:px-6 sm:pt-4 lg:px-8 lg:pb-4">
         <div className="relative mx-auto max-w-7xl">
           <header className="rounded-[1.35rem] border border-amoura-red-soft/20 bg-black/45 px-4 py-3 backdrop-blur-xl sm:px-5">
             <div className="flex items-center justify-between gap-3">
@@ -211,7 +211,7 @@ export default function ResultClient() {
                 </span>
               </div>
 
-              <div className="relative flex h-[48dvh] min-h-[320px] items-center justify-center sm:h-[56dvh] lg:h-[calc(100dvh-14.5rem)] lg:min-h-[460px] lg:max-h-[700px]">
+              <div className="relative flex h-[40dvh] min-h-[260px] items-center justify-center sm:h-[50dvh] lg:h-[calc(100dvh-14.5rem)] lg:min-h-[460px] lg:max-h-[700px]">
                 <AnimatePresence mode="wait">
                   {isDeveloping || isDownloading ? (
                     <PhotoProcessingOverlay
@@ -285,15 +285,15 @@ export default function ResultClient() {
                 />
               </div>
 
-              {/* Bottom Action Bar */}
-              <div className="mt-4 flex items-center gap-3 border-t border-white/10 pt-3">
+              {/* Desktop Pinned Action Bar (mobile uses fixed bottom thumb dock below) */}
+              <div className="mt-4 hidden items-center gap-3 border-t border-white/10 pt-3 lg:flex">
                 <button
                   type="button"
                   onClick={retakePhotos}
                   className="inline-flex min-h-[50px] shrink-0 items-center justify-center gap-2 rounded-full border border-amoura-red-soft/25 bg-black/35 px-5 py-2.5 text-sm font-semibold text-amoura-cream transition hover:border-amoura-red-soft/50"
                 >
                   <RefreshCcw className="h-4 w-4" />
-                  <span className="hidden sm:inline">Retake</span>
+                  <span>Retake</span>
                 </button>
 
                 <motion.button
@@ -326,6 +326,60 @@ export default function ResultClient() {
           </section>
         </div>
       </section>
+
+      {/* Mobile Fixed Thumb-Zone Action Dock — always reachable without scrolling */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-amoura-red-soft/25 bg-[#090305]/95 px-3 pt-2.5 shadow-[0_-16px_40px_rgba(0,0,0,0.65)] backdrop-blur-md lg:hidden"
+        style={{ paddingBottom: "max(env(safe-area-inset-bottom), 0.75rem)" }}
+      >
+        <div className="mx-auto max-w-2xl space-y-2">
+          <div className="flex items-center justify-between gap-2 px-1 text-[11px]">
+            <span className="truncate font-semibold text-amoura-cream">
+              {selectedTemplate.name}
+            </span>
+            <span className="shrink-0 text-amoura-pink">
+              {selectedTemplate.slots.length}{" "}
+              {selectedTemplate.slots.length === 1 ? "Frame" : "Frames"}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={retakePhotos}
+              aria-label="Retake photos"
+              className="inline-flex h-[50px] w-[50px] shrink-0 items-center justify-center rounded-full border border-amoura-red-soft/25 bg-black/50 text-amoura-cream transition hover:border-amoura-red-soft/50 active:scale-95"
+            >
+              <RefreshCcw className="h-4 w-4" />
+            </button>
+
+            <motion.button
+              type="button"
+              whileTap={{ scale: 0.96 }}
+              onClick={handleDownload}
+              disabled={isDownloading}
+              className="amoura-btn-primary relative inline-flex min-h-[50px] flex-1 items-center justify-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-semibold shadow-[0_0_24px_rgba(194,31,58,0.45)] disabled:opacity-75"
+            >
+              {isDownloading ? (
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                  Preparing Print...
+                </>
+              ) : justDownloaded ? (
+                <>
+                  <Check className="h-4 w-4" />
+                  Photostrip Saved!
+                </>
+              ) : (
+                <>
+                  <Download className="h-4 w-4" />
+                  Download Photostrip
+                </>
+              )}
+            </motion.button>
+          </div>
+        </div>
+      </div>
 
       <PrintDispenseModal
         open={showPrintModal}
