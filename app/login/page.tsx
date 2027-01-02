@@ -41,6 +41,13 @@ function LoginContent() {
 
   const queryToast = useMemo(() => {
     if (dismissedQueryToast) return null
+    if (message === "admin_use_login") {
+      return {
+        type: "error" as const,
+        title: "Admin account detected",
+        message: "Sign-up is for regular users only. Please sign in here.",
+      }
+    }
     if (message === "existing_account") {
       return {
         type: "success" as const,
@@ -49,10 +56,14 @@ function LoginContent() {
       }
     }
     if (error) {
+      const friendlyMessage =
+        reason && /flow state|code verifier/i.test(reason)
+          ? "Your sign-in session expired or mismatched domains. Please try signing in again."
+          : reason || "Login failed. Please try again."
       return {
         type: "error" as const,
         title: "Authentication error",
-        message: reason || "Login failed. Please try again.",
+        message: friendlyMessage,
       }
     }
     return null

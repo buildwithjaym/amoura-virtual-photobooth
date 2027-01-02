@@ -76,16 +76,46 @@ export async function GET(request: Request) {
 
   const isNewUser = isNewOAuthUser(user.created_at, user.last_sign_in_at)
 
-  if (intent === "signup" && !isNewUser) {
-    await supabase.auth.signOut()
+  // Check if this authenticated account belongs to public.admin_users
+  const { data: adminRecord } = await supabase
+    .from("admin_users")
+    .select("id")
+    .eq("user_id", user.id)
+    .maybeSingle()
 
-    const loginUrl = new URL("/login", origin)
-    loginUrl.searchParams.set("message", "existing_account")
-    if (next && next !== "/dashboard") {
-      loginUrl.searchParams.set("next", next)
+  const isAdmin = Boolean(adminRecord)
+
+  // Sign-up flow is strictly for regular users — never allow admin accounts to sign up
+  if (intent === "signup") {
+    if (isAdmin) {
+      await supabase.auth.signOut()
+
+      const loginUrl = new URL("/login", origin)
+      loginUrl.searchParams.set("message", "admin_use_login")
+      return NextResponse.redirect(loginUrl)
     }
 
-    return NextResponse.redirect(loginUrl)
+    if (!isNewUser) {
+      await supabase.auth.signOut()
+
+      const loginUrl = new URL("/login", origin)
+      loginUrl.searchParams.set("message", "existing_account")
+      if (next && next !== "/dashboard") {
+        loginUrl.searchParams.set("next", next)
+      }
+      return NextResponse.redirect(loginUrl)
+    }
+  }
+
+  // Login flow supports both roles:
+  // - Admins land on /admin by default (or explicit booth/invite `next` path)
+  // - Regular users land on /dashboard by default (never /admin)
+  if (isAdmin && (next === "/dashboard" || next === "/")) {
+    return NextResponse.redirect(new URL("/admin", origin))
+  }
+
+  if (!isAdmin && next.startsWith("/admin")) {
+    return NextResponse.redirect(new URL("/dashboard", origin))
   }
 
   return NextResponse.redirect(new URL(next, origin))
