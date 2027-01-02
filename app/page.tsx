@@ -25,6 +25,7 @@ import {
   X,
 } from "lucide-react"
 import { BOOTH_FILTERS } from "@/lib/booth/filters"
+import { InstallAppPrompt } from "@/components/pwa/InstallAppPrompt"
 
 const BRAND_NAME = "AmoreFrame"
 const DEVELOPER_NAME = "Jaymar H. Maruji"
@@ -495,6 +496,7 @@ export default function HomePage() {
 
         <Footer />
         <MobileBoothBar hidden={isNavOpen} />
+        <InstallAppPrompt />
       </main>
 
       <script

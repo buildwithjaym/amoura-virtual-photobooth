@@ -40,31 +40,38 @@ export default async function DashboardPage() {
   return (
     <main className="amoura-page min-h-screen overflow-hidden">
       <section className="relative min-h-screen px-4 py-5 sm:px-6 lg:px-8">
-        <div className="pointer-events-none absolute right-[-18%] top-[-12%] h-[420px] w-[420px] rounded-full bg-amoura-red/25 blur-[130px]" />
-        <div className="pointer-events-none absolute left-[-18%] bottom-[-12%] h-[320px] w-[320px] rounded-full bg-amoura-red-deep/20 blur-[120px]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[-18%] top-[-12%] h-[460px] w-[460px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(194,31,58,0.26) 0%, rgba(194,31,58,0.06) 46%, transparent 72%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-[-12%] left-[-18%] h-[360px] w-[360px] rounded-full"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(112,16,31,0.26) 0%, rgba(112,16,31,0.05) 48%, transparent 72%)",
+          }}
+        />
 
         <div className="relative mx-auto flex min-h-[calc(100vh-2.5rem)] w-full max-w-6xl flex-col gap-5">
-          <header className="flex items-center justify-between rounded-[1.5rem] border border-amoura-red-soft/20 bg-black/45 px-4 py-3 backdrop-blur-xl sm:px-5">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="relative h-11 w-11 overflow-hidden rounded-full border border-amoura-red-soft/30 bg-black/40 shadow-[0_0_20px_rgba(194,31,58,0.18)]">
-                <Image
-                  src="/images/amoreframe-og.png"
-                  alt="AmoreFrame logo"
-                  fill
-                  sizes="44px"
-                  priority
-                  className="object-cover"
-                />
-              </div>
-
-              <div>
-                <p className="amoura-serif text-2xl leading-none text-amoura-red-soft sm:text-3xl">
-                  AmoreFrame
-                </p>
-                <p className="text-[0.55rem] font-semibold uppercase tracking-[0.3em] text-amoura-muted">
-                  Photobooth
-                </p>
-              </div>
+          <header className="flex items-center justify-between rounded-[1.5rem] border border-amoura-red-soft/20 bg-black/55 px-4 py-3 backdrop-blur-md sm:px-5">
+            <Link
+              href="/"
+              aria-label="AmoreFrame home"
+              className="inline-flex shrink-0 items-center transition hover:opacity-90"
+            >
+              <Image
+                src="/images/amoreframe-wordmark.png"
+                alt="AmoreFrame"
+                width={1544}
+                height={258}
+                priority
+                className="h-7 w-auto sm:h-8"
+              />
             </Link>
 
             <div className="flex items-center gap-3">
