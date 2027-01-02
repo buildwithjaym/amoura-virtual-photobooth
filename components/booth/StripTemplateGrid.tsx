@@ -4,6 +4,7 @@ import { memo, useEffect, useRef, useState } from "react"
 import { Check, Sparkles } from "lucide-react"
 import {
   JpgStripPreview,
+  preloadTemplateImage,
   type JpgStripTemplate,
   type StripMediaInput,
 } from "@/components/photostrips"
@@ -35,6 +36,8 @@ const StripTemplateCard = memo(function StripTemplateCard({
     <button
       type="button"
       onClick={() => onSelect(template.designId)}
+      onPointerEnter={() => preloadTemplateImage(template.imageSrc)}
+      onFocus={() => preloadTemplateImage(template.imageSrc)}
       style={{
         contentVisibility: "auto",
         containIntrinsicSize: "132px 260px",
