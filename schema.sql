@@ -40,7 +40,7 @@ create table if not exists public.dual_rooms (
   current_shot integer not null default 0,
   countdown_starts_at timestamp with time zone null,
   created_at timestamp with time zone not null default now(),
-  expires_at timestamp with time zone not null default (now() + interval '30 minutes'),
+  expires_at timestamp with time zone not null default (now() + interval '15 minutes'),
 
   constraint dual_rooms_pkey primary key (id),
   constraint dual_rooms_room_code_key unique (room_code),
@@ -245,6 +245,18 @@ begin
       where created_at >= now() - interval '30 days'
     ),
 
+    'activeUsersToday', (
+      select count(*)
+      from auth.users
+      where last_sign_in_at >= date_trunc('day', now())
+    ),
+
+    'activeUsersLast7Days', (
+      select count(*)
+      from auth.users
+      where last_sign_in_at >= now() - interval '7 days'
+    ),
+
     'totalDualRooms', (
       select count(*)
       from public.dual_rooms
@@ -316,6 +328,51 @@ begin
       ) day_stats
     ),
 
+    'recentSignups', (
+      select coalesce(json_agg(row_to_json(signups)), '[]'::json)
+      from (
+        select
+          u.id,
+          u.email,
+          coalesce(
+            nullif(u.raw_user_meta_data ->> 'full_name', ''),
+            nullif(u.raw_user_meta_data ->> 'name', ''),
+            split_part(u.email, '@', 1)
+          ) as name,
+          nullif(u.raw_user_meta_data ->> 'avatar_url', '') as avatar_url,
+          coalesce(u.raw_app_meta_data ->> 'provider', 'email') as provider,
+          u.created_at,
+          u.last_sign_in_at,
+          u.email_confirmed_at
+        from auth.users u
+        order by u.created_at desc
+        limit 15
+      ) signups
+    ),
+
+    'recentLogins', (
+      select coalesce(json_agg(row_to_json(logins)), '[]'::json)
+      from (
+        select
+          u.id,
+          u.email,
+          coalesce(
+            nullif(u.raw_user_meta_data ->> 'full_name', ''),
+            nullif(u.raw_user_meta_data ->> 'name', ''),
+            split_part(u.email, '@', 1)
+          ) as name,
+          nullif(u.raw_user_meta_data ->> 'avatar_url', '') as avatar_url,
+          coalesce(u.raw_app_meta_data ->> 'provider', 'email') as provider,
+          u.created_at,
+          u.last_sign_in_at,
+          u.email_confirmed_at
+        from auth.users u
+        where u.last_sign_in_at is not null
+        order by u.last_sign_in_at desc
+        limit 15
+      ) logins
+    ),
+
     'recentRooms', (
       select coalesce(json_agg(row_to_json(recent)), '[]'::json)
       from (
@@ -327,11 +384,19 @@ begin
           dr.total_shots,
           dr.created_at,
           dr.expires_at,
-          count(drm.id) as members
+          count(drm.id) as members,
+          coalesce(
+            nullif(u.raw_user_meta_data ->> 'full_name', ''),
+            nullif(u.raw_user_meta_data ->> 'name', ''),
+            split_part(u.email, '@', 1)
+          ) as host_name,
+          u.email as host_email
         from public.dual_rooms dr
         left join public.dual_room_members drm
           on drm.room_id = dr.id
-        group by dr.id
+        left join auth.users u
+          on u.id = dr.host_user_id
+        group by dr.id, u.email, u.raw_user_meta_data
         order by dr.created_at desc
         limit 10
       ) recent
