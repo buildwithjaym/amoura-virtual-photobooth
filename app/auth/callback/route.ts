@@ -19,18 +19,38 @@ function isNewOAuthUser(createdAt?: string, lastSignInAt?: string) {
 export async function GET(request: Request) {
   const requestUrl = new URL(request.url)
 
+  const forwardedHost = request.headers.get("x-forwarded-host")
+  const forwardedProto = request.headers.get("x-forwarded-proto") ?? "https"
+  const isLocalEnv = process.env.NODE_ENV === "development"
+  const origin =
+    !isLocalEnv && forwardedHost
+      ? `${forwardedProto}://${forwardedHost}`
+      : requestUrl.origin
+
   const code = requestUrl.searchParams.get("code")
+  const oauthError = requestUrl.searchParams.get("error")
+  const oauthErrorDesc = requestUrl.searchParams.get("error_description")
   const intent = requestUrl.searchParams.get("intent") ?? "login"
 
   let next = requestUrl.searchParams.get("next") ?? "/dashboard"
 
-  if (!next.startsWith("/")) {
+  if (!next.startsWith("/") || next.startsWith("//")) {
     next = "/dashboard"
+  }
+
+  if (oauthError) {
+    console.error("OAuth provider callback error:", oauthError, oauthErrorDesc)
+    const errorUrl = new URL("/login", origin)
+    errorUrl.searchParams.set("error", oauthError)
+    if (oauthErrorDesc) {
+      errorUrl.searchParams.set("reason", oauthErrorDesc.slice(0, 140))
+    }
+    return NextResponse.redirect(errorUrl)
   }
 
   if (!code) {
     return NextResponse.redirect(
-      new URL("/login?error=missing_auth_code", requestUrl.origin)
+      new URL("/login?error=missing_auth_code", origin)
     )
   }
 
@@ -40,17 +60,17 @@ export async function GET(request: Request) {
 
   if (error) {
     console.error("Supabase auth callback error:", error.message)
-
-    return NextResponse.redirect(
-      new URL("/login?error=auth_callback_failed", requestUrl.origin)
-    )
+    const errorUrl = new URL("/login", origin)
+    errorUrl.searchParams.set("error", "auth_callback_failed")
+    errorUrl.searchParams.set("reason", error.message.slice(0, 140))
+    return NextResponse.redirect(errorUrl)
   }
 
   const user = data.user
 
   if (!user) {
     return NextResponse.redirect(
-      new URL("/login?error=no_user_session", requestUrl.origin)
+      new URL("/login?error=no_user_session", origin)
     )
   }
 
@@ -59,7 +79,7 @@ export async function GET(request: Request) {
   if (intent === "signup" && !isNewUser) {
     await supabase.auth.signOut()
 
-    const loginUrl = new URL("/login", requestUrl.origin)
+    const loginUrl = new URL("/login", origin)
     loginUrl.searchParams.set("message", "existing_account")
     if (next && next !== "/dashboard") {
       loginUrl.searchParams.set("next", next)
@@ -68,5 +88,5 @@ export async function GET(request: Request) {
     return NextResponse.redirect(loginUrl)
   }
 
-  return NextResponse.redirect(new URL(next, requestUrl.origin))
+  return NextResponse.redirect(new URL(next, origin))
 }
