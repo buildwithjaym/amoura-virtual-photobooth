@@ -34,6 +34,7 @@ function LoginContent() {
 
   const message = searchParams.get("message")
   const error = searchParams.get("error")
+  const reason = searchParams.get("reason")
   const rawNext = searchParams.get("next")
   const nextPath = sanitizeNextPath(rawNext ?? readPendingAuthNext())
   const isDualInvite = nextPath.startsWith("/booth/dual")
@@ -51,11 +52,11 @@ function LoginContent() {
       return {
         type: "error" as const,
         title: "Authentication error",
-        message: "Login failed. Please try again.",
+        message: reason || "Login failed. Please try again.",
       }
     }
     return null
-  }, [message, error, dismissedQueryToast])
+  }, [message, error, reason, dismissedQueryToast])
 
   const activeToast = actionToast ?? queryToast
 
