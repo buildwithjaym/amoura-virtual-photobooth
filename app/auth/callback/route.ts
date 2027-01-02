@@ -1,19 +1,28 @@
+import { createServerClient } from "@supabase/ssr"
+import { cookies } from "next/headers"
 import { NextResponse } from "next/server"
-import { createClient } from "@/utils/supabase/server"
+
+export const dynamic = "force-dynamic"
 
 function isNewOAuthUser(createdAt?: string, lastSignInAt?: string) {
   if (!createdAt) return false
 
   const createdTime = new Date(createdAt).getTime()
-  const lastSignInTime = lastSignInAt ? new Date(lastSignInAt).getTime() : createdTime
+  const lastSignInTime = lastSignInAt
+    ? new Date(lastSignInAt).getTime()
+    : createdTime
 
   if (Number.isNaN(createdTime) || Number.isNaN(lastSignInTime)) {
     return false
   }
 
-  const differenceInSeconds = Math.abs(lastSignInTime - createdTime) / 1000
+  return Math.abs(lastSignInTime - createdTime) / 1000 <= 10
+}
 
-  return differenceInSeconds <= 10
+function redirectNoStore(url: URL) {
+  const res = NextResponse.redirect(url)
+  res.headers.set("Cache-Control", "no-store, no-cache, must-revalidate")
+  return res
 }
 
 export async function GET(request: Request) {
@@ -33,7 +42,6 @@ export async function GET(request: Request) {
   const intent = requestUrl.searchParams.get("intent") ?? "login"
 
   let next = requestUrl.searchParams.get("next") ?? "/dashboard"
-
   if (!next.startsWith("/") || next.startsWith("//")) {
     next = "/dashboard"
   }
@@ -45,31 +53,80 @@ export async function GET(request: Request) {
     if (oauthErrorDesc) {
       errorUrl.searchParams.set("reason", oauthErrorDesc.slice(0, 140))
     }
-    return NextResponse.redirect(errorUrl)
+    return redirectNoStore(errorUrl)
   }
 
   if (!code) {
-    return NextResponse.redirect(
+    return redirectNoStore(
       new URL("/login?error=missing_auth_code", origin)
     )
   }
 
-  const supabase = await createClient()
+  const cookieStore = await cookies()
+  const cookiesToApply: Array<{
+    name: string
+    value: string
+    options?: Parameters<NextResponse["cookies"]["set"]>[2]
+  }> = []
+
+  const supabase = createServerClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    {
+      cookies: {
+        getAll() {
+          return cookieStore.getAll()
+        },
+        setAll(cookiesList) {
+          cookiesList.forEach(({ name, value, options }) => {
+            cookiesToApply.push({ name, value, options })
+            try {
+              cookieStore.set(name, value, options)
+            } catch {
+              // Handled via cookiesToApply onto the redirect response below
+            }
+          })
+        },
+      },
+    }
+  )
+
+  const applyCookiesAndRedirect = (url: URL) => {
+    const response = redirectNoStore(url)
+    cookiesToApply.forEach(({ name, value, options }) => {
+      response.cookies.set(name, value, options)
+    })
+    return response
+  }
 
   const { data, error } = await supabase.auth.exchangeCodeForSession(code)
 
+  let user = data?.user ?? null
+
   if (error) {
     console.error("Supabase auth callback error:", error.message)
-    const errorUrl = new URL("/login", origin)
-    errorUrl.searchParams.set("error", "auth_callback_failed")
-    errorUrl.searchParams.set("reason", error.message.slice(0, 140))
-    return NextResponse.redirect(errorUrl)
+
+    // If a duplicate request already consumed the single-use code, reuse the active session
+    if (/flow state|code verifier/i.test(error.message)) {
+      const { data: existing } = await supabase.auth.getUser()
+      if (existing?.user) {
+        user = existing.user
+      } else {
+        const errorUrl = new URL("/login", origin)
+        errorUrl.searchParams.set("error", "auth_callback_failed")
+        errorUrl.searchParams.set("reason", error.message.slice(0, 140))
+        return applyCookiesAndRedirect(errorUrl)
+      }
+    } else {
+      const errorUrl = new URL("/login", origin)
+      errorUrl.searchParams.set("error", "auth_callback_failed")
+      errorUrl.searchParams.set("reason", error.message.slice(0, 140))
+      return applyCookiesAndRedirect(errorUrl)
+    }
   }
 
-  const user = data.user
-
   if (!user) {
-    return NextResponse.redirect(
+    return applyCookiesAndRedirect(
       new URL("/login?error=no_user_session", origin)
     )
   }
@@ -89,21 +146,19 @@ export async function GET(request: Request) {
   if (intent === "signup") {
     if (isAdmin) {
       await supabase.auth.signOut()
-
-      const loginUrl = new URL("/login", origin)
-      loginUrl.searchParams.set("message", "admin_use_login")
-      return NextResponse.redirect(loginUrl)
+      return applyCookiesAndRedirect(
+        new URL("/login?message=admin_use_login", origin)
+      )
     }
 
     if (!isNewUser) {
       await supabase.auth.signOut()
-
       const loginUrl = new URL("/login", origin)
       loginUrl.searchParams.set("message", "existing_account")
       if (next && next !== "/dashboard") {
         loginUrl.searchParams.set("next", next)
       }
-      return NextResponse.redirect(loginUrl)
+      return applyCookiesAndRedirect(loginUrl)
     }
   }
 
@@ -111,12 +166,12 @@ export async function GET(request: Request) {
   // - Admins land on /admin by default (or explicit booth/invite `next` path)
   // - Regular users land on /dashboard by default (never /admin)
   if (isAdmin && (next === "/dashboard" || next === "/")) {
-    return NextResponse.redirect(new URL("/admin", origin))
+    return applyCookiesAndRedirect(new URL("/admin", origin))
   }
 
   if (!isAdmin && next.startsWith("/admin")) {
-    return NextResponse.redirect(new URL("/dashboard", origin))
+    return applyCookiesAndRedirect(new URL("/dashboard", origin))
   }
 
-  return NextResponse.redirect(new URL(next, origin))
+  return applyCookiesAndRedirect(new URL(next, origin))
 }
