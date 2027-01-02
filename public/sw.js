@@ -1,5 +1,5 @@
-const SHELL_CACHE = "amoreframe-shell-v5"
-const ASSET_CACHE = "amoreframe-assets-v5"
+const SHELL_CACHE = "amoreframe-shell-v6"
+const ASSET_CACHE = "amoreframe-assets-v6"
 const CURRENT_CACHES = [SHELL_CACHE, ASSET_CACHE]
 
 const CORE_ASSETS = [
