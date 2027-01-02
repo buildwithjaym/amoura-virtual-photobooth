@@ -5,7 +5,7 @@
     "name": "Theater Show",
     "subtitle": "Vintage cinema ticket (2×6 in)",
     "shotCount": 2,
-    "imageSrc": "/photostrips/theater-show-2.jpg",
+    "imageSrc": "/photostrips/theater-show-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -32,7 +32,7 @@
     "name": "Theater Show",
     "subtitle": "Vintage cinema ticket (2×6 in)",
     "shotCount": 3,
-    "imageSrc": "/photostrips/theater-show-3.jpg",
+    "imageSrc": "/photostrips/theater-show-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -66,7 +66,7 @@
     "name": "Theater Show",
     "subtitle": "Vintage cinema ticket (2×6 in)",
     "shotCount": 4,
-    "imageSrc": "/photostrips/theater-show-4.jpg",
+    "imageSrc": "/photostrips/theater-show-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -107,7 +107,7 @@
     "name": "Crimson Lace",
     "subtitle": "Velvet & ornate white lace (2×6 in)",
     "shotCount": 2,
-    "imageSrc": "/photostrips/crimson-lace-2.jpg",
+    "imageSrc": "/photostrips/crimson-lace-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -134,7 +134,7 @@
     "name": "Crimson Lace",
     "subtitle": "Velvet & ornate white lace (2×6 in)",
     "shotCount": 3,
-    "imageSrc": "/photostrips/crimson-lace-3.jpg",
+    "imageSrc": "/photostrips/crimson-lace-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -168,7 +168,7 @@
     "name": "Crimson Lace",
     "subtitle": "Velvet & ornate white lace (2×6 in)",
     "shotCount": 4,
-    "imageSrc": "/photostrips/crimson-lace-4.jpg",
+    "imageSrc": "/photostrips/crimson-lace-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -209,7 +209,7 @@
     "name": "Now Playing",
     "subtitle": "Dark frosted music player (2×6 in)",
     "shotCount": 2,
-    "imageSrc": "/photostrips/spotify-player-2.jpg",
+    "imageSrc": "/photostrips/spotify-player-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -236,7 +236,7 @@
     "name": "Now Playing",
     "subtitle": "Dark frosted music player (2×6 in)",
     "shotCount": 3,
-    "imageSrc": "/photostrips/spotify-player-3.jpg",
+    "imageSrc": "/photostrips/spotify-player-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -270,7 +270,7 @@
     "name": "Now Playing",
     "subtitle": "Dark frosted music player (2×6 in)",
     "shotCount": 4,
-    "imageSrc": "/photostrips/spotify-player-4.jpg",
+    "imageSrc": "/photostrips/spotify-player-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -311,7 +311,7 @@
     "name": "Pearl & Ribbon",
     "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
     "shotCount": 2,
-    "imageSrc": "/photostrips/pearl-love-2.jpg",
+    "imageSrc": "/photostrips/pearl-love-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -338,7 +338,7 @@
     "name": "Pearl & Ribbon",
     "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
     "shotCount": 3,
-    "imageSrc": "/photostrips/pearl-love-3.jpg",
+    "imageSrc": "/photostrips/pearl-love-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -372,7 +372,7 @@
     "name": "Pearl & Ribbon",
     "subtitle": "Pearl-beaded burgundy strip (2×6 in)",
     "shotCount": 4,
-    "imageSrc": "/photostrips/pearl-love-4.jpg",
+    "imageSrc": "/photostrips/pearl-love-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -413,7 +413,7 @@
     "name": "35mm Film",
     "subtitle": "Black film strip with white sprockets",
     "shotCount": 2,
-    "imageSrc": "/photostrips/film-35mm-2.jpg",
+    "imageSrc": "/photostrips/film-35mm-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -440,7 +440,7 @@
     "name": "35mm Film",
     "subtitle": "Black film strip with white sprockets",
     "shotCount": 3,
-    "imageSrc": "/photostrips/film-35mm-3.jpg",
+    "imageSrc": "/photostrips/film-35mm-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -474,7 +474,7 @@
     "name": "35mm Film",
     "subtitle": "Black film strip with white sprockets",
     "shotCount": 4,
-    "imageSrc": "/photostrips/film-35mm-4.jpg",
+    "imageSrc": "/photostrips/film-35mm-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -515,7 +515,7 @@
     "name": "Photo Receipt",
     "subtitle": "Thermal receipt with barcode",
     "shotCount": 2,
-    "imageSrc": "/photostrips/photo-receipt-2.jpg",
+    "imageSrc": "/photostrips/photo-receipt-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -542,7 +542,7 @@
     "name": "Photo Receipt",
     "subtitle": "Thermal receipt with barcode",
     "shotCount": 3,
-    "imageSrc": "/photostrips/photo-receipt-3.jpg",
+    "imageSrc": "/photostrips/photo-receipt-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -576,7 +576,7 @@
     "name": "Photo Receipt",
     "subtitle": "Thermal receipt with barcode",
     "shotCount": 4,
-    "imageSrc": "/photostrips/photo-receipt-4.jpg",
+    "imageSrc": "/photostrips/photo-receipt-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -617,7 +617,7 @@
     "name": "Now Playing Cream",
     "subtitle": "Minimalist cream music player",
     "shotCount": 2,
-    "imageSrc": "/photostrips/spotify-cream-2.jpg",
+    "imageSrc": "/photostrips/spotify-cream-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -644,7 +644,7 @@
     "name": "Now Playing Cream",
     "subtitle": "Minimalist cream music player",
     "shotCount": 3,
-    "imageSrc": "/photostrips/spotify-cream-3.jpg",
+    "imageSrc": "/photostrips/spotify-cream-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -678,7 +678,7 @@
     "name": "Now Playing Cream",
     "subtitle": "Minimalist cream music player",
     "shotCount": 4,
-    "imageSrc": "/photostrips/spotify-cream-4.jpg",
+    "imageSrc": "/photostrips/spotify-cream-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -719,7 +719,7 @@
     "name": "Merry Christmas",
     "subtitle": "Festive pine & gold ornaments",
     "shotCount": 2,
-    "imageSrc": "/photostrips/merry-christmas-2.jpg",
+    "imageSrc": "/photostrips/merry-christmas-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -746,7 +746,7 @@
     "name": "Merry Christmas",
     "subtitle": "Festive pine & gold ornaments",
     "shotCount": 3,
-    "imageSrc": "/photostrips/merry-christmas-3.jpg",
+    "imageSrc": "/photostrips/merry-christmas-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -780,7 +780,7 @@
     "name": "Merry Christmas",
     "subtitle": "Festive pine & gold ornaments",
     "shotCount": 4,
-    "imageSrc": "/photostrips/merry-christmas-4.jpg",
+    "imageSrc": "/photostrips/merry-christmas-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -821,7 +821,7 @@
     "name": "HAPPY NEW YEAR · Aqua Splash",
     "subtitle": "2027 Color of the Year + stickers",
     "shotCount": 2,
-    "imageSrc": "/photostrips/hny-aqua-splash-2.jpg",
+    "imageSrc": "/photostrips/hny-aqua-splash-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -848,7 +848,7 @@
     "name": "HAPPY NEW YEAR · Aqua Splash",
     "subtitle": "2027 Color of the Year + stickers",
     "shotCount": 3,
-    "imageSrc": "/photostrips/hny-aqua-splash-3.jpg",
+    "imageSrc": "/photostrips/hny-aqua-splash-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -882,7 +882,7 @@
     "name": "HAPPY NEW YEAR · Aqua Splash",
     "subtitle": "2027 Color of the Year + stickers",
     "shotCount": 4,
-    "imageSrc": "/photostrips/hny-aqua-splash-4.jpg",
+    "imageSrc": "/photostrips/hny-aqua-splash-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -923,7 +923,7 @@
     "name": "HAPPY NEW YEAR · Deep Ocean",
     "subtitle": "2027 Deep Ocean + sparkle stickers",
     "shotCount": 2,
-    "imageSrc": "/photostrips/hny-deep-ocean-2.jpg",
+    "imageSrc": "/photostrips/hny-deep-ocean-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -950,7 +950,7 @@
     "name": "HAPPY NEW YEAR · Deep Ocean",
     "subtitle": "2027 Deep Ocean + sparkle stickers",
     "shotCount": 3,
-    "imageSrc": "/photostrips/hny-deep-ocean-3.jpg",
+    "imageSrc": "/photostrips/hny-deep-ocean-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -984,7 +984,7 @@
     "name": "HAPPY NEW YEAR · Deep Ocean",
     "subtitle": "2027 Deep Ocean + sparkle stickers",
     "shotCount": 4,
-    "imageSrc": "/photostrips/hny-deep-ocean-4.jpg",
+    "imageSrc": "/photostrips/hny-deep-ocean-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1025,7 +1025,7 @@
     "name": "HAPPY NEW YEAR · Warm Sand",
     "subtitle": "2027 Warm Sand + Pantone badge",
     "shotCount": 2,
-    "imageSrc": "/photostrips/hny-warm-sand-2.jpg",
+    "imageSrc": "/photostrips/hny-warm-sand-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1052,7 +1052,7 @@
     "name": "HAPPY NEW YEAR · Warm Sand",
     "subtitle": "2027 Warm Sand + Pantone badge",
     "shotCount": 3,
-    "imageSrc": "/photostrips/hny-warm-sand-3.jpg",
+    "imageSrc": "/photostrips/hny-warm-sand-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1086,7 +1086,7 @@
     "name": "HAPPY NEW YEAR · Warm Sand",
     "subtitle": "2027 Warm Sand + Pantone badge",
     "shotCount": 4,
-    "imageSrc": "/photostrips/hny-warm-sand-4.jpg",
+    "imageSrc": "/photostrips/hny-warm-sand-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1127,7 +1127,7 @@
     "name": "NYE Silver Ribbon",
     "subtitle": "Cream & aqua silk ribbon 2027",
     "shotCount": 2,
-    "imageSrc": "/photostrips/hny-silver-ribbon-2.jpg",
+    "imageSrc": "/photostrips/hny-silver-ribbon-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1154,7 +1154,7 @@
     "name": "NYE Silver Ribbon",
     "subtitle": "Cream & aqua silk ribbon 2027",
     "shotCount": 3,
-    "imageSrc": "/photostrips/hny-silver-ribbon-3.jpg",
+    "imageSrc": "/photostrips/hny-silver-ribbon-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1188,7 +1188,7 @@
     "name": "NYE Silver Ribbon",
     "subtitle": "Cream & aqua silk ribbon 2027",
     "shotCount": 4,
-    "imageSrc": "/photostrips/hny-silver-ribbon-4.jpg",
+    "imageSrc": "/photostrips/hny-silver-ribbon-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1229,7 +1229,7 @@
     "name": "NYE Midnight Clock",
     "subtitle": "Deep ocean Roman clock 2027",
     "shotCount": 2,
-    "imageSrc": "/photostrips/hny-midnight-clock-2.jpg",
+    "imageSrc": "/photostrips/hny-midnight-clock-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1256,7 +1256,7 @@
     "name": "NYE Midnight Clock",
     "subtitle": "Deep ocean Roman clock 2027",
     "shotCount": 3,
-    "imageSrc": "/photostrips/hny-midnight-clock-3.jpg",
+    "imageSrc": "/photostrips/hny-midnight-clock-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1290,7 +1290,7 @@
     "name": "NYE Midnight Clock",
     "subtitle": "Deep ocean Roman clock 2027",
     "shotCount": 4,
-    "imageSrc": "/photostrips/hny-midnight-clock-4.jpg",
+    "imageSrc": "/photostrips/hny-midnight-clock-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1331,7 +1331,7 @@
     "name": "NYE Disco Glam",
     "subtitle": "Aqua sparkle & disco ball 2027",
     "shotCount": 2,
-    "imageSrc": "/photostrips/hny-disco-glam-2.jpg",
+    "imageSrc": "/photostrips/hny-disco-glam-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1358,7 +1358,7 @@
     "name": "NYE Disco Glam",
     "subtitle": "Aqua sparkle & disco ball 2027",
     "shotCount": 3,
-    "imageSrc": "/photostrips/hny-disco-glam-3.jpg",
+    "imageSrc": "/photostrips/hny-disco-glam-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1392,7 +1392,7 @@
     "name": "NYE Disco Glam",
     "subtitle": "Aqua sparkle & disco ball 2027",
     "shotCount": 4,
-    "imageSrc": "/photostrips/hny-disco-glam-4.jpg",
+    "imageSrc": "/photostrips/hny-disco-glam-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1433,7 +1433,7 @@
     "name": "Sweet Cloud Pastel",
     "subtitle": "Dreamy sky blue & gingham",
     "shotCount": 2,
-    "imageSrc": "/photostrips/cloud-pastel-2.jpg",
+    "imageSrc": "/photostrips/cloud-pastel-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1460,7 +1460,7 @@
     "name": "Sweet Cloud Pastel",
     "subtitle": "Dreamy sky blue & gingham",
     "shotCount": 3,
-    "imageSrc": "/photostrips/cloud-pastel-3.jpg",
+    "imageSrc": "/photostrips/cloud-pastel-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1494,7 +1494,7 @@
     "name": "Sweet Cloud Pastel",
     "subtitle": "Dreamy sky blue & gingham",
     "shotCount": 4,
-    "imageSrc": "/photostrips/cloud-pastel-4.jpg",
+    "imageSrc": "/photostrips/cloud-pastel-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1535,7 +1535,7 @@
     "name": "Ruby Stamp Clip",
     "subtitle": "Glitter ruby postage frame",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ruby-stamp-2.jpg",
+    "imageSrc": "/photostrips/ruby-stamp-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1562,7 +1562,7 @@
     "name": "Ruby Stamp Clip",
     "subtitle": "Glitter ruby postage frame",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ruby-stamp-3.jpg",
+    "imageSrc": "/photostrips/ruby-stamp-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1596,7 +1596,7 @@
     "name": "Ruby Stamp Clip",
     "subtitle": "Glitter ruby postage frame",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ruby-stamp-4.jpg",
+    "imageSrc": "/photostrips/ruby-stamp-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1637,7 +1637,7 @@
     "name": "Blue Locker",
     "subtitle": "Cobalt polaroid & silver clips",
     "shotCount": 2,
-    "imageSrc": "/photostrips/blue-locker-2.jpg",
+    "imageSrc": "/photostrips/blue-locker-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1664,7 +1664,7 @@
     "name": "Blue Locker",
     "subtitle": "Cobalt polaroid & silver clips",
     "shotCount": 3,
-    "imageSrc": "/photostrips/blue-locker-3.jpg",
+    "imageSrc": "/photostrips/blue-locker-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1698,7 +1698,7 @@
     "name": "Blue Locker",
     "subtitle": "Cobalt polaroid & silver clips",
     "shotCount": 4,
-    "imageSrc": "/photostrips/blue-locker-4.jpg",
+    "imageSrc": "/photostrips/blue-locker-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1739,7 +1739,7 @@
     "name": "Every Moment",
     "subtitle": "Cobalt-to-ice editorial strip",
     "shotCount": 2,
-    "imageSrc": "/photostrips/every-moment-2.jpg",
+    "imageSrc": "/photostrips/every-moment-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1766,7 +1766,7 @@
     "name": "Every Moment",
     "subtitle": "Cobalt-to-ice editorial strip",
     "shotCount": 3,
-    "imageSrc": "/photostrips/every-moment-3.jpg",
+    "imageSrc": "/photostrips/every-moment-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1800,7 +1800,7 @@
     "name": "Every Moment",
     "subtitle": "Cobalt-to-ice editorial strip",
     "shotCount": 4,
-    "imageSrc": "/photostrips/every-moment-4.jpg",
+    "imageSrc": "/photostrips/every-moment-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1841,7 +1841,7 @@
     "name": "Lovely Day",
     "subtitle": "Sky clouds, balloons & bunny",
     "shotCount": 2,
-    "imageSrc": "/photostrips/sky-lovely-day-2.jpg",
+    "imageSrc": "/photostrips/sky-lovely-day-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1868,7 +1868,7 @@
     "name": "Lovely Day",
     "subtitle": "Sky clouds, balloons & bunny",
     "shotCount": 3,
-    "imageSrc": "/photostrips/sky-lovely-day-3.jpg",
+    "imageSrc": "/photostrips/sky-lovely-day-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1902,7 +1902,7 @@
     "name": "Lovely Day",
     "subtitle": "Sky clouds, balloons & bunny",
     "shotCount": 4,
-    "imageSrc": "/photostrips/sky-lovely-day-4.jpg",
+    "imageSrc": "/photostrips/sky-lovely-day-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1943,7 +1943,7 @@
     "name": "Sweet Moment",
     "subtitle": "Baby-blue gingham & ribbons",
     "shotCount": 2,
-    "imageSrc": "/photostrips/cloud-sweet-moment-2.jpg",
+    "imageSrc": "/photostrips/cloud-sweet-moment-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -1970,7 +1970,7 @@
     "name": "Sweet Moment",
     "subtitle": "Baby-blue gingham & ribbons",
     "shotCount": 3,
-    "imageSrc": "/photostrips/cloud-sweet-moment-3.jpg",
+    "imageSrc": "/photostrips/cloud-sweet-moment-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2004,7 +2004,7 @@
     "name": "Sweet Moment",
     "subtitle": "Baby-blue gingham & ribbons",
     "shotCount": 4,
-    "imageSrc": "/photostrips/cloud-sweet-moment-4.jpg",
+    "imageSrc": "/photostrips/cloud-sweet-moment-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2045,7 +2045,7 @@
     "name": "Coquette Bow",
     "subtitle": "Blush pink bows & pearls",
     "shotCount": 2,
-    "imageSrc": "/photostrips/pink-coquette-bow-2.jpg",
+    "imageSrc": "/photostrips/pink-coquette-bow-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2072,7 +2072,7 @@
     "name": "Coquette Bow",
     "subtitle": "Blush pink bows & pearls",
     "shotCount": 3,
-    "imageSrc": "/photostrips/pink-coquette-bow-3.jpg",
+    "imageSrc": "/photostrips/pink-coquette-bow-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2106,7 +2106,7 @@
     "name": "Coquette Bow",
     "subtitle": "Blush pink bows & pearls",
     "shotCount": 4,
-    "imageSrc": "/photostrips/pink-coquette-bow-4.jpg",
+    "imageSrc": "/photostrips/pink-coquette-bow-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2147,7 +2147,7 @@
     "name": "Strawberry Milk",
     "subtitle": "Pink polka dots & berries",
     "shotCount": 2,
-    "imageSrc": "/photostrips/strawberry-milk-2.jpg",
+    "imageSrc": "/photostrips/strawberry-milk-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2174,7 +2174,7 @@
     "name": "Strawberry Milk",
     "subtitle": "Pink polka dots & berries",
     "shotCount": 3,
-    "imageSrc": "/photostrips/strawberry-milk-3.jpg",
+    "imageSrc": "/photostrips/strawberry-milk-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2208,7 +2208,7 @@
     "name": "Strawberry Milk",
     "subtitle": "Pink polka dots & berries",
     "shotCount": 4,
-    "imageSrc": "/photostrips/strawberry-milk-4.jpg",
+    "imageSrc": "/photostrips/strawberry-milk-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2249,7 +2249,7 @@
     "name": "Candy Hearts",
     "subtitle": "Sweetheart pastel candy",
     "shotCount": 2,
-    "imageSrc": "/photostrips/candy-hearts-2.jpg",
+    "imageSrc": "/photostrips/candy-hearts-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2275,7 +2275,7 @@
     "name": "Candy Hearts",
     "subtitle": "Sweetheart pastel candy",
     "shotCount": 3,
-    "imageSrc": "/photostrips/candy-hearts-3.jpg",
+    "imageSrc": "/photostrips/candy-hearts-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2308,7 +2308,7 @@
     "name": "Candy Hearts",
     "subtitle": "Sweetheart pastel candy",
     "shotCount": 4,
-    "imageSrc": "/photostrips/candy-hearts-4.jpg",
+    "imageSrc": "/photostrips/candy-hearts-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2348,7 +2348,7 @@
     "name": "Love Letter",
     "subtitle": "Airmail envelope & stamp",
     "shotCount": 2,
-    "imageSrc": "/photostrips/love-letter-mail-2.jpg",
+    "imageSrc": "/photostrips/love-letter-mail-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2374,7 +2374,7 @@
     "name": "Love Letter",
     "subtitle": "Airmail envelope & stamp",
     "shotCount": 3,
-    "imageSrc": "/photostrips/love-letter-mail-3.jpg",
+    "imageSrc": "/photostrips/love-letter-mail-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2407,7 +2407,7 @@
     "name": "Love Letter",
     "subtitle": "Airmail envelope & stamp",
     "shotCount": 4,
-    "imageSrc": "/photostrips/love-letter-mail-4.jpg",
+    "imageSrc": "/photostrips/love-letter-mail-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2447,7 +2447,7 @@
     "name": "Sakura Date",
     "subtitle": "Pink blossoms & bunny",
     "shotCount": 2,
-    "imageSrc": "/photostrips/sakura-date-2.jpg",
+    "imageSrc": "/photostrips/sakura-date-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2473,7 +2473,7 @@
     "name": "Sakura Date",
     "subtitle": "Pink blossoms & bunny",
     "shotCount": 3,
-    "imageSrc": "/photostrips/sakura-date-3.jpg",
+    "imageSrc": "/photostrips/sakura-date-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2506,7 +2506,7 @@
     "name": "Sakura Date",
     "subtitle": "Pink blossoms & bunny",
     "shotCount": 4,
-    "imageSrc": "/photostrips/sakura-date-4.jpg",
+    "imageSrc": "/photostrips/sakura-date-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2546,7 +2546,7 @@
     "name": "Bear Hug",
     "subtitle": "Peach plaid & cute bears",
     "shotCount": 2,
-    "imageSrc": "/photostrips/dreamy-bear-hug-2.jpg",
+    "imageSrc": "/photostrips/dreamy-bear-hug-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2572,7 +2572,7 @@
     "name": "Bear Hug",
     "subtitle": "Peach plaid & cute bears",
     "shotCount": 3,
-    "imageSrc": "/photostrips/dreamy-bear-hug-3.jpg",
+    "imageSrc": "/photostrips/dreamy-bear-hug-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2605,7 +2605,7 @@
     "name": "Bear Hug",
     "subtitle": "Peach plaid & cute bears",
     "shotCount": 4,
-    "imageSrc": "/photostrips/dreamy-bear-hug-4.jpg",
+    "imageSrc": "/photostrips/dreamy-bear-hug-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2645,7 +2645,7 @@
     "name": "Fire Card",
     "subtitle": "Collectible flame card (1 shot)",
     "shotCount": 1,
-    "imageSrc": "/photostrips/card-fire-1.jpg",
+    "imageSrc": "/photostrips/card-fire-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -2665,7 +2665,7 @@
     "name": "Water Card",
     "subtitle": "Collectible aqua card (1 shot)",
     "shotCount": 1,
-    "imageSrc": "/photostrips/card-water-1.jpg",
+    "imageSrc": "/photostrips/card-water-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -2685,7 +2685,7 @@
     "name": "Grass Card",
     "subtitle": "Collectible bloom card (1 shot)",
     "shotCount": 1,
-    "imageSrc": "/photostrips/card-grass-1.jpg",
+    "imageSrc": "/photostrips/card-grass-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -2704,7 +2704,7 @@
     "name": "Lightning Card",
     "subtitle": "Collectible volt card (1 shot)",
     "shotCount": 1,
-    "imageSrc": "/photostrips/card-lightning-1.jpg",
+    "imageSrc": "/photostrips/card-lightning-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -2724,7 +2724,7 @@
     "name": "Psychic Card",
     "subtitle": "Collectible dream card (1 shot)",
     "shotCount": 1,
-    "imageSrc": "/photostrips/card-psychic-1.jpg",
+    "imageSrc": "/photostrips/card-psychic-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -2743,7 +2743,7 @@
     "name": "Fighting Card",
     "subtitle": "Collectible gold card (1 shot)",
     "shotCount": 1,
-    "imageSrc": "/photostrips/card-fighting-1.jpg",
+    "imageSrc": "/photostrips/card-fighting-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -2763,7 +2763,7 @@
     "name": "Red Web Noir",
     "subtitle": "Black & red spiderweb comic",
     "shotCount": 2,
-    "imageSrc": "/photostrips/spider-classic-2.jpg",
+    "imageSrc": "/photostrips/spider-classic-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2790,7 +2790,7 @@
     "name": "Red Web Noir",
     "subtitle": "Black & red spiderweb comic",
     "shotCount": 3,
-    "imageSrc": "/photostrips/spider-classic-3.jpg",
+    "imageSrc": "/photostrips/spider-classic-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2824,7 +2824,7 @@
     "name": "Red Web Noir",
     "subtitle": "Black & red spiderweb comic",
     "shotCount": 4,
-    "imageSrc": "/photostrips/spider-classic-4.jpg",
+    "imageSrc": "/photostrips/spider-classic-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2865,7 +2865,7 @@
     "name": "Ghost Web Pink",
     "subtitle": "White, pink & cyan web strip",
     "shotCount": 2,
-    "imageSrc": "/photostrips/spider-ghost-2.jpg",
+    "imageSrc": "/photostrips/spider-ghost-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2892,7 +2892,7 @@
     "name": "Ghost Web Pink",
     "subtitle": "White, pink & cyan web strip",
     "shotCount": 3,
-    "imageSrc": "/photostrips/spider-ghost-3.jpg",
+    "imageSrc": "/photostrips/spider-ghost-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2926,7 +2926,7 @@
     "name": "Ghost Web Pink",
     "subtitle": "White, pink & cyan web strip",
     "shotCount": 4,
-    "imageSrc": "/photostrips/spider-ghost-4.jpg",
+    "imageSrc": "/photostrips/spider-ghost-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2967,7 +2967,7 @@
     "name": "Retro Comic",
     "subtitle": "Vintage cream comic panel",
     "shotCount": 2,
-    "imageSrc": "/photostrips/spider-comic-2.jpg",
+    "imageSrc": "/photostrips/spider-comic-2.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -2994,7 +2994,7 @@
     "name": "Retro Comic",
     "subtitle": "Vintage cream comic panel",
     "shotCount": 3,
-    "imageSrc": "/photostrips/spider-comic-3.jpg",
+    "imageSrc": "/photostrips/spider-comic-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3028,7 +3028,7 @@
     "name": "Retro Comic",
     "subtitle": "Vintage cream comic panel",
     "shotCount": 4,
-    "imageSrc": "/photostrips/spider-comic-4.jpg",
+    "imageSrc": "/photostrips/spider-comic-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3069,7 +3069,7 @@
     "name": "Crimson House",
     "subtitle": "Burgundy velvet & antique gold",
     "shotCount": 1,
-    "imageSrc": "/photostrips/wizard-crimson-1.jpg",
+    "imageSrc": "/photostrips/wizard-crimson-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3089,7 +3089,7 @@
     "name": "Crimson House",
     "subtitle": "Burgundy velvet & antique gold",
     "shotCount": 2,
-    "imageSrc": "/photostrips/wizard-crimson-2.jpg",
+    "imageSrc": "/photostrips/wizard-crimson-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3116,7 +3116,7 @@
     "name": "Crimson House",
     "subtitle": "Burgundy velvet & antique gold",
     "shotCount": 3,
-    "imageSrc": "/photostrips/wizard-crimson-3.jpg",
+    "imageSrc": "/photostrips/wizard-crimson-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3150,7 +3150,7 @@
     "name": "Crimson House",
     "subtitle": "Burgundy velvet & antique gold",
     "shotCount": 4,
-    "imageSrc": "/photostrips/wizard-crimson-4.jpg",
+    "imageSrc": "/photostrips/wizard-crimson-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3191,7 +3191,7 @@
     "name": "Emerald House",
     "subtitle": "Deep forest green & silver-gold",
     "shotCount": 1,
-    "imageSrc": "/photostrips/wizard-emerald-1.jpg",
+    "imageSrc": "/photostrips/wizard-emerald-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3211,7 +3211,7 @@
     "name": "Emerald House",
     "subtitle": "Deep forest green & silver-gold",
     "shotCount": 2,
-    "imageSrc": "/photostrips/wizard-emerald-2.jpg",
+    "imageSrc": "/photostrips/wizard-emerald-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3238,7 +3238,7 @@
     "name": "Emerald House",
     "subtitle": "Deep forest green & silver-gold",
     "shotCount": 3,
-    "imageSrc": "/photostrips/wizard-emerald-3.jpg",
+    "imageSrc": "/photostrips/wizard-emerald-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3272,7 +3272,7 @@
     "name": "Emerald House",
     "subtitle": "Deep forest green & silver-gold",
     "shotCount": 4,
-    "imageSrc": "/photostrips/wizard-emerald-4.jpg",
+    "imageSrc": "/photostrips/wizard-emerald-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3313,7 +3313,7 @@
     "name": "Amber House",
     "subtitle": "Warm espresso & golden crest",
     "shotCount": 1,
-    "imageSrc": "/photostrips/wizard-amber-1.jpg",
+    "imageSrc": "/photostrips/wizard-amber-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3332,7 +3332,7 @@
     "name": "Amber House",
     "subtitle": "Warm espresso & golden crest",
     "shotCount": 2,
-    "imageSrc": "/photostrips/wizard-amber-2.jpg",
+    "imageSrc": "/photostrips/wizard-amber-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3358,7 +3358,7 @@
     "name": "Amber House",
     "subtitle": "Warm espresso & golden crest",
     "shotCount": 3,
-    "imageSrc": "/photostrips/wizard-amber-3.jpg",
+    "imageSrc": "/photostrips/wizard-amber-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3391,7 +3391,7 @@
     "name": "Amber House",
     "subtitle": "Warm espresso & golden crest",
     "shotCount": 4,
-    "imageSrc": "/photostrips/wizard-amber-4.jpg",
+    "imageSrc": "/photostrips/wizard-amber-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3431,7 +3431,7 @@
     "name": "Sapphire House",
     "subtitle": "Midnight navy & celestial gold",
     "shotCount": 1,
-    "imageSrc": "/photostrips/wizard-sapphire-1.jpg",
+    "imageSrc": "/photostrips/wizard-sapphire-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3450,7 +3450,7 @@
     "name": "Sapphire House",
     "subtitle": "Midnight navy & celestial gold",
     "shotCount": 2,
-    "imageSrc": "/photostrips/wizard-sapphire-2.jpg",
+    "imageSrc": "/photostrips/wizard-sapphire-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3476,7 +3476,7 @@
     "name": "Sapphire House",
     "subtitle": "Midnight navy & celestial gold",
     "shotCount": 3,
-    "imageSrc": "/photostrips/wizard-sapphire-3.jpg",
+    "imageSrc": "/photostrips/wizard-sapphire-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3509,7 +3509,7 @@
     "name": "Sapphire House",
     "subtitle": "Midnight navy & celestial gold",
     "shotCount": 4,
-    "imageSrc": "/photostrips/wizard-sapphire-4.jpg",
+    "imageSrc": "/photostrips/wizard-sapphire-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3549,7 +3549,7 @@
     "name": "Spellbook Gold",
     "subtitle": "Aged parchment & four banners",
     "shotCount": 1,
-    "imageSrc": "/photostrips/wizard-parchment-1.jpg",
+    "imageSrc": "/photostrips/wizard-parchment-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3569,7 +3569,7 @@
     "name": "Spellbook Gold",
     "subtitle": "Aged parchment & four banners",
     "shotCount": 2,
-    "imageSrc": "/photostrips/wizard-parchment-2.jpg",
+    "imageSrc": "/photostrips/wizard-parchment-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3596,7 +3596,7 @@
     "name": "Spellbook Gold",
     "subtitle": "Aged parchment & four banners",
     "shotCount": 3,
-    "imageSrc": "/photostrips/wizard-parchment-3.jpg",
+    "imageSrc": "/photostrips/wizard-parchment-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3630,7 +3630,7 @@
     "name": "Spellbook Gold",
     "subtitle": "Aged parchment & four banners",
     "shotCount": 4,
-    "imageSrc": "/photostrips/wizard-parchment-4.jpg",
+    "imageSrc": "/photostrips/wizard-parchment-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3671,7 +3671,7 @@
     "name": "Platform 9¾",
     "subtitle": "Obsidian ticket & golden seal",
     "shotCount": 1,
-    "imageSrc": "/photostrips/wizard-midnight-1.jpg",
+    "imageSrc": "/photostrips/wizard-midnight-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3691,7 +3691,7 @@
     "name": "Platform 9¾",
     "subtitle": "Obsidian ticket & golden seal",
     "shotCount": 2,
-    "imageSrc": "/photostrips/wizard-midnight-2.jpg",
+    "imageSrc": "/photostrips/wizard-midnight-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3718,7 +3718,7 @@
     "name": "Platform 9¾",
     "subtitle": "Obsidian ticket & golden seal",
     "shotCount": 3,
-    "imageSrc": "/photostrips/wizard-midnight-3.jpg",
+    "imageSrc": "/photostrips/wizard-midnight-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3752,7 +3752,7 @@
     "name": "Platform 9¾",
     "subtitle": "Obsidian ticket & golden seal",
     "shotCount": 4,
-    "imageSrc": "/photostrips/wizard-midnight-4.jpg",
+    "imageSrc": "/photostrips/wizard-midnight-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3793,7 +3793,7 @@
     "name": "Housemate Blue",
     "subtitle": "Royal blue & woven fiesta badge",
     "shotCount": 1,
-    "imageSrc": "/photostrips/pbb-collab-blue-1.jpg",
+    "imageSrc": "/photostrips/pbb-collab-blue-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3813,7 +3813,7 @@
     "name": "Housemate Blue",
     "subtitle": "Royal blue & woven fiesta badge",
     "shotCount": 2,
-    "imageSrc": "/photostrips/pbb-collab-blue-2.jpg",
+    "imageSrc": "/photostrips/pbb-collab-blue-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3840,7 +3840,7 @@
     "name": "Housemate Blue",
     "subtitle": "Royal blue & woven fiesta badge",
     "shotCount": 3,
-    "imageSrc": "/photostrips/pbb-collab-blue-3.jpg",
+    "imageSrc": "/photostrips/pbb-collab-blue-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3874,7 +3874,7 @@
     "name": "Housemate Blue",
     "subtitle": "Royal blue & woven fiesta badge",
     "shotCount": 4,
-    "imageSrc": "/photostrips/pbb-collab-blue-4.jpg",
+    "imageSrc": "/photostrips/pbb-collab-blue-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3915,7 +3915,7 @@
     "name": "Golden House",
     "subtitle": "Sun yellow, blue weave & burst",
     "shotCount": 1,
-    "imageSrc": "/photostrips/pbb-sun-yellow-1.jpg",
+    "imageSrc": "/photostrips/pbb-sun-yellow-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -3935,7 +3935,7 @@
     "name": "Golden House",
     "subtitle": "Sun yellow, blue weave & burst",
     "shotCount": 2,
-    "imageSrc": "/photostrips/pbb-sun-yellow-2.jpg",
+    "imageSrc": "/photostrips/pbb-sun-yellow-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -3962,7 +3962,7 @@
     "name": "Golden House",
     "subtitle": "Sun yellow, blue weave & burst",
     "shotCount": 3,
-    "imageSrc": "/photostrips/pbb-sun-yellow-3.jpg",
+    "imageSrc": "/photostrips/pbb-sun-yellow-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -3996,7 +3996,7 @@
     "name": "Golden House",
     "subtitle": "Sun yellow, blue weave & burst",
     "shotCount": 4,
-    "imageSrc": "/photostrips/pbb-sun-yellow-4.jpg",
+    "imageSrc": "/photostrips/pbb-sun-yellow-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4037,7 +4037,7 @@
     "name": "Big Night Red",
     "subtitle": "Crimson stage & gold stars",
     "shotCount": 1,
-    "imageSrc": "/photostrips/pbb-crimson-red-1.jpg",
+    "imageSrc": "/photostrips/pbb-crimson-red-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4057,7 +4057,7 @@
     "name": "Big Night Red",
     "subtitle": "Crimson stage & gold stars",
     "shotCount": 2,
-    "imageSrc": "/photostrips/pbb-crimson-red-2.jpg",
+    "imageSrc": "/photostrips/pbb-crimson-red-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4084,7 +4084,7 @@
     "name": "Big Night Red",
     "subtitle": "Crimson stage & gold stars",
     "shotCount": 3,
-    "imageSrc": "/photostrips/pbb-crimson-red-3.jpg",
+    "imageSrc": "/photostrips/pbb-crimson-red-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4118,7 +4118,7 @@
     "name": "Big Night Red",
     "subtitle": "Crimson stage & gold stars",
     "shotCount": 4,
-    "imageSrc": "/photostrips/pbb-crimson-red-4.jpg",
+    "imageSrc": "/photostrips/pbb-crimson-red-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4159,7 +4159,7 @@
     "name": "Champagne 2027",
     "subtitle": "Obsidian & champagne gold",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-champagne-gold-1.jpg",
+    "imageSrc": "/photostrips/ny-champagne-gold-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4179,7 +4179,7 @@
     "name": "Champagne 2027",
     "subtitle": "Obsidian & champagne gold",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-champagne-gold-2.jpg",
+    "imageSrc": "/photostrips/ny-champagne-gold-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4206,7 +4206,7 @@
     "name": "Champagne 2027",
     "subtitle": "Obsidian & champagne gold",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-champagne-gold-3.jpg",
+    "imageSrc": "/photostrips/ny-champagne-gold-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4240,7 +4240,7 @@
     "name": "Champagne 2027",
     "subtitle": "Obsidian & champagne gold",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-champagne-gold-4.jpg",
+    "imageSrc": "/photostrips/ny-champagne-gold-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4281,7 +4281,7 @@
     "name": "Midnight Fireworks",
     "subtitle": "Twilight sky & rose bursts",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-fireworks-sky-1.jpg",
+    "imageSrc": "/photostrips/ny-fireworks-sky-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4301,7 +4301,7 @@
     "name": "Midnight Fireworks",
     "subtitle": "Twilight sky & rose bursts",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-fireworks-sky-2.jpg",
+    "imageSrc": "/photostrips/ny-fireworks-sky-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4328,7 +4328,7 @@
     "name": "Midnight Fireworks",
     "subtitle": "Twilight sky & rose bursts",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-fireworks-sky-3.jpg",
+    "imageSrc": "/photostrips/ny-fireworks-sky-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4362,7 +4362,7 @@
     "name": "Midnight Fireworks",
     "subtitle": "Twilight sky & rose bursts",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-fireworks-sky-4.jpg",
+    "imageSrc": "/photostrips/ny-fireworks-sky-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4403,7 +4403,7 @@
     "name": "Rosé Toast 2027",
     "subtitle": "Crimson noir & sparkling rose",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-rose-sparkle-1.jpg",
+    "imageSrc": "/photostrips/ny-rose-sparkle-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4423,7 +4423,7 @@
     "name": "Rosé Toast 2027",
     "subtitle": "Crimson noir & sparkling rose",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-rose-sparkle-2.jpg",
+    "imageSrc": "/photostrips/ny-rose-sparkle-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4450,7 +4450,7 @@
     "name": "Rosé Toast 2027",
     "subtitle": "Crimson noir & sparkling rose",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-rose-sparkle-3.jpg",
+    "imageSrc": "/photostrips/ny-rose-sparkle-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4484,7 +4484,7 @@
     "name": "Rosé Toast 2027",
     "subtitle": "Crimson noir & sparkling rose",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-rose-sparkle-4.jpg",
+    "imageSrc": "/photostrips/ny-rose-sparkle-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4525,7 +4525,7 @@
     "name": "Aqua Balloons 2027",
     "subtitle": "Floating aqua & silver balloons",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-balloons-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-balloons-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4545,7 +4545,7 @@
     "name": "Aqua Balloons 2027",
     "subtitle": "Floating aqua & silver balloons",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-balloons-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-balloons-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4572,7 +4572,7 @@
     "name": "Aqua Balloons 2027",
     "subtitle": "Floating aqua & silver balloons",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-balloons-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-balloons-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4606,7 +4606,7 @@
     "name": "Aqua Balloons 2027",
     "subtitle": "Floating aqua & silver balloons",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-balloons-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-balloons-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4647,7 +4647,7 @@
     "name": "Aqua Disco 2027",
     "subtitle": "Mirror disco balls & ice shimmer",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-disco-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-disco-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4667,7 +4667,7 @@
     "name": "Aqua Disco 2027",
     "subtitle": "Mirror disco balls & ice shimmer",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-disco-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-disco-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4694,7 +4694,7 @@
     "name": "Aqua Disco 2027",
     "subtitle": "Mirror disco balls & ice shimmer",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-disco-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-disco-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4728,7 +4728,7 @@
     "name": "Aqua Disco 2027",
     "subtitle": "Mirror disco balls & ice shimmer",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-disco-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-disco-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4769,7 +4769,7 @@
     "name": "Aqua Countdown",
     "subtitle": "Teal clock dial & fireworks",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-clock-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-clock-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4789,7 +4789,7 @@
     "name": "Aqua Countdown",
     "subtitle": "Teal clock dial & fireworks",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-clock-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-clock-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4816,7 +4816,7 @@
     "name": "Aqua Countdown",
     "subtitle": "Teal clock dial & fireworks",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-clock-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-clock-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4850,7 +4850,7 @@
     "name": "Aqua Countdown",
     "subtitle": "Teal clock dial & fireworks",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-clock-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-clock-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4891,7 +4891,7 @@
     "name": "Aqua Party Bunny",
     "subtitle": "Cute bunny mascot & balloons",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-bunny-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bunny-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -4911,7 +4911,7 @@
     "name": "Aqua Party Bunny",
     "subtitle": "Cute bunny mascot & balloons",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-bunny-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bunny-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -4938,7 +4938,7 @@
     "name": "Aqua Party Bunny",
     "subtitle": "Cute bunny mascot & balloons",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-bunny-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bunny-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -4972,7 +4972,7 @@
     "name": "Aqua Party Bunny",
     "subtitle": "Cute bunny mascot & balloons",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-bunny-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bunny-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5013,7 +5013,7 @@
     "name": "Aqua Champagne",
     "subtitle": "Teal velvet & clinking flutes",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-toast-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-toast-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5033,7 +5033,7 @@
     "name": "Aqua Champagne",
     "subtitle": "Teal velvet & clinking flutes",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-toast-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-toast-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5060,7 +5060,7 @@
     "name": "Aqua Champagne",
     "subtitle": "Teal velvet & clinking flutes",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-toast-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-toast-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5094,7 +5094,7 @@
     "name": "Aqua Champagne",
     "subtitle": "Teal velvet & clinking flutes",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-toast-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-toast-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5135,7 +5135,7 @@
     "name": "Aqua Ribbon Bow",
     "subtitle": "Coquette cyan bows & pearls",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-bow-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bow-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5155,7 +5155,7 @@
     "name": "Aqua Ribbon Bow",
     "subtitle": "Coquette cyan bows & pearls",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-bow-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bow-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5182,7 +5182,7 @@
     "name": "Aqua Ribbon Bow",
     "subtitle": "Coquette cyan bows & pearls",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-bow-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bow-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5216,7 +5216,7 @@
     "name": "Aqua Ribbon Bow",
     "subtitle": "Coquette cyan bows & pearls",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-bow-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-bow-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5257,7 +5257,7 @@
     "name": "Aqua Confetti",
     "subtitle": "Playful cyan confetti & balloons",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-confetti-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-confetti-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5277,7 +5277,7 @@
     "name": "Aqua Confetti",
     "subtitle": "Playful cyan confetti & balloons",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-confetti-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-confetti-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5304,7 +5304,7 @@
     "name": "Aqua Confetti",
     "subtitle": "Playful cyan confetti & balloons",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-confetti-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-confetti-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5338,7 +5338,7 @@
     "name": "Aqua Confetti",
     "subtitle": "Playful cyan confetti & balloons",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-confetti-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-confetti-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5379,7 +5379,7 @@
     "name": "Our 2027 Aqua",
     "subtitle": "Pearl ice & aqua fireworks",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-aqua-together-1.jpg",
+    "imageSrc": "/photostrips/ny-aqua-together-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5399,7 +5399,7 @@
     "name": "Our 2027 Aqua",
     "subtitle": "Pearl ice & aqua fireworks",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-aqua-together-2.jpg",
+    "imageSrc": "/photostrips/ny-aqua-together-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5426,7 +5426,7 @@
     "name": "Our 2027 Aqua",
     "subtitle": "Pearl ice & aqua fireworks",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-aqua-together-3.jpg",
+    "imageSrc": "/photostrips/ny-aqua-together-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5460,7 +5460,7 @@
     "name": "Our 2027 Aqua",
     "subtitle": "Pearl ice & aqua fireworks",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-aqua-together-4.jpg",
+    "imageSrc": "/photostrips/ny-aqua-together-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5501,7 +5501,7 @@
     "name": "Sapphire Glitter 2027",
     "subtitle": "Royal blue bokeh & white sparkles",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-sapphire-glitter-1.jpg",
+    "imageSrc": "/photostrips/ny-sapphire-glitter-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5521,7 +5521,7 @@
     "name": "Sapphire Glitter 2027",
     "subtitle": "Royal blue bokeh & white sparkles",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-sapphire-glitter-2.jpg",
+    "imageSrc": "/photostrips/ny-sapphire-glitter-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5548,7 +5548,7 @@
     "name": "Sapphire Glitter 2027",
     "subtitle": "Royal blue bokeh & white sparkles",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-sapphire-glitter-3.jpg",
+    "imageSrc": "/photostrips/ny-sapphire-glitter-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5582,7 +5582,7 @@
     "name": "Sapphire Glitter 2027",
     "subtitle": "Royal blue bokeh & white sparkles",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-sapphire-glitter-4.jpg",
+    "imageSrc": "/photostrips/ny-sapphire-glitter-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5623,7 +5623,7 @@
     "name": "Crimson Luxe 2027",
     "subtitle": "Velvet red, gold snowflakes & orbs",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-crimson-luxe-1.jpg",
+    "imageSrc": "/photostrips/ny-crimson-luxe-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5643,7 +5643,7 @@
     "name": "Crimson Luxe 2027",
     "subtitle": "Velvet red, gold snowflakes & orbs",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-crimson-luxe-2.jpg",
+    "imageSrc": "/photostrips/ny-crimson-luxe-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5670,7 +5670,7 @@
     "name": "Crimson Luxe 2027",
     "subtitle": "Velvet red, gold snowflakes & orbs",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-crimson-luxe-3.jpg",
+    "imageSrc": "/photostrips/ny-crimson-luxe-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5704,7 +5704,7 @@
     "name": "Crimson Luxe 2027",
     "subtitle": "Velvet red, gold snowflakes & orbs",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-crimson-luxe-4.jpg",
+    "imageSrc": "/photostrips/ny-crimson-luxe-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5745,7 +5745,7 @@
     "name": "Emerald Gala 2027",
     "subtitle": "Deep emerald & champagne glitter",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-emerald-gala-1.jpg",
+    "imageSrc": "/photostrips/ny-emerald-gala-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5765,7 +5765,7 @@
     "name": "Emerald Gala 2027",
     "subtitle": "Deep emerald & champagne glitter",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-emerald-gala-2.jpg",
+    "imageSrc": "/photostrips/ny-emerald-gala-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5792,7 +5792,7 @@
     "name": "Emerald Gala 2027",
     "subtitle": "Deep emerald & champagne glitter",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-emerald-gala-3.jpg",
+    "imageSrc": "/photostrips/ny-emerald-gala-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5826,7 +5826,7 @@
     "name": "Emerald Gala 2027",
     "subtitle": "Deep emerald & champagne glitter",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-emerald-gala-4.jpg",
+    "imageSrc": "/photostrips/ny-emerald-gala-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5867,7 +5867,7 @@
     "name": "Anime Shrine 2027",
     "subtitle": "Torii gate, blue moon & snow",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-anime-shrine-1.jpg",
+    "imageSrc": "/photostrips/ny-anime-shrine-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -5887,7 +5887,7 @@
     "name": "Anime Shrine 2027",
     "subtitle": "Torii gate, blue moon & snow",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-anime-shrine-2.jpg",
+    "imageSrc": "/photostrips/ny-anime-shrine-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -5914,7 +5914,7 @@
     "name": "Anime Shrine 2027",
     "subtitle": "Torii gate, blue moon & snow",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-anime-shrine-3.jpg",
+    "imageSrc": "/photostrips/ny-anime-shrine-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5948,7 +5948,7 @@
     "name": "Anime Shrine 2027",
     "subtitle": "Torii gate, blue moon & snow",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-anime-shrine-4.jpg",
+    "imageSrc": "/photostrips/ny-anime-shrine-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -5989,7 +5989,7 @@
     "name": "Doomsday Eclipse",
     "subtitle": "Zero Hour corona & HUD grid",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-doomsday-eclipse-1.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -6009,7 +6009,7 @@
     "name": "Doomsday Eclipse",
     "subtitle": "Zero Hour corona & HUD grid",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-doomsday-eclipse-2.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -6036,7 +6036,7 @@
     "name": "Doomsday Eclipse",
     "subtitle": "Zero Hour corona & HUD grid",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-doomsday-eclipse-3.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6070,7 +6070,7 @@
     "name": "Doomsday Eclipse",
     "subtitle": "Zero Hour corona & HUD grid",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-doomsday-eclipse-4.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-eclipse-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6111,7 +6111,7 @@
     "name": "Neo Tokyo 2027",
     "subtitle": "Electric blue anime cyber HUD",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-anime-cyber-1.jpg",
+    "imageSrc": "/photostrips/ny-anime-cyber-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -6131,7 +6131,7 @@
     "name": "Neo Tokyo 2027",
     "subtitle": "Electric blue anime cyber HUD",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-anime-cyber-2.jpg",
+    "imageSrc": "/photostrips/ny-anime-cyber-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -6158,7 +6158,7 @@
     "name": "Neo Tokyo 2027",
     "subtitle": "Electric blue anime cyber HUD",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-anime-cyber-3.jpg",
+    "imageSrc": "/photostrips/ny-anime-cyber-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6192,7 +6192,7 @@
     "name": "Neo Tokyo 2027",
     "subtitle": "Electric blue anime cyber HUD",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-anime-cyber-4.jpg",
+    "imageSrc": "/photostrips/ny-anime-cyber-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6233,7 +6233,7 @@
     "name": "Ice Cathedral",
     "subtitle": "White-blue glass & rose clock",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-ice-cathedral-1.jpg",
+    "imageSrc": "/photostrips/ny-ice-cathedral-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -6253,7 +6253,7 @@
     "name": "Ice Cathedral",
     "subtitle": "White-blue glass & rose clock",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-ice-cathedral-2.jpg",
+    "imageSrc": "/photostrips/ny-ice-cathedral-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -6280,7 +6280,7 @@
     "name": "Ice Cathedral",
     "subtitle": "White-blue glass & rose clock",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-ice-cathedral-3.jpg",
+    "imageSrc": "/photostrips/ny-ice-cathedral-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6314,7 +6314,7 @@
     "name": "Ice Cathedral",
     "subtitle": "White-blue glass & rose clock",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-ice-cathedral-4.jpg",
+    "imageSrc": "/photostrips/ny-ice-cathedral-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6355,7 +6355,7 @@
     "name": "Starlight Comet",
     "subtitle": "Anime meteor sky & skyline",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-anime-comet-1.jpg",
+    "imageSrc": "/photostrips/ny-anime-comet-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -6375,7 +6375,7 @@
     "name": "Starlight Comet",
     "subtitle": "Anime meteor sky & skyline",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-anime-comet-2.jpg",
+    "imageSrc": "/photostrips/ny-anime-comet-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -6402,7 +6402,7 @@
     "name": "Starlight Comet",
     "subtitle": "Anime meteor sky & skyline",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-anime-comet-3.jpg",
+    "imageSrc": "/photostrips/ny-anime-comet-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6436,7 +6436,7 @@
     "name": "Starlight Comet",
     "subtitle": "Anime meteor sky & skyline",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-anime-comet-4.jpg",
+    "imageSrc": "/photostrips/ny-anime-comet-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6477,7 +6477,7 @@
     "name": "Glacier Magazine",
     "subtitle": "White & cobalt editorial print",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-glacier-mag-1.jpg",
+    "imageSrc": "/photostrips/ny-glacier-mag-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -6497,7 +6497,7 @@
     "name": "Glacier Magazine",
     "subtitle": "White & cobalt editorial print",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-glacier-mag-2.jpg",
+    "imageSrc": "/photostrips/ny-glacier-mag-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -6524,7 +6524,7 @@
     "name": "Glacier Magazine",
     "subtitle": "White & cobalt editorial print",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-glacier-mag-3.jpg",
+    "imageSrc": "/photostrips/ny-glacier-mag-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6558,7 +6558,7 @@
     "name": "Glacier Magazine",
     "subtitle": "White & cobalt editorial print",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-glacier-mag-4.jpg",
+    "imageSrc": "/photostrips/ny-glacier-mag-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6599,7 +6599,7 @@
     "name": "Blueprint 2027",
     "subtitle": "Cyanotype drafting & compass",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-doomsday-blueprint-1.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -6619,7 +6619,7 @@
     "name": "Blueprint 2027",
     "subtitle": "Cyanotype drafting & compass",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-doomsday-blueprint-2.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -6646,7 +6646,7 @@
     "name": "Blueprint 2027",
     "subtitle": "Cyanotype drafting & compass",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-doomsday-blueprint-3.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6680,7 +6680,7 @@
     "name": "Blueprint 2027",
     "subtitle": "Cyanotype drafting & compass",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-doomsday-blueprint-4.jpg",
+    "imageSrc": "/photostrips/ny-doomsday-blueprint-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6721,7 +6721,7 @@
     "name": "Yuki Snow 2027",
     "subtitle": "White-blue wave & crystal flakes",
     "shotCount": 1,
-    "imageSrc": "/photostrips/ny-anime-snow-1.jpg",
+    "imageSrc": "/photostrips/ny-anime-snow-1.webp",
     "width": 600,
     "height": 840,
     "slots": [
@@ -6741,7 +6741,7 @@
     "name": "Yuki Snow 2027",
     "subtitle": "White-blue wave & crystal flakes",
     "shotCount": 2,
-    "imageSrc": "/photostrips/ny-anime-snow-2.jpg",
+    "imageSrc": "/photostrips/ny-anime-snow-2.webp",
     "width": 600,
     "height": 1260,
     "slots": [
@@ -6768,7 +6768,7 @@
     "name": "Yuki Snow 2027",
     "subtitle": "White-blue wave & crystal flakes",
     "shotCount": 3,
-    "imageSrc": "/photostrips/ny-anime-snow-3.jpg",
+    "imageSrc": "/photostrips/ny-anime-snow-3.webp",
     "width": 600,
     "height": 1800,
     "slots": [
@@ -6802,7 +6802,7 @@
     "name": "Yuki Snow 2027",
     "subtitle": "White-blue wave & crystal flakes",
     "shotCount": 4,
-    "imageSrc": "/photostrips/ny-anime-snow-4.jpg",
+    "imageSrc": "/photostrips/ny-anime-snow-4.webp",
     "width": 600,
     "height": 1800,
     "slots": [
